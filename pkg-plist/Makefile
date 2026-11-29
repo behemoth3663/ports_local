@@ -9,6 +9,7 @@ MASTER_SITES=	http://code.arp242.net/${BB_PROJECT}/get/${BB_COMMIT}.tar.gz?dummy
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Generate a pkg-plist for a port
+WWW=		http://code.arp242.net/pkg-plist
 
 LICENSE=	MIT
 

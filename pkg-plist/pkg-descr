@@ -14,5 +14,3 @@ whether your port works when installing to a different prefix.
 1. Build & install your port with a different `PREFIX`: `make install
    PREFIX=/var/tmp/ptest`.
 2. Run this from your port's directory with `-x` set to `PREFIX`.
-
-WWW: http://code.arp242.net/pkg-plist
