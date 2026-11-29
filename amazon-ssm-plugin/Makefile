@@ -9,7 +9,7 @@ WWW=		https://github.com/${GH_ACCOUNT}/session-manager-plugin
 
 LICENSE=	APACHE20
 
-RUN_DEPENDS=	aws:devel/py-awscli@${PY_FLAVOR}
+RUN_DEPENDS=	aws:devel/py-awscli2@${PY_FLAVOR}
 
 USES=		go:modules python:env
 
