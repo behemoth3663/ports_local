@@ -1,25 +1,27 @@
 GH_TUPLE=	\
-		aymanbagabas:go-osc52:v2.0.1:aymanbagabas_go_osc52_v2/vendor/github.com/aymanbagabas/go-osc52/v2 \
-		charmbracelet:colorprofile:v0.3.1:charmbracelet_colorprofile/vendor/github.com/charmbracelet/colorprofile \
-		charmbracelet:lipgloss:v1.1.0:charmbracelet_lipgloss/vendor/github.com/charmbracelet/lipgloss \
-		charmbracelet:x:ansi/v0.9.2:charmbracelet_x_ansi/vendor/github.com/charmbracelet/x \
-		charmbracelet:x:cellbuf/v0.0.13:charmbracelet_x_cellbuf \
-		charmbracelet:x:term/v0.2.1:charmbracelet_x_term \
-		davecgh:go-spew:v1.1.1:davecgh_go_spew/vendor/github.com/davecgh/go-spew \
-		go-yaml:yaml:v3.0.1:go_yaml_yaml/vendor/gopkg.in/yaml.v3 \
-		golang:sys:v0.33.0:golang_sys/vendor/golang.org/x/sys \
-		golang:term:v0.32.0:golang_term/vendor/golang.org/x/term \
-		lucasb-eyer:go-colorful:v1.2.0:lucasb_eyer_go_colorful/vendor/github.com/lucasb-eyer/go-colorful \
-		mattn:go-isatty:v0.0.20:mattn_go_isatty/vendor/github.com/mattn/go-isatty \
-		mattn:go-runewidth:v0.0.16:mattn_go_runewidth/vendor/github.com/mattn/go-runewidth \
-		muesli:termenv:v0.16.0:muesli_termenv/vendor/github.com/muesli/termenv \
-		pmezard:go-difflib:v1.0.0:pmezard_go_difflib/vendor/github.com/pmezard/go-difflib \
+		charmbracelet:colorprofile:v0.4.3:charmbracelet_colorprofile/vendor/github.com/charmbracelet/colorprofile \
+		charmbracelet:lipgloss:v2.1.0:charmbracelet_lipgloss_v2/vendor/charm.land/lipgloss/v2 \
+		charmbracelet:ultraviolet:006e29f97886:charmbracelet_ultraviolet/vendor/github.com/charmbracelet/ultraviolet \
+		charmbracelet:x:ansi/v0.11.9:charmbracelet_x_ansi \
+		charmbracelet:x:term/v0.2.2:charmbracelet_x_term/vendor/github.com/charmbracelet/x \
+		charmbracelet:x:termios/v0.1.1:charmbracelet_x_termios \
+		charmbracelet:x:windows/v0.2.2:charmbracelet_x_windows \
+		clipperhouse:displaywidth:v0.11.0:clipperhouse_displaywidth/vendor/github.com/clipperhouse/displaywidth \
+		clipperhouse:uax29:v2.7.0:clipperhouse_uax29_v2/vendor/github.com/clipperhouse/uax29/v2 \
+		golang:sync:v0.22.0:golang_sync/vendor/golang.org/x/sync \
+		golang:sys:v0.50.0:golang_sys/vendor/golang.org/x/sys \
+		golang:term:v0.48.0:golang_term/vendor/golang.org/x/term \
+		lucasb-eyer:go-colorful:v1.4.1:lucasb_eyer_go_colorful/vendor/github.com/lucasb-eyer/go-colorful \
+		mattn:go-runewidth:v0.0.31:mattn_go_runewidth/vendor/github.com/mattn/go-runewidth \
+		muesli:cancelreader:v0.2.2:muesli_cancelreader/vendor/github.com/muesli/cancelreader \
 		rivo:uniseg:v0.4.7:rivo_uniseg/vendor/github.com/rivo/uniseg \
-		stretchr:testify:v1.9.0:stretchr_testify/vendor/github.com/stretchr/testify \
-		xo:terminfo:abceb7e1c41e:xo_terminfo/vendor/github.com/xo/terminfo
+		stretchr:testify:v1.12.1:stretchr_testify/vendor/github.com/stretchr/testify \
+		xo:terminfo:v1.3.1:xo_terminfo/vendor/github.com/xo/terminfo \
+		yaml:go-yaml:v3.0.6:yaml_go_yaml/vendor/go.yaml.in/yaml/v3
 post-extract:
-	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
-	@${RM} -r ${WRKSRC}/vendor/github.com/charmbracelet/x/cellbuf
-	@${RLN} ${WRKSRC_charmbracelet_x_cellbuf}/cellbuf ${WRKSRC}/vendor/github.com/charmbracelet/x/cellbuf
-	@${RM} -r ${WRKSRC}/vendor/github.com/charmbracelet/x/term
-	@${RLN} ${WRKSRC_charmbracelet_x_term}/term ${WRKSRC}/vendor/github.com/charmbracelet/x/term
+	@${RM} -r ${WRKSRC}/vendor/github.com/charmbracelet/x/ansi
+	@${RLN} ${WRKSRC_charmbracelet_x_ansi}/ansi ${WRKSRC}/vendor/github.com/charmbracelet/x/ansi
+	@${RM} -r ${WRKSRC}/vendor/github.com/charmbracelet/x/termios
+	@${RLN} ${WRKSRC_charmbracelet_x_termios}/termios ${WRKSRC}/vendor/github.com/charmbracelet/x/termios
+	@${RM} -r ${WRKSRC}/vendor/github.com/charmbracelet/x/windows
+	@${RLN} ${WRKSRC_charmbracelet_x_windows}/windows ${WRKSRC}/vendor/github.com/charmbracelet/x/windows

@@ -1,7 +1,6 @@
 PORTNAME=	tparse
-PORTVERSION=	0.18.0
+PORTVERSION=	0.20.0
 DISTVERSIONPREFIX=	v
-#PORTREVISION=	1
 CATEGORIES=	local textproc
 
 MAINTAINER=	none@freebsd.org
@@ -17,16 +16,23 @@ GH_ACCOUNT=	mfridman
 
 PLIST_FILES=	bin/${PORTNAME}
 
-GO_BUILDFLAGS+=	-ldflags="-s -w -extldflags -static \
-	-X 'main.version=${PORTVERSION}'"
+CGO_ENABLED=	0
+GO_LDFLAGS+=	-w
+GO_LDFLAGS+=	-X main.version=${PORTVERSION}
+GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
-#post-extract: .PHONY
-#	${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
+_OPTIONS_extract+=	750:post-post-extract
+post-post-extract: .PHONY
+	${TEST} -f ${WRKSRC}/vendor/modules.txt || ${TEST} ! -f ${PATCHDIR}/modules.txt || ${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
+
+pre-deps: .PHONY
+	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
 
 pre-deps-all: .PHONY
-	${CP} ${WRKSRC}/vendor/modules.txt ${PATCHDIR}
+	${CP} ${WRKSRC}/vendor/modules.txt ${PATCHDIR}_
 
-pre-deps post-deps-all: .PHONY
+post-deps-all: .PHONY
+	${TEST} ! -d '${PATCHDIR}_' || ${MV} ${PATCHDIR}_ ${PATCHDIR}
 
 .include "${}/etc/make.d/go-deps.mk"
 .sinclude "${.CURDIR}/Makefile.deps"
