@@ -1,5 +1,5 @@
-TIMESTAMP = 1795534490
-SHA256 (go/local_spruce/spruce-v1.35.28/v1.35.28.mod) = f9858ea8e72e72af51e358b9032b3e1db400583153a4d71279e5be0246ad65e3
-SIZE (go/local_spruce/spruce-v1.35.28/v1.35.28.mod) = 5735
-SHA256 (go/local_spruce/spruce-v1.35.28/v1.35.28.zip) = d734286b3129da825be9d6d40f24b73720ae46a346b12b625b4c69b221d44b0b
-SIZE (go/local_spruce/spruce-v1.35.28/v1.35.28.zip) = 264829
+TIMESTAMP = 1796140584
+SHA256 (go/local_spruce/spruce-v1.35.29/v1.35.29.mod) = 0ee810aebc5c135e8d30f113fe1bfeb8ff0e26dab47223dcb5c58c3176007d10
+SIZE (go/local_spruce/spruce-v1.35.29/v1.35.29.mod) = 5737
+SHA256 (go/local_spruce/spruce-v1.35.29/v1.35.29.zip) = 1163890f196dc8d94dccf01ad4198a08ab894473e0bd5a0c81677d28186dd836
+SIZE (go/local_spruce/spruce-v1.35.29/v1.35.29.zip) = 264836
