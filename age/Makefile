@@ -1,7 +1,6 @@
 PORTNAME=	age
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.3.2
-#PORTREVISION=	1
+DISTVERSION=	1.4.0
 CATEGORIES=	local security
 PKGNAMESUFFIX=	-local
 
@@ -11,22 +10,32 @@ WWW=		https://github.com/${GH_ACCOUNT}/${GH_PROJECT}
 
 LICENSE=	BSD3CLAUSE
 
+BUILD_DEPENDS=	garble:local/garble
+
 USES=		go:modules
 
-GO_TARGET=	./cmd/age \
-		./cmd/age-keygen
+GO_TARGET=	./cmd/${PORTNAME} \
+		./cmd/${PORTNAME}-keygen
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	FiloSottile
 
 CGO_ENABLED=	0
-GO_BUILDFLAGS+=	-ldflags="-s -w \
-	-X main.Version=${DISTVERSIONFULL}"
+GO_LDFLAGS+=	-w
+GO_LDFLAGS+=	-X main.Version=${DISTVERSIONFULL}
+GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
-PLIST_FILES=	bin/age \
-		bin/age-keygen \
-		share/man/man1/age-keygen.1.gz \
-		share/man/man1/age.1.gz
+PLIST_FILES=	bin/${PORTNAME} \
+		bin/${PORTNAME}-keygen \
+		share/man/man1/${PORTNAME}-keygen.1.gz \
+		share/man/man1/${PORTNAME}.1.gz
+
+do-build: .PHONY
+.for _target in ${GO_TARGET}
+	( cd ${GO_WRKSRC} && ${ECHO_MSG} "===>  Building ${PORTNAME} from ${_target}" && \
+		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${GO_ENV} GOMAXPROCS=${MAKE_JOBS_NUMBER} GOPROXY=off \
+			${LOCALBASE}/bin/garble -tiny build ${GO_BUILDFLAGS} -o ${GO_WRKDIR_BIN}/${_target:T} ${_target} )
+.endfor
 
 post-install: .PHONY
 	${INSTALL_MAN} ${WRKSRC}/doc/*.1 ${STAGEDIR}${PREFIX}/share/man/man1
