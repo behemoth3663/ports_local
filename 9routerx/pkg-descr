@@ -1,0 +1,3 @@
+Self-hosted LLM gateway in one Go binary: 395 providers, 245 free models.
+Use Claude Code, Cursor, Codex & Cline: auto-failover, token saver,
+reversible compaction, per-key budgets. 9Router / LiteLLM alternative.
