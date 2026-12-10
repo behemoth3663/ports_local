@@ -1,15 +1,18 @@
 PORTNAME=	9routerx
 PORTVERSION=	1.8.0
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	local misc
 
-MAINTAINER=	dmgk@FreeBSD.org
-COMMENT=	Simple, modern and secure file encryption tool
+MAINTAINER=	none@FreeBSD.org
+COMMENT=	Local AI gateway and OpenAI/Anthropic-compatible LLM router
 WWW=		https://yanstd888.github.io/9routerx https://github.com/${GH_ACCOUNT}/${GH_PROJECT}
 
 LICENSE=	MIT
 
-BUILD_DEPENDS=	bun:lang/bun
+BUILD_DEPENDS+=	bun:lang/bun
+BUILD_DEPENDS+=	oxipng:graphics/oxipng
+BUILD_DEPENDS+=	scour:textproc/py-scour@${PY_FLAVOR}
 
 USES=		go:modules
 
@@ -22,8 +25,10 @@ USE_GITLAB=	nodefault
 
 GO_LDFLAGS+=	-w
 GO_LDFLAGS+=	-extldflags -static
+GO_LDFLAGS+=	-X main.currentVersion=${PORTVERSION}
+# ${WRKSRC}/internal/{updater,brand}
 GO_LDFLAGS+=	-X 9routerx/proxy/internal/updater.CurrentVersion=${PORTVERSION}
-GO_LDFLAGS+=	-X 9routerx/proxy/internal/brand.buildEpoch=${SOURCE_DATE_EPOCH_CMD:sh}
+GO_LDFLAGS+=	-X 9routerx/proxy/internal/brand.buildEpoch=${BUILD_EPOCH_CMD:sh}
 GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
 PLIST_FILES=	bin/${PORTNAME}
@@ -31,9 +36,20 @@ PLIST_FILES=	bin/${PORTNAME}
 _OPTIONS_extract+=	750:post-post-extract
 post-post-extract: .PHONY
 	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
-
-pre-build: .PHONY
+	@${RM} -r ${WRKSRC}/internal/tracing
+	@${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
+	${LOCALBASE}/bin/oxipng --strip safe --preserve --recursive ${WRKSRC}/web
+	${FIND} ${WRKSRC} -name '*.svg' -type f -exec ${SH} -c 'for f; do \
+		${LOCALBASE}/bin/scour -i "$${f}" -o "$${f}.tmp" \
+			--enable-viewboxing \
+			--enable-id-stripping \
+			--enable-comment-stripping \
+			--shorten-ids \
+			--indent=none \
+		&& ${MV} "$${f}.tmp" "$${f}"; \
+	done' ${SH} {} +
 	cd ${WRKSRC} && ${LOCALBASE}/bin/bun web/scripts/web-build.ts
+#pre-build: .PHONY
 
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
@@ -49,8 +65,6 @@ post-deps-all: .PHONY
 
 .include <bsd.port.pre.mk>
 
-SOURCE_DATE_EPOCH_CMD=	date -ur \
-			$$(${GREP} --max-count=1 TIMESTAMP ${DISTINFO_FILE} | ${CUT} -d' ' -f3) \
-			'+%FT%TZ'
+BUILD_EPOCH_CMD=${GREP} --max-count=1 TIMESTAMP ${DISTINFO_FILE} | ${CUT} -d' ' -f3
 
 .include <bsd.port.post.mk>
