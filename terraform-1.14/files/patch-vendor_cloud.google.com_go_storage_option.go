@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/storage/option.go.orig	2026-08-26 17:25:54 UTC
+--- vendor/cloud.google.com/go/storage/option.go.orig	2026-09-17 06:22:09 UTC
 +++ vendor/cloud.google.com/go/storage/option.go
 @@ -19,9 +19,7 @@ import (
  	"strconv"
@@ -10,7 +10,7 @@
  	"google.golang.org/api/option"
  	"google.golang.org/api/option/internaloption"
  )
-@@ -37,10 +35,7 @@ func init() {
+@@ -37,14 +35,10 @@ func init() {
  
  func init() {
  	// initialize experimental options
@@ -18,10 +18,14 @@
  	storageinternal.WithMetricInterval = withMetricInterval
 -	storageinternal.WithMeterProvider = withMeterProvider
 -	storageinternal.WithReadStallTimeout = withReadStallTimeout
- 	storageinternal.WithGRPCBidiReads = withGRPCBidiReads
- 	storageinternal.WithZonalBucketAPIs = withZonalBucketAPIs
  	storageinternal.WithDirectConnectivityEnforced = withDirectConnectivityEnforced
-@@ -85,11 +80,7 @@ type storageConfig struct {
+ 	storageinternal.WithOtelMetrics = withOtelMetrics
+ 	storageinternal.WithOtelDebugMetrics = withOtelDebugMetrics
+-	storageinternal.WithBufferPool = withBufferPool
+ }
+ 
+ // getDynamicReadReqIncreaseRateFromEnv returns the value set in the env variable.
+@@ -84,15 +78,10 @@ type storageConfig struct {
  	disableClientMetrics   bool
  	enableOtelMetrics      bool
  	enableOtelDebugMetrics bool
@@ -33,7 +37,11 @@
  	grpcBidiReads          bool
  	grpcAppendableUploads  bool
  	grpcDirectPathEnforced bool
-@@ -206,43 +197,25 @@ type withMetricExporterConfig struct {
+-	bufferPool             experimental.BufferPool
+ }
+ 
+ // newStorageConfig generates a new storageConfig with all the given
+@@ -206,43 +195,25 @@ type withMetricExporterConfig struct {
  type withMetricExporterConfig struct {
  	internaloption.EmbeddableAdapter
  	// exporter override
@@ -77,7 +85,7 @@
  }
  
  // WithReadStallTimeout is an option that may be passed to [NewClient].
-@@ -252,31 +225,12 @@ func (w *withTestMetricReaderConfig) ApplyStorageOpt(c
+@@ -252,31 +223,12 @@ func (w *withTestMetricReaderConfig) ApplyStorageOpt(c
  //
  // This is only supported for the read operation and that too for http(XML) client.
  // Grpc read-operation will be supported soon.
@@ -108,4 +116,20 @@
 -	config.readStallTimeoutConfig = wrstc.readStallTimeoutConfig
  }
  
- func withGRPCBidiReads() option.ClientOption {
+ // WithGRPCBidiReads provides an [option.ClientOption] that may be passed to
+@@ -345,15 +297,9 @@ func (w *withOtelDebugMetricsConfig) ApplyStorageOpt(c
+ // uploads. It backs [cloud.google.com/go/storage/experimental.WithBufferPool].
+ //
+ // This option is not supported at the moment.
+-func withBufferPool(pool experimental.BufferPool) option.ClientOption {
+-	return &withBufferPoolConfig{pool: pool}
+-}
+-
+ type withBufferPoolConfig struct {
+ 	internaloption.EmbeddableAdapter
+-	pool experimental.BufferPool
+ }
+ 
+ func (w *withBufferPoolConfig) ApplyStorageOpt(c *storageConfig) {
+-	c.bufferPool = w.pool
+ }

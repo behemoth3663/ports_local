@@ -1,4 +1,4 @@
---- internal/promising/task.go.orig	2024-10-16 12:28:59 UTC
+--- internal/promising/task.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/promising/task.go
 @@ -6,9 +6,6 @@ import (
  import (
@@ -10,7 +10,7 @@
  )
  
  // task represents one of a set of collaborating tasks that are communicating
-@@ -68,21 +65,6 @@ func AsyncTask[P PromiseContainer](ctx context.Context
+@@ -71,21 +68,6 @@ func AsyncTask[P PromiseContainer](ctx context.Context
  		responsible: make(promiseSet),
  	}
  
@@ -32,7 +32,7 @@
  	promises.AnnounceContainedPromises(func(apr AnyPromiseResolver) {
  		p := apr.promise()
  		if p.responsible.Load() != callerT {
-@@ -93,18 +75,9 @@ func AsyncTask[P PromiseContainer](ctx context.Context
+@@ -96,18 +78,9 @@ func AsyncTask[P PromiseContainer](ctx context.Context
  		newT.responsible.Add(p)
  		callerT.responsible.Remove(p)
  		p.responsible.Store(newT)

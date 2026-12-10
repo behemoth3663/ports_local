@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/storage/storage.go.orig	2026-08-26 17:25:54 UTC
+--- vendor/cloud.google.com/go/storage/storage.go.orig	2026-09-17 06:22:09 UTC
 +++ vendor/cloud.google.com/go/storage/storage.go
 @@ -43,17 +43,12 @@ import (
  	"cloud.google.com/go/storage/internal"
@@ -18,7 +18,27 @@
  	"google.golang.org/grpc/status"
  	"google.golang.org/protobuf/proto"
  	"google.golang.org/protobuf/reflect/protoreflect"
-@@ -294,23 +289,7 @@ func CheckDirectConnectivitySupported(ctx context.Cont
+@@ -243,9 +238,6 @@ func NewClient(ctx context.Context, opts ...option.Cli
+ 		creds:   creds,
+ 		tc:      tcWrapped,
+ 	}
+-	if isACOEnabled() {
+-		c.bucketMetadataCache = newBucketMetadataCache(defaultBucketMetadataCacheLimit, c.tc)
+-	}
+ 	return c, nil
+ }
+ 
+@@ -278,9 +270,6 @@ func NewGRPCClient(ctx context.Context, opts ...option
+ 		tc:                    tcWrapped,
+ 		grpcAppendableUploads: tc.config.grpcAppendableUploads,
+ 	}
+-	if isACOEnabled() {
+-		c.bucketMetadataCache = newBucketMetadataCache(defaultBucketMetadataCacheLimit, c.tc)
+-	}
+ 	return c, nil
+ }
+ 
+@@ -294,23 +283,7 @@ func CheckDirectConnectivitySupported(ctx context.Cont
  //
  // You can pass in [option.ClientOption] you plan on passing to [NewGRPCClient]
  func CheckDirectConnectivitySupported(ctx context.Context, bucket string, opts ...option.ClientOption) error {
@@ -43,7 +63,7 @@
  	client, err := NewGRPCClient(ctx, combinedOpts...)
  	if err != nil {
  		return fmt.Errorf("storage.NewGRPCClient: %w", err)
-@@ -319,25 +298,7 @@ func CheckDirectConnectivitySupported(ctx context.Cont
+@@ -319,25 +292,7 @@ func CheckDirectConnectivitySupported(ctx context.Cont
  	if _, err = client.Bucket(bucket).Attrs(ctx); err != nil {
  		return fmt.Errorf("Bucket.Attrs: %w", err)
  	}
@@ -70,7 +90,7 @@
  }
  
  // Close closes the Client.
-@@ -1066,9 +1027,6 @@ func (o *ObjectHandle) Attrs(ctx context.Context) (att
+@@ -1066,9 +1021,6 @@ func (o *ObjectHandle) Attrs(ctx context.Context) (att
  // Attrs returns meta information about the object.
  // ErrObjectNotExist will be returned if the object is not found.
  func (o *ObjectHandle) Attrs(ctx context.Context) (attrs *ObjectAttrs, err error) {
@@ -80,7 +100,7 @@
  	if err := o.validate(); err != nil {
  		return nil, err
  	}
-@@ -1080,9 +1038,6 @@ func (o *ObjectHandle) Update(ctx context.Context, uat
+@@ -1080,9 +1032,6 @@ func (o *ObjectHandle) Update(ctx context.Context, uat
  // ObjectAttrsToUpdate docs for details on treatment of zero values.
  // ErrObjectNotExist will be returned if the object is not found.
  func (o *ObjectHandle) Update(ctx context.Context, uattrs ObjectAttrsToUpdate) (oa *ObjectAttrs, err error) {
@@ -90,7 +110,7 @@
  	if err := o.validate(); err != nil {
  		return nil, err
  	}
-@@ -1158,11 +1113,6 @@ func (o *ObjectHandle) Delete(ctx context.Context) (er
+@@ -1158,11 +1107,6 @@ func (o *ObjectHandle) Delete(ctx context.Context) (er
  
  // Delete deletes the single specified object.
  func (o *ObjectHandle) Delete(ctx context.Context) (err error) {
@@ -102,7 +122,7 @@
  	// Delete is idempotent if GenerationMatch or Generation have been passed in.
  	// The default generation is negative to get the latest version of the object.
  	isIdempotent := (o.conds != nil && o.conds.GenerationMatch != 0) || o.gen >= 0
-@@ -1280,7 +1230,6 @@ func (o *ObjectHandle) NewWriter(ctx context.Context) 
+@@ -1280,7 +1224,6 @@ func (o *ObjectHandle) NewWriter(ctx context.Context) 
  // It is the caller's responsibility to call Close when writing is done. To
  // stop writing without saving the data, cancel the context.
  func (o *ObjectHandle) NewWriter(ctx context.Context) *Writer {
@@ -110,9 +130,9 @@
  	return &Writer{
  		ctx:         ctx,
  		o:           o,
-@@ -1316,7 +1265,6 @@ func (o *ObjectHandle) NewWriterFromAppendableObject(c
+@@ -1315,7 +1258,6 @@ func (o *ObjectHandle) NewWriterFromAppendableObject(c
+ // NewWriterFromAppendableObject is supported only for gRPC clients and only for
  // objects which were created append semantics and not finalized.
- // This feature is in preview and is not yet available for general use.
  func (o *ObjectHandle) NewWriterFromAppendableObject(ctx context.Context, opts *AppendableWriterOpts) (*Writer, int64, error) {
 -	ctx, _ = startSpanWithBucket(ctx, o.c, o.bucket, "Object.WriterFromAppendableObject")
  	if o.gen < 0 {

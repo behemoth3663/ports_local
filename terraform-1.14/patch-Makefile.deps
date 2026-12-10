@@ -1,7 +1,7 @@
---- Makefile.deps.orig	2026-09-25 14:27:09 UTC
+--- Makefile.deps.orig	2026-12-17 17:12:19 UTC
 +++ Makefile.deps
-@@ -318,46 +318,37 @@ GH_TUPLE=	\
- 		#	::v1.44.0:group_name/vendor/go.opentelemetry.io/otel/trace (from go.opentelemetry.io/otel/trace@v1.44.0)
+@@ -284,46 +284,54 @@ GH_TUPLE=	\
+ 		#	::v1.46.0:group_name/vendor/go.opentelemetry.io/otel/trace (from go.opentelemetry.io/otel/trace@v1.46.0)
  		#	::v2.130.1:group_name/vendor/k8s.io/klog/v2 (from k8s.io/klog/v2@v2.130.1)
  		#	::v4.6.0:group_name/vendor/sigs.k8s.io/structured-merge-diff/v4 (from sigs.k8s.io/structured-merge-diff/v4@v4.6.0)
 -post-extract:
@@ -10,25 +10,25 @@
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/azure
 -	@${RLN} ${WRKSRC_hashicorp_terraform_azure}/internal/backend/remote-state/azure ${WRKSRC}/internal/backend/remote-state/azure
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/consul
--	@${RLN} ${WRKSRC_hashicorp_terraform_consul_1}/internal/backend/remote-state/consul ${WRKSRC}/internal/backend/remote-state/consul
--	@${RM} -r ${WRKSRC}/internal/backend/remote-state/consul
 -	@${RLN} ${WRKSRC_hashicorp_terraform_consul}/internal/backend/remote-state/consul ${WRKSRC}/internal/backend/remote-state/consul
--	@${RM} -r ${WRKSRC}/internal/backend/remote-state/cos
--	@${RLN} ${WRKSRC_hashicorp_terraform_cos_1}/internal/backend/remote-state/cos ${WRKSRC}/internal/backend/remote-state/cos
+-	@${RM} -r ${WRKSRC}/internal/backend/remote-state/consul
+-	@${RLN} ${WRKSRC_hashicorp_terraform_consul_1}/internal/backend/remote-state/consul ${WRKSRC}/internal/backend/remote-state/consul
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/cos
 -	@${RLN} ${WRKSRC_hashicorp_terraform_cos}/internal/backend/remote-state/cos ${WRKSRC}/internal/backend/remote-state/cos
--	@${RM} -r ${WRKSRC}/internal/backend/remote-state/gcs
--	@${RLN} ${WRKSRC_hashicorp_terraform_gcs_1}/internal/backend/remote-state/gcs ${WRKSRC}/internal/backend/remote-state/gcs
+-	@${RM} -r ${WRKSRC}/internal/backend/remote-state/cos
+-	@${RLN} ${WRKSRC_hashicorp_terraform_cos_1}/internal/backend/remote-state/cos ${WRKSRC}/internal/backend/remote-state/cos
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/gcs
 -	@${RLN} ${WRKSRC_hashicorp_terraform_gcs}/internal/backend/remote-state/gcs ${WRKSRC}/internal/backend/remote-state/gcs
--	@${RM} -r ${WRKSRC}/internal/backend/remote-state/kubernetes
--	@${RLN} ${WRKSRC_hashicorp_terraform_kubernetes_1}/internal/backend/remote-state/kubernetes ${WRKSRC}/internal/backend/remote-state/kubernetes
+-	@${RM} -r ${WRKSRC}/internal/backend/remote-state/gcs
+-	@${RLN} ${WRKSRC_hashicorp_terraform_gcs_1}/internal/backend/remote-state/gcs ${WRKSRC}/internal/backend/remote-state/gcs
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/kubernetes
 -	@${RLN} ${WRKSRC_hashicorp_terraform_kubernetes}/internal/backend/remote-state/kubernetes ${WRKSRC}/internal/backend/remote-state/kubernetes
--	@${RM} -r ${WRKSRC}/internal/backend/remote-state/oci
--	@${RLN} ${WRKSRC_hashicorp_terraform_oci_1}/internal/backend/remote-state/oci ${WRKSRC}/internal/backend/remote-state/oci
+-	@${RM} -r ${WRKSRC}/internal/backend/remote-state/kubernetes
+-	@${RLN} ${WRKSRC_hashicorp_terraform_kubernetes_1}/internal/backend/remote-state/kubernetes ${WRKSRC}/internal/backend/remote-state/kubernetes
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/oci
 -	@${RLN} ${WRKSRC_hashicorp_terraform_oci}/internal/backend/remote-state/oci ${WRKSRC}/internal/backend/remote-state/oci
+-	@${RM} -r ${WRKSRC}/internal/backend/remote-state/oci
+-	@${RLN} ${WRKSRC_hashicorp_terraform_oci_1}/internal/backend/remote-state/oci ${WRKSRC}/internal/backend/remote-state/oci
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/oss
 -	@${RLN} ${WRKSRC_hashicorp_terraform_oss}/internal/backend/remote-state/oss ${WRKSRC}/internal/backend/remote-state/oss
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/oss
@@ -38,9 +38,9 @@
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/pg
 -	@${RLN} ${WRKSRC_hashicorp_terraform_pg_1}/internal/backend/remote-state/pg ${WRKSRC}/internal/backend/remote-state/pg
 -	@${RM} -r ${WRKSRC}/internal/backend/remote-state/s3
--	@${RLN} ${WRKSRC_hashicorp_terraform_s3}/internal/backend/remote-state/s3 ${WRKSRC}/internal/backend/remote-state/s3
--	@${RM} -r ${WRKSRC}/internal/backend/remote-state/s3
 -	@${RLN} ${WRKSRC_hashicorp_terraform_s3_1}/internal/backend/remote-state/s3 ${WRKSRC}/internal/backend/remote-state/s3
+-	@${RM} -r ${WRKSRC}/internal/backend/remote-state/s3
+-	@${RLN} ${WRKSRC_hashicorp_terraform_s3}/internal/backend/remote-state/s3 ${WRKSRC}/internal/backend/remote-state/s3
 -	@${RM} -r ${WRKSRC}/internal/legacy
 -	@${RLN} ${WRKSRC_hashicorp_terraform_legacy}/internal/legacy ${WRKSRC}/internal/legacy
 -	@${RM} -r ${WRKSRC}/internal/legacy
@@ -49,15 +49,20 @@
 -	@${RLN} ${WRKSRC_fsnotify_fsnotify} ${WRKSRC}/vendor/github.com/hashicorp/go-plugin
 +post-extract: .PHONY
 +	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
-+	@${FIND} ${WRKSRC} '(' -name 'telemetry*.go' -or -name '*_test.go' ')' -type f -delete
 +	@${RM} ${WRKSRC}/internal/rpcapi/grpc_testing.go
 +	@${RM} ${WRKSRC}/vendor/github.com/envoyproxy/go-control-plane/envoy/config/trace/v3/trace.pb.go
 +	@${RM} ${WRKSRC}/vendor/github.com/hashicorp/aws-sdk-go-base/v2/logger.go
 +	@${RM} ${WRKSRC}/vendor/github.com/hashicorp/aws-sdk-go-base/v2/logging/attributes.go
 +	@${RM} ${WRKSRC}/vendor/github.com/hashicorp/aws-sdk-go-base/v2/logging/http.go
-+	@${RM} -r ${WRKSRC}/vendor/cloud.google.com/go/internal/trace
++	@${RM} ${WRKSRC}/vendor/google.golang.org/grpc/trace_withtrace.go
 +	@${RM} -r ${WRKSRC}/vendor/github.com/GoogleCloudPlatform
 +	@${RM} -r ${WRKSRC}/vendor/go.opentelemetry.io
++	@${FIND} ${WRKSRC} '(' \
++		-name opentelemetry -or \
++		-name telemetry -or \
++		-name trace -or \
++		-name tracing \
++	')' -type d -exec ${RM} -r -- {} +
 +	@${MKDIR} ${WRKSRC}/vendor/github.com/hashicorp/terraform/internal/backend/remote-state
 +	@${RLN} ${WRKSRC}/internal/backend/remote-state/azure ${WRKSRC}/vendor/github.com/hashicorp/terraform/internal/backend/remote-state/azure
 +	@${RLN} ${WRKSRC}/internal/backend/remote-state/consul ${WRKSRC}/vendor/github.com/hashicorp/terraform/internal/backend/remote-state/consul
@@ -69,6 +74,10 @@
 +	@${RLN} ${WRKSRC}/internal/backend/remote-state/pg ${WRKSRC}/vendor/github.com/hashicorp/terraform/internal/backend/remote-state/pg
 +	@${RLN} ${WRKSRC}/internal/backend/remote-state/s3 ${WRKSRC}/vendor/github.com/hashicorp/terraform/internal/backend/remote-state/s3
 +	@${RLN} ${WRKSRC}/internal/legacy ${WRKSRC}/vendor/github.com/hashicorp/terraform/internal
++	@${RM} -r ${WRKSRC}/vendor/github.com/aws/aws-sdk-go-v2/service/iam
++	@${RLN} ${WRKSRC_aws_aws_sdk_go_v2_iam}/service/iam ${WRKSRC}/vendor/github.com/aws/aws-sdk-go-v2/service
++	@${RM} -r ${WRKSRC}/vendor/cloud.google.com/go/auth
++	@${RLN} ${WRKSRC_googleapis_google_cloud_go_auth}/auth ${WRKSRC}/vendor/cloud.google.com/go
 +	@${RM} -r ${WRKSRC}/vendor/cloud.google.com/go/storage
 +	@${RLN} ${WRKSRC_googleapis_google_cloud_go_storage}/storage ${WRKSRC}/vendor/cloud.google.com/go
 +	@${RM} ${WRKSRC}/vendor/cloud.google.com/go/storage/experimental/experimental.go
@@ -81,3 +90,11 @@
 +	@${RLN} ${WRKSRC_google_go_genproto_api}/googleapis/api ${WRKSRC}/vendor/google.golang.org/genproto/googleapis
 +	@${RM} -r ${WRKSRC}/vendor/google.golang.org/genproto/googleapis/rpc
 +	@${RLN} ${WRKSRC_google_go_genproto_rpc}/googleapis/rpc ${WRKSRC}/vendor/google.golang.org/genproto/googleapis
++	${FIND} -L ${WRKSRC} '(' \
++		-name '*_test.go' -or \
++		-name opentelemetry.go -or \
++		-name otel.go -or \
++		-name telemetry*.go -or \
++		-name trace.go -or \
++		-name tracing.go \
++	')' -type f -print0 | ${XARGS} --null ${REALPATH} | ${XARGS} ${RM} --

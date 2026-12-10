@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/storage/grpc_client.go.orig	2026-08-26 17:25:54 UTC
+--- vendor/cloud.google.com/go/storage/grpc_client.go.orig	2026-09-17 06:22:09 UTC
 +++ vendor/cloud.google.com/go/storage/grpc_client.go
 @@ -21,7 +21,6 @@ import (
  	"fmt"
@@ -71,11 +71,10 @@
  		var objects []*storagepb.Object
  		var gitr *gapic.ObjectIterator
  		err = run(ctx, func(ctx context.Context) error {
-@@ -1268,9 +1232,6 @@ func (c *grpcStorageClient) NewRangeReader(ctx context
- 	if !c.config.grpcBidiReads {
+@@ -1269,8 +1233,6 @@ func (c *grpcStorageClient) NewRangeReader(ctx context
  		return c.NewRangeReaderReadObject(ctx, params, opts...)
  	}
--
+ 
 -	ctx, _ = startSpan(ctx, "grpcStorageClient.NewRangeReader")
 -	defer func() { endSpan(ctx, err) }()
  

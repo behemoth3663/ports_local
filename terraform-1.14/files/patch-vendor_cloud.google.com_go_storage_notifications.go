@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/storage/notifications.go.orig	2026-08-26 17:25:54 UTC
+--- vendor/cloud.google.com/go/storage/notifications.go.orig	2026-09-17 06:22:09 UTC
 +++ vendor/cloud.google.com/go/storage/notifications.go
 @@ -120,9 +120,6 @@ func (b *BucketHandle) AddNotification(ctx context.Con
  // returned Notification's ID can be used to refer to it.

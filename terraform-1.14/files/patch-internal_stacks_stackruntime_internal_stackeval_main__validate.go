@@ -1,4 +1,4 @@
---- internal/stacks/stackruntime/internal/stackeval/main_validate.go.orig	2025-06-11 10:22:08 UTC
+--- internal/stacks/stackruntime/internal/stackeval/main_validate.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/stacks/stackruntime/internal/stackeval/main_validate.go
 @@ -6,8 +6,6 @@ import (
  import (

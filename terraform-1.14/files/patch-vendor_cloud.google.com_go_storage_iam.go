@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/storage/iam.go.orig	2026-08-26 17:25:54 UTC
+--- vendor/cloud.google.com/go/storage/iam.go.orig	2026-09-17 06:22:09 UTC
 +++ vendor/cloud.google.com/go/storage/iam.go
 @@ -46,26 +46,17 @@ func (c *iamClient) GetWithVersion(ctx context.Context
  }

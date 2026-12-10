@@ -1,4 +1,4 @@
---- vendor/google.golang.org/api/transport/http/dial.go.orig	2026-02-17 16:52:11 UTC
+--- vendor/google.golang.org/api/transport/http/dial.go.orig	2026-09-21 17:48:13 UTC
 +++ vendor/google.golang.org/api/transport/http/dial.go
 @@ -19,7 +19,6 @@ import (
  	"cloud.google.com/go/auth/credentials"
@@ -14,7 +14,7 @@
  			SkipValidation:          skipValidation,
 -			TelemetryAttributes:     ds.TelemetryAttributes,
  		},
- 		UniverseDomain: ds.UniverseDomain,
+ 		UniverseDomain: ds.GetUniverseDomain(),
  		Logger:         ds.Logger,
 @@ -306,10 +304,7 @@ func addOpenTelemetryTransport(trans http.RoundTripper
  }

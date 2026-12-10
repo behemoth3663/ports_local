@@ -1,4 +1,4 @@
---- internal/promising/promise.go.orig	2025-06-11 10:22:08 UTC
+--- internal/promising/promise.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/promising/promise.go
 @@ -5,12 +5,8 @@ import (
  
