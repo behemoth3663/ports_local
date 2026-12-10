@@ -1,6 +1,6 @@
---- vendor/cloud.google.com/go/storage/metrics.go.orig	2026-09-25 11:43:10 UTC
+--- vendor/cloud.google.com/go/storage/metrics.go.orig	2026-11-02 21:24:35 UTC
 +++ vendor/cloud.google.com/go/storage/metrics.go
-@@ -1,1195 +1,34 @@
+@@ -1,1244 +1,69 @@
 -// Copyright 2026 Google LLC
 -//
 -// Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,12 +24,12 @@
 -	"fmt"
 -	"io"
 -	"log"
- 	"net"
+-	"net"
  	"net/http"
 -	"net/http/httptrace"
 -	"os"
 -	"strconv"
--	"strings"
+ 	"strings"
 -	"sync"
 -	"sync/atomic"
 -	"time"
@@ -42,22 +42,23 @@
 -	"go.opentelemetry.io/otel/attribute"
 -	"go.opentelemetry.io/otel/metric"
 -	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
+-	"go.opentelemetry.io/otel/sdk/metric/exemplar"
 -	"go.opentelemetry.io/otel/sdk/metric/metricdata"
 -	"go.opentelemetry.io/otel/sdk/resource"
 -
 -	"google.golang.org/api/googleapi"
--	"google.golang.org/api/option"
+ 	"google.golang.org/api/option"
  	"google.golang.org/grpc"
 -	"google.golang.org/grpc/codes"
 -	"google.golang.org/grpc/metadata"
 -	"google.golang.org/grpc/stats"
 -	"google.golang.org/grpc/status"
--)
--
+ )
+ 
 -const (
 -	customMetricPrefix = "custom.googleapis.com/"
-+	"google.golang.org/api/option"
- )
+-)
++type clientMetrics struct{}
  
 -// clientMetrics contains the OpenTelemetry metric instruments to record client-side metrics.
 -type clientMetrics struct {
@@ -91,7 +92,7 @@
 -// The environment variable GCP_STORAGE_GO_ENABLE_OTEL_METRICS takes precedence
 -// over the config option. Note that if metrics are completely disabled via
 -// disableClientMetrics, this will always return false regardless of the environment variable.
--func isOtelMetricsEnabled(config *storageConfig) bool {
+ func isOtelMetricsEnabled(config *storageConfig) bool {
 -	if config.disableClientMetrics {
 -		return false
 -	}
@@ -102,13 +103,15 @@
 -		}
 -	}
 -	return config.enableOtelMetrics
--}
--
++	_ = config
++	return false
+ }
+ 
 -// isOtelDebugMetricsEnabled checks if debug Otel metrics are enabled.
 -// The environment variable GCP_STORAGE_GO_ENABLE_OTEL_DEBUG_METRICS takes precedence
 -// over the config option. Note that if metrics are completely disabled via
 -// disableClientMetrics, this will always return false regardless of the environment variable.
--func isOtelDebugMetricsEnabled(config *storageConfig) bool {
+ func isOtelDebugMetricsEnabled(config *storageConfig) bool {
 -	if config.disableClientMetrics {
 -		return false
 -	}
@@ -119,8 +122,10 @@
 -		}
 -	}
 -	return config.enableOtelDebugMetrics
--}
--
++	_ = config
++	return false
+ }
+ 
 -// newMetricsGCMExporter creates a Google Cloud Monitoring exporter.
 -func newMetricsGCMExporter(ctx context.Context, projectID string) (sdkmetric.Exporter, error) {
 -	exporter, err := mexporter.New(
@@ -163,8 +168,11 @@
 -		return nil, fmt.Errorf("storage: creating GCM exporter: %w", err)
 -	}
 -	return exporter, nil
--}
--
++func initClientMetrics(ctx context.Context, project string, config *storageConfig) (*clientMetrics, func()) {
++	_, _, _ = ctx, project, config
++	return nil, nil
+ }
+ 
 -// initMetrics initializes clientMetrics with a meter provider and registered exporter.
 -func initMetrics(ctx context.Context, projectID string, config *storageConfig) (*clientMetrics, func(), error) {
 -	var provider *sdkmetric.MeterProvider
@@ -207,6 +215,7 @@
 -		provider = sdkmetric.NewMeterProvider(
 -			sdkmetric.WithReader(reader),
 -			sdkmetric.WithResource(res),
+-			sdkmetric.WithExemplarFilter(exemplar.TraceBasedFilter),
 -			sdkmetric.WithView(
 -				sdkmetric.NewView(
 -					sdkmetric.Instrument{Name: "rpc.client.call.duration", Kind: sdkmetric.InstrumentKindHistogram},
@@ -354,7 +363,7 @@
 -
 -	if isOtelDebugMetricsEnabled(config) {
 -		networkBytesSent, err = meter.Int64Counter(
--			"gcp.storage.client.network.egress_bytes_count",
+-			"gcp.storage.client.network.bytes.sent",
 -			metric.WithDescription("Total physical bytes sent over the wire socket (gRPC only)."),
 -			metric.WithUnit("By"),
 -		)
@@ -363,7 +372,7 @@
 -		}
 -
 -		networkBytesReceived, err = meter.Int64Counter(
--			"gcp.storage.client.network.ingress_bytes_count",
+-			"gcp.storage.client.network.bytes.received",
 -			metric.WithDescription("Total physical bytes received over the wire socket (gRPC only)."),
 -			metric.WithUnit("By"),
 -		)
@@ -389,7 +398,7 @@
 -			return nil, nil, err
 -		}
 -		activeRequests, err = meter.Int64UpDownCounter(
--			"gcp.storage.client.active_requests",
+-			"gcp.storage.client.request.active",
 -			metric.WithDescription("Number of active GCS client requests"),
 -			metric.WithUnit("1"),
 -		)
@@ -476,8 +485,11 @@
 -	}
 -
 -	return cm, cleanup, nil
--}
--
++func metricsInterceptors(cm *clientMetrics) (grpc.UnaryClientInterceptor, grpc.StreamClientInterceptor) {
++	_ = cm
++	return nil, nil
+ }
+ 
 -// grpcCodeToString maps a gRPC status code to its screaming-snake-case protocol name.
 -func grpcCodeToString(code codes.Code) string {
 -	switch code {
@@ -518,8 +530,11 @@
 -	default:
 -		return "UNKNOWN"
 -	}
--}
--
++func grpcNetworkMetricsDialOptions(host string, metrics *clientMetrics) []option.ClientOption {
++	_, _ = host, metrics
++	return nil
+ }
+ 
 -// computeErrorType maps the request result to the standard error.type values.
 -func computeErrorType(err error, isHTTP bool, statusCode int64) string {
 -	if err == nil {
@@ -580,8 +595,11 @@
 -	}
 -
 -	return "UNKNOWN"
--}
--
++func wrapAuthCredentials(c *auth.Credentials, m *clientMetrics) *auth.Credentials {
++	_, _ = m, c
++	return c
+ }
+ 
 -// mapHTTPStatusCode converts an HTTP status code to a canonical API error string.
 -// If there is no direct mapping, it returns the numeric string.
 -func mapHTTPStatusCode(code int) string {
@@ -613,8 +631,11 @@
 -	default:
 -		return strconv.Itoa(code)
 -	}
--}
--
++func (cm *clientMetrics) recordStallDuration(ctx context.Context, duration interface{}, method string, systemName string, target string) {
++	_, _, _, _, _ = cm, ctx, duration, method, systemName
++	_ = target
+ }
+ 
 -func (cm *clientMetrics) recordRPC(ctx context.Context, method, target string, duration float64, err error) {
 -	statusCode := int64(codes.OK)
 -	if err != nil && err != io.EOF {
@@ -647,12 +668,14 @@
 -	logicalMethod := methodName
 -	if state != nil {
 -		logicalMethod = state.method
+-		state.setTarget(target)
 -	}
 -	attemptAttrs := make([]attribute.KeyValue, 0, 5)
 -	attemptAttrs = append(attemptAttrs,
 -		attribute.String("rpc.system.name", "grpc"),
 -		attribute.String("rpc.method", logicalMethod),
 -		attribute.Int64("rpc.grpc.status_code", statusCode),
+-		attribute.String("server.address", stripPort(target)),
 -		attribute.String("error.type", errorType),
 -	)
 -	cm.attempts.Add(ctx, 1, metric.WithAttributes(injectAPIMethod(ctx, attemptAttrs)...))
@@ -663,6 +686,7 @@
 -		errorAttrs = append(errorAttrs,
 -			attribute.String("rpc.system.name", "grpc"),
 -			attribute.String("rpc.method", logicalMethod),
+-			attribute.String("server.address", stripPort(target)),
 -			attribute.String("error.type", errorType),
 -		)
 -		cm.errors.Add(ctx, 1, metric.WithAttributes(injectAPIMethod(ctx, errorAttrs)...))
@@ -671,7 +695,7 @@
 -	// For unary calls, record TTFB equal to the total attempt latency.
 -	isStreaming := methodName == "ReadObject" || methodName == "WriteObject" || methodName == "BidiReadObject" || methodName == "BidiWriteObject"
 -	if !isStreaming {
--		ttfbAttrs := []attribute.KeyValue{attribute.String("rpc.method", logicalMethod)}
+-		ttfbAttrs := []attribute.KeyValue{attribute.String("rpc.system.name", "grpc"), attribute.String("rpc.method", logicalMethod), attribute.String("server.address", stripPort(target))}
 -		cm.ttfb.Record(ctx, duration, metric.WithAttributes(injectAPIMethod(ctx, ttfbAttrs)...))
 -	}
 -}
@@ -755,9 +779,11 @@
 -// metricsRoundTripper is an http.RoundTripper that wraps an underlying transport.
 -type metricsRoundTripper struct {
 -	base    http.RoundTripper
--	metrics *clientMetrics
--}
--
++type metricsState struct {
+ 	metrics *clientMetrics
++	record  func(error)
+ }
+ 
 -func (rt *metricsRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
 -	state := metricsStateFromContext(req.Context())
 -	var logicalMethod string
@@ -845,12 +871,17 @@
 -	errorType := computeErrorType(err, true, statusCode)
 -
 -	if rt.metrics != nil {
+-		state := metricsStateFromContext(req.Context())
+-		if state != nil {
+-			state.setTarget(req.URL.Host)
+-		}
 -		// Record attempt.
 -		attemptAttrs := make([]attribute.KeyValue, 0, 4)
 -		attemptAttrs = append(attemptAttrs,
 -			attribute.String("rpc.system.name", "http"),
 -			attribute.String("rpc.method", logicalMethod),
 -			attribute.Int64("http.response.status_code", statusCode),
+-			attribute.String("server.address", stripPort(req.URL.Host)),
 -			attribute.String("error.type", errorType),
 -		)
 -		rt.metrics.attempts.Add(req.Context(), 1, metric.WithAttributes(injectAPIMethod(req.Context(), attemptAttrs)...))
@@ -861,6 +892,7 @@
 -			errorAttrs = append(errorAttrs,
 -				attribute.String("rpc.system.name", "http"),
 -				attribute.String("rpc.method", logicalMethod),
+-				attribute.String("server.address", stripPort(req.URL.Host)),
 -				attribute.String("error.type", errorType),
 -			)
 -			rt.metrics.errors.Add(req.Context(), 1, metric.WithAttributes(injectAPIMethod(req.Context(), errorAttrs)...))
@@ -891,7 +923,7 @@
 -		isResumableInit := req.Method == "POST" && strings.Contains(req.URL.Path, "/upload/") && req.URL.Query().Get("uploadType") == "resumable"
 -		if !isDownload || isResumableInit {
 -			duration := time.Since(startTime).Seconds()
--			ttfbAttrs := []attribute.KeyValue{attribute.String("rpc.method", logicalMethod)}
+-			ttfbAttrs := []attribute.KeyValue{attribute.String("rpc.system.name", "http"), attribute.String("rpc.method", logicalMethod), attribute.String("server.address", stripPort(req.URL.Host))}
 -			rt.metrics.ttfb.Record(req.Context(), duration, metric.WithAttributes(injectAPIMethod(req.Context(), ttfbAttrs)...))
 -		}
 -	}
@@ -942,7 +974,7 @@
 -		if state != nil {
 -			logicalMethod = state.method
 -		}
--		w.metrics.ttfb.Record(w.req.Context(), duration, metric.WithAttributes(attribute.String("rpc.method", logicalMethod)))
+-		w.metrics.ttfb.Record(w.req.Context(), duration, metric.WithAttributes(attribute.String("rpc.system.name", "http"), attribute.String("rpc.method", logicalMethod), attribute.String("server.address", stripPort(w.req.URL.Host))))
 -	}
 -	n, err = w.ReadCloser.Read(p)
 -	if err != nil {
@@ -1038,8 +1070,7 @@
 -			cm.activeRequests.Add(ctx, 1, rpcAttrs)
 -			defer cm.activeRequests.Add(ctx, -1, rpcAttrs)
 -		}
-+type noopInt64Histogram struct{}
- 
+-
 -		var headerMD, trailerMD metadata.MD
 -		opts = append(opts, grpc.Header(&headerMD), grpc.Trailer(&trailerMD))
 -
@@ -1094,8 +1125,7 @@
 -			clientStreams: desc.ClientStreams,
 -		}, nil
 -	}
-+func (noopInt64Histogram) Record(context.Context, int64, ...any) {}
- 
+-
 -	return unary, stream
 -}
 -
@@ -1158,12 +1188,8 @@
 -		trailerMD := w.ClientStream.Trailer()
 -		w.metrics.recordGFEMetrics(w.ctx, headerMD, trailerMD, err, logicalMethod, w.target, rpcAttrs)
 -	}
-+// clientMetrics is a no-op metrics holder.
-+type clientMetrics struct {
-+	responseBodySize noopInt64Histogram
-+	requestBodySize  noopInt64Histogram
- }
- 
+-}
+-
 -func (w *wrappedClientStream) recordTTFB(m interface{}) {
 -	if w.recordedTTFB.Load() {
 -		return
@@ -1179,35 +1205,62 @@
 -		if state != nil {
 -			logicalMethod = state.method
 -		}
--		w.metrics.ttfb.Record(w.ctx, duration, metric.WithAttributes(attribute.String("rpc.method", logicalMethod)))
+-		w.metrics.ttfb.Record(w.ctx, duration, metric.WithAttributes(attribute.String("rpc.system.name", "grpc"), attribute.String("rpc.method", logicalMethod), attribute.String("server.address", stripPort(w.target))))
 -	}
-+func (m *clientMetrics) recordStallDuration(context.Context, any, string, string, string) {
-+	_ = m
- }
- 
- type metricsKey struct{}
- 
--type apiMethodKey struct{}
+-}
 -
+ type metricsKey struct{}
+-
+ type apiMethodKey struct{}
+ 
 -func injectAPIMethod(ctx context.Context, attrs []attribute.KeyValue) []attribute.KeyValue {
 -	if apiMethod, ok := ctx.Value(apiMethodKey{}).(string); ok {
 -		return append(attrs, attribute.String("gcp.client.method", apiMethod))
 -	}
 -	return attrs
 -}
--
- type metricsState struct {
++func (s *metricsState) setTarget(string) {}
++func (s *metricsState) getSystemName() string { return "" }
++func (s *metricsState) getTarget() string     { return "" }
+ 
+-type metricsState struct {
+-	target    atomic.Pointer[string]
 -	method    string
 -	startTime time.Time
 -	metrics   *clientMetrics
 -	isHTTP    bool
 -	record    func(error)
-+	metrics *clientMetrics
-+	record  func(error)
- }
- 
+-}
+-
+-func (s *metricsState) setTarget(t string) {
+-	if s == nil {
+-		return
+-	}
+-	s.target.Store(&t)
+-}
+-
+-func (s *metricsState) getSystemName() string {
+-	if s == nil {
+-		return ""
+-	}
+-	if s.isHTTP {
+-		return "http"
+-	}
+-	return "grpc"
+-}
+-
+-func (s *metricsState) getTarget() string {
+-	if s == nil {
+-		return ""
+-	}
+-	if p := s.target.Load(); p != nil {
+-		return *p
+-	}
+-	return ""
+-}
+-
  func contextWithMetricsState(ctx context.Context, state *metricsState) context.Context {
-@@ -1197,9 +36,6 @@ func contextWithMetricsState(ctx context.Context, state *metricsState) context.C
+ 	return context.WithValue(ctx, metricsKey{}, state)
  }
  
  func metricsStateFromContext(ctx context.Context) *metricsState {
@@ -1217,7 +1270,7 @@
  	if state, ok := ctx.Value(metricsKey{}).(*metricsState); ok {
  		return state
  	}
-@@ -1207,514 +43,69 @@ func metricsStateFromContext(ctx context.Context) *metricsState {
+@@ -1246,516 +71,35 @@ func contextWithoutMetrics(ctx context.Context) contex
  }
  
  func contextWithoutMetrics(ctx context.Context) context.Context {
@@ -1245,7 +1298,9 @@
 -			errorType := computeErrorType(err, isHTTP, 0)
 -
 -			attrs := []attribute.KeyValue{
+-				attribute.String("rpc.system.name", state.getSystemName()),
 -				attribute.String("rpc.method", method),
+-				attribute.String("server.address", stripPort(state.getTarget())),
 -				attribute.String("error.type", errorType),
 -			}
 -			opts := metric.WithAttributes(injectAPIMethod(ctx, attrs)...)
@@ -1265,31 +1320,34 @@
 -	if state := metricsStateFromContext(ctx); state != nil && state.metrics != nil {
 -		return state.metrics.startOperation(ctx, method, isHTTP)
 -	}
-+	_ = method
-+	_ = isHTTP
++	_, _ = method, isHTTP
  	return ctx, func(error) {}
  }
  
 -// initClientMetrics initializes OpenTelemetry client metrics if enabled in config.
 -// It returns the metrics instance and its cleanup function, or nil if disabled or upon error.
- func initClientMetrics(ctx context.Context, project string, config *storageConfig) (*clientMetrics, func()) {
+-func initClientMetrics(ctx context.Context, project string, config *storageConfig) (*clientMetrics, func()) {
 -	if !isOtelMetricsEnabled(config) && !isOtelDebugMetricsEnabled(config) {
 -		return nil, nil
--	}
++type metricsRoundTripper struct {
++	base    http.RoundTripper
++	metrics *clientMetrics
++}
++
++func (rt *metricsRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
++	if rt.base == nil {
++		return http.DefaultTransport.RoundTrip(req)
+ 	}
 -	cm, cleanup, err := initMetrics(ctx, project, config)
 -	if err != nil {
 -		log.Printf("Failed to enable metrics: %v", err)
 -		return nil, nil
 -	}
 -	return cm, cleanup
-+	_ = ctx
-+	_ = project
-+	_ = config
-+	return nil, func() {}
++	return rt.base.RoundTrip(req)
  }
  
 -// metricsStorageClient wraps a storageClient and records client-level metrics.
-+// metricsStorageClient keeps storageClient behavior while disabling metrics wiring.
  type metricsStorageClient struct {
  	storageClient
  	metrics *clientMetrics
@@ -1403,7 +1461,10 @@
 -	if err != nil {
 -		record(err)
 -		return nil, err
--	}
++func stripPort(host string) string {
++	if idx := strings.LastIndex(host, ":"); idx > -1 {
++		return host[:idx]
+ 	}
 -	if state := metricsStateFromContext(ctx); state != nil {
 -		r.metricsState = state
 -	}
@@ -1579,12 +1640,8 @@
 -	metrics   *clientMetrics
 -	dialTimes *sync.Map
 -	host      string
-+func grpcNetworkMetricsDialOptions(host string, metrics *clientMetrics) []option.ClientOption {
-+	_ = host
-+	_ = metrics
-+	return nil
- }
- 
+-}
+-
 -type contextKeyRPCTag struct{}
 -
 -func (h *grpcMetricsStatsHandler) TagRPC(ctx context.Context, info *stats.RPCTagInfo) context.Context {
@@ -1593,10 +1650,7 @@
 -		method = method[idx+1:]
 -	}
 -	return context.WithValue(ctx, contextKeyRPCTag{}, method)
-+func wrapAuthCredentials(c *auth.Credentials, m *clientMetrics) *auth.Credentials {
-+	_ = m
-+	return c
- }
+-}
 -func (h *grpcMetricsStatsHandler) HandleRPC(ctx context.Context, s stats.RPCStats) {
 -	if h.metrics == nil {
 -		return
@@ -1610,7 +1664,7 @@
 -		attribute.String("rpc.method", method),
 -		attribute.String("server.address", h.host),
 -	)
- 
+-
 -	switch st := s.(type) {
 -	case *stats.InPayload:
 -		if h.metrics.networkBytesReceived != nil {
@@ -1643,11 +1697,8 @@
 -			}
 -		}
 -	}
-+func isOtelMetricsEnabled(config *storageConfig) bool {
-+	_ = config
-+	return false
- }
- 
+-}
+-
 -// grpcNetworkMetricsDialOptions returns dial options that instrument TCP and TLS handshake metrics.
 -func grpcNetworkMetricsDialOptions(host string, metrics *clientMetrics) []option.ClientOption {
 -	if metrics == nil || (metrics.tcpConnectDuration == nil && metrics.tlsHandshakeDuration == nil && metrics.networkBytesSent == nil && metrics.networkBytesReceived == nil) {
@@ -1684,37 +1735,26 @@
 -		metrics:   metrics,
 -		dialTimes: &dialTimes,
 -		host:      host,
-+func metricsInterceptors(_ *clientMetrics) (grpc.UnaryClientInterceptor, grpc.StreamClientInterceptor) {
-+	unary := func(ctx context.Context, method string, req, reply any, cc *grpc.ClientConn, invoker grpc.UnaryInvoker, opts ...grpc.CallOption) error {
-+		return invoker(ctx, method, req, reply, cc, opts...)
- 	}
+-	}
 -
 -	return []option.ClientOption{
 -		option.WithGRPCDialOption(grpc.WithContextDialer(dialer)),
 -		option.WithGRPCDialOption(grpc.WithStatsHandler(sh)),
-+	stream := func(ctx context.Context, desc *grpc.StreamDesc, cc *grpc.ClientConn, method string, streamer grpc.Streamer, opts ...grpc.CallOption) (grpc.ClientStream, error) {
-+		return streamer(ctx, desc, cc, method, opts...)
- 	}
-+	return unary, stream
- }
- 
+-	}
+-}
+-
 -type metricsTokenProvider struct {
 -	base    auth.TokenProvider
-+type metricsRoundTripper struct {
-+	base    http.RoundTripper
- 	metrics *clientMetrics
- }
- 
+-	metrics *clientMetrics
+-}
+-
 -func (p *metricsTokenProvider) Token(ctx context.Context) (*auth.Token, error) {
 -	start := time.Now()
 -	tok, err := p.base.Token(ctx)
 -	p.metrics.recordCredentialRefreshDuration(ctx, time.Since(start), err)
 -	return tok, err
-+func (m *metricsRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
-+	_ = m.metrics
-+	return m.base.RoundTrip(req)
- }
- 
+-}
+-
 -// wrapAuthCredentials wraps an auth.Credentials object to track credential refresh durations.
 -// Note: We deliberately do not wrap legacy golang.org/x/oauth2/google.Credentials because
 -// it embeds unexported fields (e.g. universeDomain and its internal Mutex). Wrapping or copying
@@ -1742,12 +1782,9 @@
 -		return
 -	}
 -	errorType := "OK"
-+func stripPort(hostport string) string {
-+	host, _, err := net.SplitHostPort(hostport)
- 	if err != nil {
+-	if err != nil {
 -		errorType = "CLIENT_AUTHENTICATION_ERROR"
-+		return hostport
- 	}
+-	}
 -	attrs := []attribute.KeyValue{attribute.String("error.type", errorType)}
 -	cm.credentialRefreshDuration.Record(ctx, duration.Seconds(), metric.WithAttributes(attrs...))
 -}

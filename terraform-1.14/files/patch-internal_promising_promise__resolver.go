@@ -1,4 +1,4 @@
---- internal/promising/promise_resolver.go.orig	2024-10-16 12:28:59 UTC
+--- internal/promising/promise_resolver.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/promising/promise_resolver.go
 @@ -5,9 +5,6 @@ import (
  

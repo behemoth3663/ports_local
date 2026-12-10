@@ -1,4 +1,4 @@
---- checkpoint.go.orig	2024-10-16 12:28:59 UTC
+--- checkpoint.go.orig	2026-04-20 17:54:01 UTC
 +++ checkpoint.go
 @@ -12,7 +12,6 @@ import (
  	"github.com/hashicorp/go-checkpoint"

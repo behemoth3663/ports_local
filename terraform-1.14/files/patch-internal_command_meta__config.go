@@ -1,4 +1,4 @@
---- internal/command/meta_config.go.orig	2024-10-16 12:28:59 UTC
+--- internal/command/meta_config.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/command/meta_config.go
 @@ -14,8 +14,6 @@ import (
  	"github.com/hashicorp/hcl/v2/hclsyntax"

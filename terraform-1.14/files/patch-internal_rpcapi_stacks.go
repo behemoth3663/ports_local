@@ -1,4 +1,4 @@
---- internal/rpcapi/stacks.go.orig	2025-06-11 10:22:08 UTC
+--- internal/rpcapi/stacks.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/rpcapi/stacks.go
 @@ -13,9 +13,6 @@ import (
  	"github.com/hashicorp/go-slug/sourceaddrs"
@@ -10,7 +10,7 @@
  	"google.golang.org/grpc/codes"
  	"google.golang.org/grpc/status"
  
-@@ -1041,11 +1038,7 @@ func stackChangeHooks(send func(*stacks.StackChangePro
+@@ -1043,11 +1040,7 @@ func stackChangeHooks(send func(*stacks.StackChangePro
  		// span, we'll wrap it in a context so that the runtime's downstream
  		// operations will appear as children of it.
  		ContextAttach: func(parent context.Context, tracking any) context.Context {
@@ -23,7 +23,7 @@
  		},
  
  		// For the overall plan operation we don't emit any events to the client,
-@@ -1053,13 +1046,9 @@ func stackChangeHooks(send func(*stacks.StackChangePro
+@@ -1055,13 +1048,9 @@ func stackChangeHooks(send func(*stacks.StackChangePro
  		// a root tracing span for all of the downstream planning operations to
  		// attach themselves to.
  		BeginPlan: func(ctx context.Context, s struct{}) any {
@@ -38,7 +38,7 @@
  			return nil
  		},
  
-@@ -1068,13 +1057,9 @@ func stackChangeHooks(send func(*stacks.StackChangePro
+@@ -1070,13 +1059,9 @@ func stackChangeHooks(send func(*stacks.StackChangePro
  		// a root tracing span for all of the downstream planning operations to
  		// attach themselves to.
  		BeginApply: func(ctx context.Context, s struct{}) any {
@@ -53,7 +53,7 @@
  			return nil
  		},
  
-@@ -1104,27 +1089,18 @@ func stackChangeHooks(send func(*stacks.StackChangePro
+@@ -1106,27 +1091,18 @@ func stackChangeHooks(send func(*stacks.StackChangePro
  		},
  		BeginComponentInstancePlan: func(ctx context.Context, ci stackaddrs.AbsComponentInstance) any {
  			send(evtComponentInstanceStatus(ci, hooks.ComponentInstancePlanning))
@@ -82,7 +82,7 @@
  			return nil
  		},
  		PendingComponentInstanceApply: func(ctx context.Context, ci stackaddrs.AbsComponentInstance) {
-@@ -1132,21 +1108,14 @@ func stackChangeHooks(send func(*stacks.StackChangePro
+@@ -1134,21 +1110,14 @@ func stackChangeHooks(send func(*stacks.StackChangePro
  		},
  		BeginComponentInstanceApply: func(ctx context.Context, ci stackaddrs.AbsComponentInstance) any {
  			send(evtComponentInstanceStatus(ci, hooks.ComponentInstanceApplying))
@@ -105,7 +105,7 @@
  			return nil
  		},
  
-@@ -1176,11 +1145,6 @@ func stackChangeHooks(send func(*stacks.StackChangePro
+@@ -1178,11 +1147,6 @@ func stackChangeHooks(send func(*stacks.StackChangePro
  		// Upon completion of a component instance plan, we emit a planned
  		// change sumary event to the client for each resource instance.
  		ReportResourceInstancePlanned: func(ctx context.Context, span any, ric *hooks.ResourceInstanceChange) any {
@@ -117,7 +117,7 @@
  			ripc, err := resourceInstancePlanned(ric)
  			if err != nil {
  				return span
-@@ -1195,11 +1159,6 @@ func stackChangeHooks(send func(*stacks.StackChangePro
+@@ -1197,11 +1161,6 @@ func stackChangeHooks(send func(*stacks.StackChangePro
  		},
  
  		ReportResourceInstanceDeferred: func(ctx context.Context, span any, change *hooks.DeferredResourceInstanceChange) any {

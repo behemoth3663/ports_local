@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/storage/reader.go.orig	2026-08-26 17:25:54 UTC
+--- vendor/cloud.google.com/go/storage/reader.go.orig	2026-09-17 06:22:09 UTC
 +++ vendor/cloud.google.com/go/storage/reader.go
 @@ -25,9 +25,6 @@ import (
  	"sync"
@@ -32,9 +32,9 @@
  	if err == nil {
  		r.ctx = ctx
  	}
-@@ -267,16 +256,6 @@ func (o *ObjectHandle) NewMultiRangeDownloader(ctx con
- // NewMultiRangeDownloader creates a multi-range reader for an object.
- // Must be called on a gRPC client created using [NewGRPCClient].
+@@ -262,16 +251,6 @@ func (o *ObjectHandle) NewMultiRangeDownloader(ctx con
+ // This uses the gRPC-specific bi-directional read API. The option
+ // [WithGRPCBidiReads] must be selected in order to use this API.
  func (o *ObjectHandle) NewMultiRangeDownloader(ctx context.Context, opts ...MRDOption) (mrd *MultiRangeDownloader, err error) {
 -	// This span covers the life of the MRD. It is closed via the context
 -	// in MultiRangeDownloader.Close.
@@ -49,7 +49,7 @@
  	if err := o.validate(); err != nil {
  		return nil, err
  	}
-@@ -300,11 +279,8 @@ func (o *ObjectHandle) NewMultiRangeDownloader(ctx con
+@@ -295,11 +274,8 @@ func (o *ObjectHandle) NewMultiRangeDownloader(ctx con
  	for _, opt := range opts {
  		opt.apply(params)
  	}
@@ -62,11 +62,11 @@
  }
  
  // decompressiveTranscoding returns true if the request was served decompressed
-@@ -415,14 +391,13 @@ func (r *Reader) Close() error {
+@@ -410,14 +386,13 @@ func (r *Reader) Close() error {
  	if r.metricsState != nil {
  		if r.metricsState.metrics != nil {
  			if total := atomic.SwapInt64(&r.bytesRead, 0); total > 0 {
--				r.metricsState.metrics.responseBodySize.Record(r.ctx, total, metric.WithAttributes(attribute.String("rpc.method", "ReadObject")))
+-				r.metricsState.metrics.responseBodySize.Record(r.ctx, total, metric.WithAttributes(attribute.String("rpc.system.name", r.metricsState.getSystemName()), attribute.String("rpc.method", "ReadObject"), attribute.String("server.address", stripPort(r.metricsState.getTarget()))))
 +				r.metricsState.metrics.responseBodySize.Record(r.ctx, total)
  			}
  		}
@@ -78,12 +78,19 @@
  	return err
  }
  
-@@ -589,10 +564,6 @@ func (mrd *MultiRangeDownloader) Close() error {
+@@ -580,17 +555,6 @@ func (mrd *MultiRangeDownloader) Close() error {
  // it could lead to a deadlock.
  func (mrd *MultiRangeDownloader) Close() error {
  	err := mrd.impl.close(nil)
--	if state := metricsStateFromContext(mrd.impl.getSpanCtx()); state != nil && state.record != nil {
--		state.record(err)
+-	if state := metricsStateFromContext(mrd.impl.getSpanCtx()); state != nil {
+-		if state.metrics != nil {
+-			if total := mrd.impl.getBytesRead(); total > 0 {
+-				state.metrics.responseBodySize.Record(mrd.impl.getSpanCtx(), total, metric.WithAttributes(attribute.String("rpc.system.name", state.getSystemName()), attribute.String("rpc.method", "ReadObject"), attribute.String("server.address", stripPort(state.getTarget()))))
+-			}
+-		}
+-		if state.record != nil {
+-			state.record(err)
+-		}
 -	}
 -	endSpan(mrd.impl.getSpanCtx(), err)
  	return err

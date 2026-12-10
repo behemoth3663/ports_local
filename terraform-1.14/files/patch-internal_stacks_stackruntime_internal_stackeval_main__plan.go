@@ -1,6 +1,6 @@
---- internal/stacks/stackruntime/internal/stackeval/main_plan.go.orig	2024-10-16 12:28:59 UTC
+--- internal/stacks/stackruntime/internal/stackeval/main_plan.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/stacks/stackruntime/internal/stackeval/main_plan.go
-@@ -176,9 +176,6 @@ func (m *Main) walkPlanObjectChanges(ctx context.Conte
+@@ -196,9 +196,6 @@ func (m *Main) walkPlanObjectChanges(ctx context.Conte
  // contribute changes to the plan, which should each implement [Plannable].
  func (m *Main) walkPlanObjectChanges(ctx context.Context, walk *planWalk, obj Plannable) {
  	walk.AsyncTask(ctx, func(ctx context.Context) {

@@ -1,4 +1,4 @@
---- internal/stacks/stackruntime/internal/stackeval/main_apply.go.orig	2025-06-11 10:22:08 UTC
+--- internal/stacks/stackruntime/internal/stackeval/main_apply.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/stacks/stackruntime/internal/stackeval/main_apply.go
 @@ -9,9 +9,6 @@ import (
  	"log"
@@ -77,7 +77,7 @@
 -									))
  									success := true
  									for _, block := range removed {
- 										if !block.ApplySuccessful(ctx) {
+ 										if !block.ApplySuccessful(ctx, stack.addr) {
 @@ -264,10 +245,6 @@ func ApplyPlan(ctx context.Context, config *stackconfi
  										// If anything we're waiting on does not succeed then we can't proceed without
  										// violating the dependency invariants.

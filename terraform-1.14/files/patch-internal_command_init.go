@@ -1,4 +1,4 @@
---- internal/command/init.go.orig	2025-11-19 13:33:06 UTC
+--- internal/command/init.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/command/init.go
 @@ -18,8 +18,6 @@ import (
  	svchost "github.com/hashicorp/terraform-svchost"

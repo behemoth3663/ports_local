@@ -1,6 +1,6 @@
---- internal/stacks/stackruntime/internal/stackeval/applying.go.orig	2024-10-16 12:28:59 UTC
+--- internal/stacks/stackruntime/internal/stackeval/applying.go.orig	2026-04-20 17:54:01 UTC
 +++ internal/stacks/stackruntime/internal/stackeval/applying.go
-@@ -60,8 +60,4 @@ type Applyable interface {
+@@ -68,10 +68,6 @@ type Applyable interface {
  	// evaluating other objects. Those will be collected separately by calling
  	// this same method on those other objects.
  	CheckApply(ctx context.Context) ([]stackstate.AppliedChange, tfdiags.Diagnostics)
@@ -9,3 +9,5 @@
 -	// tracing span.
 -	tracingNamer
  }
+ 
+ // ApplyableComponentInstance is an interface that represents a single instance

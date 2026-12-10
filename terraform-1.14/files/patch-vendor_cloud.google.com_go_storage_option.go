@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/storage/option.go.orig	2026-08-26 17:25:54 UTC
+--- vendor/cloud.google.com/go/storage/option.go.orig	2026-09-17 06:22:09 UTC
 +++ vendor/cloud.google.com/go/storage/option.go
 @@ -19,9 +19,7 @@ import (
  	"strconv"
@@ -18,10 +18,10 @@
  	storageinternal.WithMetricInterval = withMetricInterval
 -	storageinternal.WithMeterProvider = withMeterProvider
 -	storageinternal.WithReadStallTimeout = withReadStallTimeout
- 	storageinternal.WithGRPCBidiReads = withGRPCBidiReads
- 	storageinternal.WithZonalBucketAPIs = withZonalBucketAPIs
  	storageinternal.WithDirectConnectivityEnforced = withDirectConnectivityEnforced
-@@ -85,11 +80,7 @@ type storageConfig struct {
+ 	storageinternal.WithOtelMetrics = withOtelMetrics
+ 	storageinternal.WithOtelDebugMetrics = withOtelDebugMetrics
+@@ -84,11 +79,7 @@ type storageConfig struct {
  	disableClientMetrics   bool
  	enableOtelMetrics      bool
  	enableOtelDebugMetrics bool
@@ -108,4 +108,4 @@
 -	config.readStallTimeoutConfig = wrstc.readStallTimeoutConfig
  }
  
- func withGRPCBidiReads() option.ClientOption {
+ // WithGRPCBidiReads provides an [option.ClientOption] that may be passed to

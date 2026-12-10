@@ -1,4 +1,4 @@
---- vendor/google.golang.org/api/transport/grpc/dial.go.orig	2026-02-17 16:52:11 UTC
+--- vendor/google.golang.org/api/transport/grpc/dial.go.orig	2026-09-21 17:48:13 UTC
 +++ vendor/google.golang.org/api/transport/grpc/dial.go
 @@ -21,7 +21,6 @@ import (
  	"cloud.google.com/go/auth/grpctransport"
@@ -14,7 +14,7 @@
  			SkipValidation:                  skipValidation,
 -			TelemetryAttributes:             ds.TelemetryAttributes,
  		},
- 		UniverseDomain: ds.UniverseDomain,
+ 		UniverseDomain: ds.GetUniverseDomain(),
  		Logger:         ds.Logger,
 @@ -378,10 +376,7 @@ func addOpenTelemetryStatsHandler(opts []grpc.DialOpti
  }
