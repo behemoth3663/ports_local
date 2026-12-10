@@ -1,4 +1,4 @@
---- cmd/9routerx/main.go.orig	2026-12-07 16:55:43 UTC
+--- cmd/9routerx/main.go.orig	2026-12-10 21:24:06 UTC
 +++ cmd/9routerx/main.go
 @@ -26,6 +26,8 @@ import (
  	"9routerx/proxy/internal/updater"

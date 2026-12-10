@@ -1,4 +1,4 @@
---- internal/handlers/chat/fallback.go.orig	2026-12-10 21:41:40 UTC
+--- internal/handlers/chat/fallback.go.orig	2026-12-10 21:24:06 UTC
 +++ internal/handlers/chat/fallback.go
 @@ -16,7 +16,6 @@ import (
  	"9routerx/proxy/internal/thinking"

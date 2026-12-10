@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/endusermessaging/auth.go.orig	2026-12-10 21:44:53 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/endusermessaging/auth.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/endusermessaging/auth.go
 @@ -10,7 +10,6 @@ import (
  	smithyauth "github.com/aws/smithy-go/auth"

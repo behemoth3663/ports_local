@@ -1,4 +1,4 @@
---- vendor/github.com/aws/smithy-go/transport/http/client.go.orig	2026-12-10 21:45:13 UTC
+--- vendor/github.com/aws/smithy-go/transport/http/client.go.orig	2026-10-09 20:26:37 UTC
 +++ vendor/github.com/aws/smithy-go/transport/http/client.go
 @@ -8,7 +8,6 @@ import (
  	smithy "github.com/aws/smithy-go"

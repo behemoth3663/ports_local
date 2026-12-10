@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/globalaccelerator/auth.go.orig	2026-12-10 21:44:22 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/globalaccelerator/auth.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/globalaccelerator/auth.go
 @@ -10,7 +10,6 @@ import (
  	smithyauth "github.com/aws/smithy-go/auth"

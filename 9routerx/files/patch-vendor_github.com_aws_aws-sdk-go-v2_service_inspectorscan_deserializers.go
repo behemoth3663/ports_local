@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/inspectorscan/deserializers.go.orig	2026-12-10 21:45:02 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/inspectorscan/deserializers.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/inspectorscan/deserializers.go
 @@ -15,7 +15,6 @@ import (
  	smithyio "github.com/aws/smithy-go/io"

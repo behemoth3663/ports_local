@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/options.go.orig	2026-12-10 21:44:46 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/options.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/options.go
 @@ -13,7 +13,6 @@ import (
  	"github.com/aws/smithy-go/logging"

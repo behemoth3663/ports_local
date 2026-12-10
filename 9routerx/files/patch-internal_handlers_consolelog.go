@@ -1,4 +1,4 @@
---- internal/handlers/consolelog.go.orig	2026-12-10 21:41:40 UTC
+--- internal/handlers/consolelog.go.orig	2026-12-10 21:24:06 UTC
 +++ internal/handlers/consolelog.go
 @@ -5,13 +5,11 @@ import (
  	json "encoding/json/v2"

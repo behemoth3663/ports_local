@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/aws/signer/v4/middleware.go.orig	2026-12-10 21:44:16 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/aws/signer/v4/middleware.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/aws/signer/v4/middleware.go
 @@ -15,7 +15,6 @@ import (
  	internalauth "github.com/aws/aws-sdk-go-v2/internal/auth"

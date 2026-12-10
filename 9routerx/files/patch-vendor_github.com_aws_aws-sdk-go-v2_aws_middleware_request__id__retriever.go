@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/aws/middleware/request_id_retriever.go.orig	2026-12-10 21:44:16 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/aws/middleware/request_id_retriever.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/aws/middleware/request_id_retriever.go
 @@ -4,7 +4,6 @@ import (
  	"context"

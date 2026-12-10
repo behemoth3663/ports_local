@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/imagebuilder/serializers.go.orig	2026-12-10 21:44:37 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/imagebuilder/serializers.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/imagebuilder/serializers.go
 @@ -12,7 +12,6 @@ import (
  	smithyjson "github.com/aws/smithy-go/encoding/json"

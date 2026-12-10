@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/imagebuilder/deserializers.go.orig	2026-12-10 21:44:37 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/imagebuilder/deserializers.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/imagebuilder/deserializers.go
 @@ -14,7 +14,6 @@ import (
  	"github.com/aws/smithy-go/middleware"

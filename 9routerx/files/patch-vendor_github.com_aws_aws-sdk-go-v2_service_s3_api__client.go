@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/s3/api_client.go.orig	2026-12-10 21:44:42 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/s3/api_client.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/s3/api_client.go
 @@ -30,7 +30,6 @@ import (
  	"github.com/aws/smithy-go/metrics"

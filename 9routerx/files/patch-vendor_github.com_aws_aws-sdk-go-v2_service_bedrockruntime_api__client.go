@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/bedrockruntime/api_client.go.orig	2026-12-10 21:44:28 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/bedrockruntime/api_client.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/bedrockruntime/api_client.go
 @@ -26,7 +26,6 @@ import (
  	"github.com/aws/smithy-go/metrics"

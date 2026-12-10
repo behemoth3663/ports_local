@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/aws/transport/http/client.go.orig	2026-12-10 21:44:16 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/aws/transport/http/client.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/aws/transport/http/client.go
 @@ -11,7 +11,6 @@ import (
  	"time"

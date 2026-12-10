@@ -1,4 +1,4 @@
---- vendor/github.com/aws/aws-sdk-go-v2/service/ses/api_client.go.orig	2026-12-10 21:44:24 UTC
+--- vendor/github.com/aws/aws-sdk-go-v2/service/ses/api_client.go.orig	2026-10-09 22:59:52 UTC
 +++ vendor/github.com/aws/aws-sdk-go-v2/service/ses/api_client.go
 @@ -21,7 +21,6 @@ import (
  	"github.com/aws/smithy-go/logging"
