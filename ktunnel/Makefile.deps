@@ -23,7 +23,7 @@ GH_TUPLE=	\
 		google:go-genproto:76db0878b65f:google_go_genproto/vendor/google.golang.org/genproto \
 		google:gofuzz:v1.2.0:google_gofuzz/vendor/github.com/google/gofuzz \
 		google:uuid:v1.6.0:google_uuid/vendor/github.com/google/uuid \
-		grpc:grpc-go:v1.82.1:grpc_grpc_go/vendor/google.golang.org/grpc \
+		grpc:grpc-go:v1.83.1:grpc_grpc_go/vendor/google.golang.org/grpc \
 		imdario:mergo:v0.3.6:imdario_mergo/vendor/github.com/imdario/mergo \
 		inconshreveable:mousetrap:v1.1.0:inconshreveable_mousetrap/vendor/github.com/inconshreveable/mousetrap \
 		josharian:intern:v1.0.0:josharian_intern/vendor/github.com/josharian/intern \
