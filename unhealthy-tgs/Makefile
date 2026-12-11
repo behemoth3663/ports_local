@@ -1,5 +1,5 @@
 PORTNAME=	unhealthy-tgs
-PORTVERSION=	0.1.47
+PORTVERSION=	0.1.48
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local sysutils
 
@@ -9,9 +9,10 @@ WWW=		https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/tree/main/cmd/${PORTNAME}
 
 LICENSE=	BSD3CLAUSE
 
-RUN_DEPENDS=	garble:local/garble
-
 USES=		go:1.27,modules
+
+BUILD_DEPENDS+=	ast:local/ast
+BUILD_DEPENDS+=	garble:local/garble
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	omilevskyi
@@ -30,11 +31,19 @@ GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 M2T_OFFLINE=	true
 .export	M2T_OFFLINE
 
+do-build: .PHONY
+	( cd ${GO_WRKSRC} && ${ECHO_MSG} "===>  Building ${PORTNAME} from ." && \
+		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${GO_ENV} GOMAXPROCS=${MAKE_JOBS_NUMBER} GOPROXY=off \
+			${LOCALBASE}/bin/garble -tiny build ${GO_BUILDFLAGS} -o ${GO_WRKDIR_BIN}/${PORTNAME} . )
+
 post-extract: .PHONY
 	${RM} ${WRKSRC}/../../go.work
 	${MKDIR} ${WRKSRC}/vendor
 	${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
-	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
+	if [ -d ${WRKSRC}/vendor/github.com/aws ]; then \
+		${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing; \
+		${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...; \
+	fi
 
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
@@ -44,11 +53,6 @@ post-deps-all: .PHONY
 
 pre-deps-all: .PHONY
 	${CP} ${WRKSRC}/vendor/modules.txt ${PATCHDIR}_
-
-do-build: .PHONY
-	( cd ${GO_WRKSRC} && ${ECHO_MSG} "===>  Building ${PORTNAME} from ." && \
-		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${GO_ENV} GOMAXPROCS=${MAKE_JOBS_NUMBER} GOPROXY=off \
-			${LOCALBASE}/bin/garble -tiny build ${GO_BUILDFLAGS} -o ${GO_WRKDIR_BIN}/${PORTNAME} . )
 
 .include "${}/etc/make.d/go-deps.mk"
 .sinclude "${.CURDIR}/Makefile.deps"
