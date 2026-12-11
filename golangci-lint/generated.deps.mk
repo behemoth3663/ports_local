@@ -1,10 +1,10 @@
 GH_TUPLE+=go-simpler:musttag:v0.14.0:go_simpler_musttag/vendor/go-simpler.org/musttag
 GH_TUPLE+=go-simpler:sloglint:v0.12.0:go_simpler_sloglint/vendor/go-simpler.org/sloglint
-GH_TUPLE+=charmbracelet:lipgloss:v2.0.6:charmbracelet_lipgloss/vendor/charm.land/lipgloss/v2
+GH_TUPLE+=charmbracelet:lipgloss:v2.1.1:charmbracelet_lipgloss/vendor/charm.land/lipgloss/v2
 GH_TUPLE+=chavacava:garif:v0.2.1:chavacava_garif/vendor/codeberg.org/chavacava/garif
 GH_TUPLE+=leighmcculloch:gocheckcompilerdirectives:v1.4.0:leighmcculloch_gocheckcompilerdirectives/vendor/4d63.com/gocheckcompilerdirectives
 GH_TUPLE+=leighmcculloch:gochecknoglobals:v0.2.2:leighmcculloch_gochecknoglobals/vendor/4d63.com/gochecknoglobals
-GH_TUPLE+=polyfloyd:go-errorlint:v1.9.0:polyfloyd_go_errorlint/vendor/codeberg.org/polyfloyd/go-errorlint
+GH_TUPLE+=polyfloyd:go-errorlint:v1.9.1:polyfloyd_go_errorlint/vendor/codeberg.org/polyfloyd/go-errorlint
 GH_TUPLE+=Crocmagnon:fatcontext:v0.10.1:crocmagnon_fatcontext/vendor/go.augendre.info/fatcontext
 GH_TUPLE+=Crocmagnon:arangolint:v0.4.0:crocmagnon_arangolint/vendor/go.augendre.info/arangolint
 GH_TUPLE+=GaijinEntertainment:golib:v0.8.1:gaijinentertainment_golib/vendor/dev.gaijin.team/go/golib

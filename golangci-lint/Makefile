@@ -1,7 +1,6 @@
 PORTNAME=	golangci-lint
-PORTVERSION=	2.15.0
+PORTVERSION=	2.16.0
 DISTVERSIONPREFIX=	v
-#PORTREVISION=	1
 CATEGORIES=	local devel
 PKGNAMESUFFIX=	-local
 
@@ -95,27 +94,27 @@ post-deps-all: .PHONY
 .include "${}/etc/make.d/go-deps.mk"
 .sinclude "${.CURDIR}/Makefile.deps"
 
-#-quasilyte:go-ruleguard:    v0.3.22:quasilyte_go_ruleguard_dsl/vendor/github.com/quasilyte/go-ruleguard/dsl
+#-quasilyte:go-ruleguard:v0.3.22:quasilyte_go_ruleguard_dsl/vendor/github.com/quasilyte/go-ruleguard/dsl
 #+quasilyte:go-ruleguard:dsl/v0.3.22:quasilyte_go_ruleguard_dsl/vendor/github.com/quasilyte/go-ruleguard
-GH_TUPLE:=	${GH_TUPLE:C|([^:]+:[^:]+:)([^:]+[^/]+).*/quasilyte/go-ruleguard/(dsl)|\1\3/\2|1}
+GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+)/.*/quasilyte/go-ruleguard/(dsl)$,:\2/\1,1}
 
 #-quasilyte:regex:b3f0c404a727:quasilyte_regex_syntax/vendor/github.com/quasilyte/regex/syntax
 #+quasilyte:regex:b3f0c404a727:quasilyte_regex_syntax/vendor/github.com/quasilyte/regex
-GH_TUPLE:=	${GH_TUPLE:C|(.*/quasilyte/regex)/syntax$|\1|1}
+GH_TUPLE:=	${GH_TUPLE:C,(.*/quasilyte/regex)/syntax$,\1,1}
 
 #-charmbracelet:x:v0.1.4:charmbracelet_x_ansi/vendor/github.com/charmbracelet/x/ansi
 #+charmbracelet:x:ansi/v0.1.4:charmbracelet_x_ansi/vendor/github.com/charmbracelet/x
-GH_TUPLE:=	${GH_TUPLE:C|([^:]+:[^:]+:)(.*/charmbracelet/x)/(ansi)$|\1\3/\2|1}
+GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+/.*/charmbracelet/x)/(ansi)$,:\2/\1,}
 
 #-charmbracelet:x:v0.2.1:charmbracelet_x_term/vendor/github.com/charmbracelet/x/term
 #+charmbracelet:x:term/v0.2.1:charmbracelet_x_term
-GH_TUPLE:=	${GH_TUPLE:C,([^:]+:[^:]+:)([^:]+[^/]+).*/charmbracelet/x/(term|termios|windows)$,\1\3/\2,}
+GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+)/.*/charmbracelet/x/(term|termios|windows)$,:\2/\1,}
 
 .sinclude "${.CURDIR}/generated.deps.mk"
 
 #-chavacava:garif:v0.2.0:chavacava_garif/vendor/codeberg.org/chavacava/garif
 #+chavacava:garif:v0.2.0:chavacava_garif
-GH_TUPLE:=	${GH_TUPLE:C|/vendor/codeberg\.org/.*||}
+GH_TUPLE:=	${GH_TUPLE:C,/vendor/codeberg\.org/.*,,}
 
 #-GaijinEntertainment:go-exhaustruct:v4.0.0:gaijinentertainment_go_exhaustruct/vendor/dev.gaijin.team/go/exhaustruct/v4
 #-GaijinEntertainment:go-exhaustruct:v5.0.3:gaijinentertainment_go_exhaustruct/vendor/dev.gaijin.team/go/exhaustruct/v5
