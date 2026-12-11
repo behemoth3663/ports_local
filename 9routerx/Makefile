@@ -1,6 +1,7 @@
 PORTNAME=	9routerx
 PORTVERSION=	1.8.1
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	local misc
 
 MAINTAINER=	none@FreeBSD.org
@@ -9,6 +10,7 @@ WWW=		https://yanstd888.github.io/9routerx https://github.com/${GH_ACCOUNT}/${GH
 
 LICENSE=	MIT
 
+BUILD_DEPENDS+=	ast:local/ast
 BUILD_DEPENDS+=	bun:lang/bun
 BUILD_DEPENDS+=	oxipng:graphics/oxipng
 BUILD_DEPENDS+=	scour:textproc/py-scour@${PY_FLAVOR}
@@ -27,12 +29,13 @@ GO_LDFLAGS+=	-extldflags -static
 GO_LDFLAGS+=	-X main.currentVersion=${PORTVERSION}
 # ${WRKSRC}/internal/{updater,brand}
 GO_LDFLAGS+=	-X 9routerx/proxy/internal/updater.CurrentVersion=${PORTVERSION}
-GO_LDFLAGS+=	-X 9routerx/proxy/internal/brand.buildEpoch=${BUILD_EPOCH_CMD:sh}
+GO_LDFLAGS+=	-X 9routerx/proxy/internal/brand.buildEpoch=${BUILD_EPOCH_CMD:sh:M*:[3]}
 GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
 PLIST_FILES=	bin/${PORTNAME}
 
-post-patch: .PHONY
+_OPTIONS_extract+=	750:post-post-extract
+post-post-extract: .PHONY
 	${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
 	${RM} -r ${WRKSRC}/internal/tracing
 	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
@@ -47,6 +50,7 @@ post-patch: .PHONY
 		&& ${MV} "$${f}.tmp" "$${f}"; \
 	done' ${SH} {} +
 	cd ${WRKSRC} && ${LOCALBASE}/bin/bun web/scripts/web-build.ts
+	${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
@@ -62,6 +66,6 @@ post-deps-all: .PHONY
 
 .include <bsd.port.pre.mk>
 
-BUILD_EPOCH_CMD=${GREP} --max-count=1 TIMESTAMP ${DISTINFO_FILE} | ${CUT} -d' ' -f3
+BUILD_EPOCH_CMD=${GREP} --max-count=1 ^TIMESTAMP ${DISTINFO_FILE}
 
 .include <bsd.port.post.mk>
