@@ -1,7 +1,6 @@
 PORTNAME=	9routerx
-PORTVERSION=	1.8.1
+PORTVERSION=	1.8.2
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	local misc
 
 MAINTAINER=	none@FreeBSD.org
@@ -37,8 +36,6 @@ PLIST_FILES=	bin/${PORTNAME}
 _OPTIONS_extract+=	750:post-post-extract
 post-post-extract: .PHONY
 	${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
-	${RM} -r ${WRKSRC}/internal/tracing
-	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
 	${LOCALBASE}/bin/oxipng --strip safe --preserve --recursive ${WRKSRC}/web
 	${FIND} ${WRKSRC} -name '*.svg' -type f -exec ${SH} -c 'for f; do \
 		${LOCALBASE}/bin/scour -i "$${f}" -o "$${f}.tmp" \
@@ -50,7 +47,11 @@ post-post-extract: .PHONY
 		&& ${MV} "$${f}.tmp" "$${f}"; \
 	done' ${SH} {} +
 	cd ${WRKSRC} && ${LOCALBASE}/bin/bun web/scripts/web-build.ts
-	${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
+	if [ -d ${WRKSRC}/vendor/github.com/aws ]; then \
+		${RM} -r ${WRKSRC}/internal/tracing; \
+		${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing; \
+		${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...; \
+	fi
 
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_

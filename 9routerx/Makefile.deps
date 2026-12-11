@@ -47,13 +47,13 @@ GH_TUPLE=	\
 		go-stack:stack:v1.8.0:go_stack_stack/vendor/github.com/go-stack/stack \
 		go-viper:mapstructure:v2.4.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \
 		godbus:dbus:v5.1.0:godbus_dbus_v5/vendor/github.com/godbus/dbus/v5 \
-		golang:crypto:v0.58.0:golang_crypto/vendor/golang.org/x/crypto \
+		golang:crypto:v0.60.0:golang_crypto/vendor/golang.org/x/crypto \
 		golang:image:v0.47.0:golang_image/vendor/golang.org/x/image \
-		golang:net:v0.61.0:golang_net/vendor/golang.org/x/net \
-		golang:sync:v0.24.0:golang_sync/vendor/golang.org/x/sync \
-		golang:sys:v0.49.0:golang_sys/vendor/golang.org/x/sys \
-		golang:term:v0.47.0:golang_term/vendor/golang.org/x/term \
-		golang:text:v0.43.0:golang_text/vendor/golang.org/x/text \
+		golang:net:v0.64.0:golang_net/vendor/golang.org/x/net \
+		golang:sync:v0.25.0:golang_sync/vendor/golang.org/x/sync \
+		golang:sys:v0.50.0:golang_sys/vendor/golang.org/x/sys \
+		golang:term:v0.48.0:golang_term/vendor/golang.org/x/term \
+		golang:text:v0.44.0:golang_text/vendor/golang.org/x/text \
 		google:uuid:v1.6.0:google_uuid/vendor/github.com/google/uuid \
 		gorilla:websocket:d67f41855da4:gorilla_websocket/vendor/github.com/gorilla/websocket \
 		klauspost:compress:v1.20.2:klauspost_compress/vendor/github.com/klauspost/compress \
