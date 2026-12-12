@@ -1,5 +1,5 @@
 PORTNAME=	gh
-PORTVERSION=	2.106.0
+PORTVERSION=	2.107.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local devel
 PKGNAMESUFFIX=	-local
@@ -63,12 +63,13 @@ pre-deps: .PHONY
 pre-deps-all: .PHONY
 	${CP} ${WRKSRC}/vendor/modules.txt ${PATCHDIR}_
 	${RM} ${.CURDIR}/generated.deps.mk
-	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=imdario GHT_PROJ=mergo GHT_PATH=dario.cat/mergo )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=charmbracelet GHT_PROJ=bubbles GHT_PATH=charm.land/bubbles/v2 )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=charmbracelet GHT_PROJ=bubbletea GHT_PATH=charm.land/bubbletea/v2 )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=charmbracelet GHT_PROJ=huh GHT_PATH=charm.land/huh/v2 )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=charmbracelet GHT_PROJ=glamour GHT_PATH=charm.land/glamour/v2 )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=charmbracelet GHT_PROJ=lipgloss GHT_PATH=charm.land/lipgloss/v2 )
+	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=FiloSottile GHT_PROJ=edwards25519 GHT_PATH=filippo.io/edwards25519 )
+	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=imdario GHT_PROJ=mergo GHT_PATH=dario.cat/mergo )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=kubernetes GHT_PROJ=klog GHT_PATH=k8s.io/klog/v2 )
 
 make-from-deps: .PHONY
@@ -81,7 +82,7 @@ post-deps-all: .PHONY
 
 post-extract: .PHONY
 	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor || :
-	# Comment out before make deps
+	# Comment out the following 7 lines before run "make deps"
 	@${RM} -r ${WRKSRC}/internal/barista/observability
 	@${RM} -r ${WRKSRC}/internal/telemetry
 	@${RM} -r ${WRKSRC}/pkg/cmd/send-telemetry
@@ -117,16 +118,16 @@ GH_TUPLE:=	${GH_TUPLE:Nopentracing\:*}
 #-google:go-genproto:f26f9409b101:google_go_genproto_1/vendor/google.golang.org/genproto/googleapis/rpc
 #+google:go-genproto:3a174f9686a8:google_go_genproto_api
 #+google:go-genproto:f26f9409b101:google_go_genproto_rpc
-GH_TUPLE:=	${GH_TUPLE:C,(_.)?/vendor/google\.golang\.org/genproto/googleapis/(api|rpc),,}
+GH_TUPLE:=	${GH_TUPLE:C,(_.)?/vendor/google\.golang\.org/genproto/googleapis/(api|rpc)$,,}
 
 #-charmbracelet:x:v0.8.0:charmbracelet_x_ansi/vendor/github.com/charmbracelet/x/ansi
 #+charmbracelet:x:ansi/v0.8.0:charmbracelet_x_ansi
-GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+)/.*/charmbracelet/x/(ansi|cellbuf|term|termios|windows|exp/ordered),:\2/\1,}
+GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+)/.*/charmbracelet/x/(ansi|cellbuf|term|termios|windows|exp/ordered)$,:\2/\1,}
 
 #-charmbracelet:x:821143405392:charmbracelet_x_slice/vendor/github.com/charmbracelet/x/exp/slice
 #-charmbracelet:x:821143405392:charmbracelet_x_strings/vendor/github.com/charmbracelet/x/exp/strings
 #+charmbracelet:x:821143405392:charmbracelet_x_strings
-GH_TUPLE:=	${GH_TUPLE:C,([^:]+:[^:]+:)([^:]+[^/]+).*/charmbracelet/x/exp/strings,\1\2,1}
+GH_TUPLE:=	${GH_TUPLE:C,([^:]+:[^:]+:)([^:]+[^/]+).*/charmbracelet/x/exp/strings$,\1\2,1}
 GH_TUPLE:=	${GH_TUPLE:N*/charmbracelet/x/exp/slice}
 
 #-go-openapi:swag:v0.24.0:go_openapi_swag_cmdutils/vendor/github.com/go-openapi/swag/cmdutils
@@ -148,7 +149,7 @@ GH_TUPLE+=	go-openapi:swag:v0.29.2:go_openapi_swag/vendor/github.com/go-openapi/
 
 #-charmbracelet:lipgloss:v2.0.2:charmbracelet_lipgloss/vendor/charm.land/lipgloss/v2
 #+charmbracelet:lipgloss:v2.0.2:charmbracelet_lipgloss_charm
-GH_TUPLE:=	${GH_TUPLE:C,([^:]+:[^:]+:)([^:]+[^/]+).*/charm.land/lipgloss/v2,\1\2_charm,1}
+GH_TUPLE:=	${GH_TUPLE:C,([^:]+:[^:]+:)([^:]+[^/]+).*/charm.land/lipgloss/v2$,\1\2_charm,1}
 
 .include <bsd.port.pre.mk>
 

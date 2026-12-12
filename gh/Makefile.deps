@@ -20,11 +20,11 @@ GH_TUPLE=	\
 		charmbracelet:x:821143405392:charmbracelet_x_strings/vendor/github.com/charmbracelet/x/exp/strings \
 		charmbracelet:x:v0.1.0:charmbracelet_x_ordered/vendor/github.com/charmbracelet/x/exp/ordered \
 		charmbracelet:x:v0.1.1:charmbracelet_x_termios/vendor/github.com/charmbracelet/x/termios \
-		charmbracelet:x:v0.11.10:charmbracelet_x_ansi/vendor/github.com/charmbracelet/x/ansi \
+		charmbracelet:x:v0.12.0:charmbracelet_x_ansi/vendor/github.com/charmbracelet/x/ansi \
 		charmbracelet:x:v0.2.2:charmbracelet_x_term/vendor/github.com/charmbracelet/x/term \
 		charmbracelet:x:v0.2.2:charmbracelet_x_windows/vendor/github.com/charmbracelet/x/windows \
 		cli:browser:v1.3.0:cli_browser/vendor/github.com/cli/browser \
-		cli:go-gh:v2.17.0:cli_go_gh_v2/vendor/github.com/cli/go-gh/v2 \
+		cli:go-gh:v2.17.1:cli_go_gh_v2/vendor/github.com/cli/go-gh/v2 \
 		cli:oauth:v1.3.0:cli_oauth/vendor/github.com/cli/oauth \
 		cli:safeexec:v1.0.1:cli_safeexec/vendor/github.com/cli/safeexec \
 		cli:shurcooL-graphql:v0.0.4:cli_shurcool_graphql/vendor/github.com/cli/shurcooL-graphql \
@@ -44,13 +44,13 @@ GH_TUPLE=	\
 		gabriel-vasile:mimetype:v1.4.16:gabriel_vasile_mimetype/vendor/github.com/gabriel-vasile/mimetype \
 		go-logr:logr:v1.4.4:go_logr_logr/vendor/github.com/go-logr/logr \
 		go-logr:stdr:v1.2.2:go_logr_stdr/vendor/github.com/go-logr/stdr \
-		go-openapi:analysis:v1.0.0:go_openapi_analysis/vendor/github.com/go-openapi/analysis \
+		go-openapi:analysis:v1.0.1:go_openapi_analysis/vendor/github.com/go-openapi/analysis \
 		go-openapi:errors:v0.22.9:go_openapi_errors/vendor/github.com/go-openapi/errors \
-		go-openapi:jsonpointer:v1.0.1:go_openapi_jsonpointer/vendor/github.com/go-openapi/jsonpointer \
-		go-openapi:jsonreference:v1.0.2:go_openapi_jsonreference/vendor/github.com/go-openapi/jsonreference \
+		go-openapi:jsonpointer:v1.0.2:go_openapi_jsonpointer/vendor/github.com/go-openapi/jsonpointer \
+		go-openapi:jsonreference:v1.0.3:go_openapi_jsonreference/vendor/github.com/go-openapi/jsonreference \
 		go-openapi:loads:v0.25.3:go_openapi_loads/vendor/github.com/go-openapi/loads \
-		go-openapi:runtime:v0.33.3:go_openapi_runtime/vendor/github.com/go-openapi/runtime \
-		go-openapi:runtime:v0.33.3:go_openapi_runtime_server_middleware/vendor/github.com/go-openapi/runtime/server-middleware \
+		go-openapi:runtime:v0.33.4:go_openapi_runtime/vendor/github.com/go-openapi/runtime \
+		go-openapi:runtime:v0.33.4:go_openapi_runtime_server_middleware/vendor/github.com/go-openapi/runtime/server-middleware \
 		go-openapi:spec:v1.0.1:go_openapi_spec/vendor/github.com/go-openapi/spec \
 		go-openapi:strfmt:v0.27.4:go_openapi_strfmt/vendor/github.com/go-openapi/strfmt \
 		go-openapi:swag:v0.29.2:go_openapi_swag_conv/vendor/github.com/go-openapi/swag/conv \
@@ -62,26 +62,26 @@ GH_TUPLE=	\
 		go-openapi:swag:v0.29.2:go_openapi_swag_stringutils/vendor/github.com/go-openapi/swag/stringutils \
 		go-openapi:swag:v0.29.2:go_openapi_swag_typeutils/vendor/github.com/go-openapi/swag/typeutils \
 		go-openapi:swag:v0.29.2:go_openapi_swag_yamlutils/vendor/github.com/go-openapi/swag/yamlutils \
-		go-openapi:validate:v1.0.0:go_openapi_validate/vendor/github.com/go-openapi/validate \
+		go-openapi:validate:v1.0.1:go_openapi_validate/vendor/github.com/go-openapi/validate \
 		go-viper:mapstructure:v2.5.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \
 		go-yaml:yaml:v3.0.1:go_yaml_yaml/vendor/gopkg.in/yaml.v3 \
 		godbus:dbus:v5.2.2:godbus_dbus_v5/vendor/github.com/godbus/dbus/v5 \
-		golang:crypto:v0.59.0:golang_crypto/vendor/golang.org/x/crypto \
-		golang:mod:v0.42.0:golang_mod/vendor/golang.org/x/mod \
-		golang:net:v0.62.0:golang_net/vendor/golang.org/x/net \
+		golang:crypto:v0.60.0:golang_crypto/vendor/golang.org/x/crypto \
+		golang:mod:v0.43.0:golang_mod/vendor/golang.org/x/mod \
+		golang:net:v0.63.0:golang_net/vendor/golang.org/x/net \
 		golang:sync:v0.25.0:golang_sync/vendor/golang.org/x/sync \
-		golang:sys:v0.50.0:golang_sys/vendor/golang.org/x/sys \
+		golang:sys:v0.51.0:golang_sys/vendor/golang.org/x/sys \
 		golang:term:v0.48.0:golang_term/vendor/golang.org/x/term \
 		golang:text:v0.44.0:golang_text/vendor/golang.org/x/text \
 		google:certificate-transparency-go:v1.4.0:google_certificate_transparency_go/vendor/github.com/google/certificate-transparency-go \
 		google:go-containerregistry:v0.22.1:google_go_containerregistry/vendor/github.com/google/go-containerregistry \
-		google:go-genproto:4341edf3f941:google_go_genproto_api/vendor/google.golang.org/genproto/googleapis/api \
-		google:go-genproto:fad411399dd8:google_go_genproto_rpc/vendor/google.golang.org/genproto/googleapis/rpc \
+		google:go-genproto:2ffab32bce7e:google_go_genproto_api/vendor/google.golang.org/genproto/googleapis/api \
+		google:go-genproto:ce908d29299b:google_go_genproto_rpc/vendor/google.golang.org/genproto/googleapis/rpc \
 		google:shlex:e7afc7fbc510:google_shlex/vendor/github.com/google/shlex \
 		google:uuid:v1.6.0:google_uuid/vendor/github.com/google/uuid \
 		gorilla:css:v1.0.1:gorilla_css/vendor/github.com/gorilla/css \
 		gorilla:websocket:d67f41855da4:gorilla_websocket/vendor/github.com/gorilla/websocket \
-		grpc-ecosystem:grpc-gateway:v2.32.0:grpc_ecosystem_grpc_gateway_v2/vendor/github.com/grpc-ecosystem/grpc-gateway/v2 \
+		grpc-ecosystem:grpc-gateway:v2.33.0:grpc_ecosystem_grpc_gateway_v2/vendor/github.com/grpc-ecosystem/grpc-gateway/v2 \
 		grpc:grpc-go:v1.85.0:grpc_grpc_go/vendor/google.golang.org/grpc \
 		hashicorp:go-version:v1.9.0:hashicorp_go_version/vendor/github.com/hashicorp/go-version \
 		henvic:httpretty:v0.2.0:henvic_httpretty/vendor/github.com/henvic/httpretty \
@@ -89,8 +89,8 @@ GH_TUPLE=	\
 		in-toto:attestation:v1.2.0:in_toto_attestation/vendor/github.com/in-toto/attestation \
 		in-toto:in-toto-golang:v0.11.0:in_toto_in_toto_golang/vendor/github.com/in-toto/in-toto-golang \
 		inconshreveable:mousetrap:v1.1.0:inconshreveable_mousetrap/vendor/github.com/inconshreveable/mousetrap \
-		itchyny:gojq:v0.12.19:itchyny_gojq/vendor/github.com/itchyny/gojq \
-		itchyny:timefmt-go:v0.1.8:itchyny_timefmt_go/vendor/github.com/itchyny/timefmt-go \
+		itchyny:gojq:v0.12.20:itchyny_gojq/vendor/github.com/itchyny/gojq \
+		itchyny:timefmt-go:v0.1.9:itchyny_timefmt_go/vendor/github.com/itchyny/timefmt-go \
 		jedisct1:go-minisign:d2f9f49435c7:jedisct1_go_minisign/vendor/github.com/jedisct1/go-minisign \
 		joho:godotenv:v1.5.1:joho_godotenv/vendor/github.com/joho/godotenv \
 		kballard:go-shellquote:95032a82bc51:kballard_go_shellquote/vendor/github.com/kballard/go-shellquote \
@@ -122,11 +122,11 @@ GH_TUPLE=	\
 		shopspring:decimal:v1.4.0:shopspring_decimal/vendor/github.com/shopspring/decimal \
 		shurcooL:githubv4:48295856cce7:shurcool_githubv4/vendor/github.com/shurcooL/githubv4 \
 		shurcooL:graphql:ed46e5a46466:shurcool_graphql/vendor/github.com/shurcooL/graphql \
-		sigstore:protobuf-specs:v0.5.2:sigstore_protobuf_specs/vendor/github.com/sigstore/protobuf-specs \
-		sigstore:rekor-tiles:v2.4.0:sigstore_rekor_tiles_v2/vendor/github.com/sigstore/rekor-tiles/v2 \
-		sigstore:rekor:v1.5.5:sigstore_rekor/vendor/github.com/sigstore/rekor \
-		sigstore:sigstore-go:v1.4.0:sigstore_sigstore_go/vendor/github.com/sigstore/sigstore-go \
-		sigstore:sigstore:v1.11.1:sigstore_sigstore/vendor/github.com/sigstore/sigstore \
+		sigstore:protobuf-specs:a84bc5ff572a:sigstore_protobuf_specs/vendor/github.com/sigstore/protobuf-specs \
+		sigstore:rekor-tiles:v2.4.2:sigstore_rekor_tiles_v2/vendor/github.com/sigstore/rekor-tiles/v2 \
+		sigstore:rekor:v1.6.1:sigstore_rekor/vendor/github.com/sigstore/rekor \
+		sigstore:sigstore-go:v1.4.1:sigstore_sigstore_go/vendor/github.com/sigstore/sigstore-go \
+		sigstore:sigstore:v1.11.4:sigstore_sigstore/vendor/github.com/sigstore/sigstore \
 		sigstore:timestamp-authority:v2.2.0:sigstore_timestamp_authority_v2/vendor/github.com/sigstore/timestamp-authority/v2 \
 		sirupsen:logrus:v1.9.4:sirupsen_logrus/vendor/github.com/sirupsen/logrus \
 		spf13:cast:v1.10.0:spf13_cast/vendor/github.com/spf13/cast \
@@ -134,7 +134,7 @@ GH_TUPLE=	\
 		spf13:pflag:v1.1.0:spf13_pflag/vendor/github.com/spf13/pflag \
 		stretchr:objx:v0.5.3:stretchr_objx/vendor/github.com/stretchr/objx \
 		stretchr:testify:v1.12.1:stretchr_testify/vendor/github.com/stretchr/testify \
-		theupdateframework:go-tuf:v2.4.2:theupdateframework_go_tuf_v2/vendor/github.com/theupdateframework/go-tuf/v2 \
+		theupdateframework:go-tuf:v2.6.0:theupdateframework_go_tuf_v2/vendor/github.com/theupdateframework/go-tuf/v2 \
 		thlib:go-timezone-local:v0.0.9:thlib_go_timezone_local/vendor/github.com/thlib/go-timezone-local \
 		transparency-dev:formats:v0.1.1:transparency_dev_formats/vendor/github.com/transparency-dev/formats \
 		transparency-dev:merkle:v0.0.2:transparency_dev_merkle/vendor/github.com/transparency-dev/merkle \
@@ -146,6 +146,7 @@ GH_TUPLE=	\
 		# Mirrors for the following packages are not currently known, please look them up and handle these tuples manually:
 		#	::010543cac1a0:group_name/vendor/charm.land/glamour/v2 (from charm.land/glamour/v2@010543cac1a0)
 		#	::v1.0.2:group_name/vendor/dario.cat/mergo (from dario.cat/mergo@v1.0.2)
+		#	::v1.2.0:group_name/vendor/filippo.io/edwards25519 (from filippo.io/edwards25519@v1.2.0)
 		#	::v1.2.1:group_name/vendor/go.opentelemetry.io/auto/sdk (from go.opentelemetry.io/auto/sdk@v1.2.1)
 		#	::v1.47.0:group_name/vendor/go.opentelemetry.io/otel (from go.opentelemetry.io/otel@v1.47.0)
 		#	::v1.47.0:group_name/vendor/go.opentelemetry.io/otel/log (from go.opentelemetry.io/otel/log@v1.47.0)
@@ -153,8 +154,8 @@ GH_TUPLE=	\
 		#	::v1.47.0:group_name/vendor/go.opentelemetry.io/otel/trace (from go.opentelemetry.io/otel/trace@v1.47.0)
 		#	::v2.0.3:group_name/vendor/charm.land/huh/v2 (from charm.land/huh/v2@v2.0.3)
 		#	::v2.1.1:group_name/vendor/charm.land/lipgloss/v2 (from charm.land/lipgloss/v2@v2.1.1)
-		#	::v2.1.2:group_name/vendor/charm.land/bubbletea/v2 (from charm.land/bubbletea/v2@v2.1.2)
 		#	::v2.140.0:group_name/vendor/k8s.io/klog/v2 (from k8s.io/klog/v2@v2.140.0)
+		#	::v2.2.0:group_name/vendor/charm.land/bubbletea/v2 (from charm.land/bubbletea/v2@v2.2.0)
 		#	::v2.2.2:group_name/vendor/charm.land/bubbles/v2 (from charm.land/bubbles/v2@v2.2.2)
 		#	::v3.0.5:group_name/vendor/go.yaml.in/yaml/v3 (from go.yaml.in/yaml/v3@v3.0.5)
 		#	::v3.5.2:group_name/vendor/gotest.tools/v3 (from gotest.tools/v3@v3.5.2)
