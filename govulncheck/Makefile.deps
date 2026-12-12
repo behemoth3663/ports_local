@@ -1,7 +1,7 @@
 GH_TUPLE=	\
-		golang:mod:v0.43.0:golang_mod/vendor/golang.org/x/mod \
+		golang:mod:v0.44.0:golang_mod/vendor/golang.org/x/mod \
 		golang:sync:v0.25.0:golang_sync/vendor/golang.org/x/sync \
-		golang:tools:v0.53.0:golang_tools/vendor/golang.org/x/tools \
+		golang:tools:v0.54.0:golang_tools/vendor/golang.org/x/tools \
 		google:go-cmdtest:55ab3332a786:google_go_cmdtest/vendor/github.com/google/go-cmdtest \
 		google:go-cmp:v0.6.0:google_go_cmp/vendor/github.com/google/go-cmp \
 		google:renameio:v0.1.0:google_renameio/vendor/github.com/google/renameio
