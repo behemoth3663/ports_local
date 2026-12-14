@@ -1,7 +1,7 @@
 PORTNAME=	strip-merge
-PORTVERSION=	0.1.47
+PORTVERSION=	0.1.48
 DISTVERSIONPREFIX=	v
-CATEGORIES=	local misc
+CATEGORIES=	local textproc
 
 MAINTAINER=	none@freebsd.org
 COMMENT=	Strip merge() from inputs in a terragrunt.hcl
