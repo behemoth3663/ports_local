@@ -1,6 +1,6 @@
 PORTNAME=	gopls
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.24.0
+DISTVERSION=	0.25.0
 CATEGORIES=	local devel
 PKGNAMESUFFIX=	-local
 
@@ -32,6 +32,24 @@ PLIST_FILES=	bin/${PORTNAME}
 M2T_OFFLINE=	true
 .export	M2T_OFFLINE
 
+clean-unused: .PHONY clean patch
+	${RM} -r ${WRKSRC}/vendor
+	( ${MAKE} -C ${.CURDIR} gomod-vendor | \
+		${GREP} --extended-regexp --invert-match '^(/|=+>|\*+[[:blank:]]+Error)' | \
+		${SED} -r -e '/\r$$/d' -e '/^[[:blank:]]+"message":/d' -e '/\\}/d' -e '/^[[:blank:]]*$$/d' \
+		> ${.CURDIR}/Makefile.deps )
+	${CP} ${WRKSRC}/vendor/modules.txt ${PATCHDIR}
+	${PATCH} --directory ${.CURDIR} < ${.CURDIR}/patch-Makefile.deps
+	( ${MAKE} -C ${.CURDIR} makesum )
+
+.if "${.TARGETS:M*deps}" == ""
+post-extract: .PHONY
+	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
+	@${RM} -r ${WRKSRC}/internal/telemetry
+	@${RM} -r ${WRKSRC}/vendor/golang.org/x/tools/gopls
+	@${FIND} ${WRKSRC} -name counters.go -type f -delete
+.endif
+
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
 
@@ -49,22 +67,16 @@ make-from-deps: .PHONY
 post-deps-all: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${MV} ${PATCHDIR}_ ${PATCHDIR} || :
 
-post-extract: .PHONY
-.if "${.TARGETS:M*deps}" == ""
-	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
-	@${RM} -r ${WRKSRC}/vendor/golang.org/x/tools/gopls
-	@${RM} -r ${WRKSRC}/internal/telemetry
-	@${FIND} ${WRKSRC} -name counters.go -type f -delete
-.endif
-
 .include "${}/etc/make.d/go-deps.mk"
 .sinclude "${.CURDIR}/Makefile.deps"
 
 #-golang:telemetry:cc96b6e0d3d9:golang_telemetry/vendor/golang.org/x/telemetry
 GH_TUPLE:=	${GH_TUPLE:Ngolang\:telemetry\:*}
 
+GH_TUPLE+=	golang:vuln:v1.9.0:golang_vuln/vendor/golang.org/x/vuln
+
 .sinclude "${.CURDIR}/generated.deps.mk"
 
-GH_TUPLE:=	${GH_TUPLE:S|/typeparams||1}
+GH_TUPLE:=	${GH_TUPLE:S|/typeparams$||1}
 
 .include <bsd.port.mk>

@@ -1,4 +1,4 @@
---- internal/server/general.go.orig	2026-09-30 18:55:09 UTC
+--- internal/server/general.go.orig	2026-12-04 19:54:01 UTC
 +++ internal/server/general.go
 @@ -22,7 +22,6 @@ import (
  	"strings"
@@ -15,8 +15,8 @@
 -	"golang.org/x/tools/gopls/internal/telemetry"
  	"golang.org/x/tools/gopls/internal/util/bug"
  	"golang.org/x/tools/gopls/internal/util/goversion"
- 	"golang.org/x/tools/internal/event"
-@@ -45,12 +43,6 @@ func (s *server) Initialize(ctx context.Context, param
+ 	"golang.org/x/tools/internal/collection/set"
+@@ -46,12 +44,6 @@ func (s *server) Initialize(ctx context.Context, param
  	ctx, done := event.Start(ctx, "server.Initialize")
  	defer done()
  
@@ -29,7 +29,7 @@
  	s.stateMu.Lock()
  	if s.state >= serverInitializing {
  		defer s.stateMu.Unlock()
-@@ -346,9 +338,6 @@ func (s *server) checkViewGoVersions() {
+@@ -350,9 +342,6 @@ func (s *server) checkViewGoVersions() {
  		if oldestVersion == -1 || viewVersion < oldestVersion {
  			oldestVersion, fromBuild = viewVersion, false
  		}
@@ -39,7 +39,7 @@
  	}
  
  	if msg, isError := goversion.Message(oldestVersion, fromBuild); msg != "" {
-@@ -659,18 +648,6 @@ func (s *server) newFolder(ctx context.Context, folder
+@@ -656,18 +645,6 @@ func (s *server) newFolder(ctx context.Context, folder
  		return nil, err
  	}
  
@@ -58,7 +58,7 @@
  	// Record whether a driver is in use so that it appears in the
  	// user's telemetry upload. Although we can't correlate the
  	// driver information with the crash or bug.Report at the
-@@ -678,9 +655,6 @@ func (s *server) newFolder(ctx context.Context, folder
+@@ -675,9 +652,6 @@ func (s *server) newFolder(ctx context.Context, folder
  	// driver tend to do so most of the time, so we'll get a
  	// strong clue. See #60890 for an example of an issue where
  	// this information would have been helpful.
@@ -68,8 +68,8 @@
  
  	return &cache.Folder{
  		Dir:     folder,
-@@ -732,10 +706,9 @@ func (s *server) eventuallyShowMessage(ctx context.Con
- 	s.notifications = append(s.notifications, msg)
+@@ -731,10 +705,9 @@ func (s *server) eventuallyShowMessage(ctx context.Con
+ 	s.stateMu.Unlock()
  }
  
 -func (s *server) handleOptionResult(ctx context.Context, applied []telemetry.CounterPath, optionErrors []error) {
@@ -80,7 +80,7 @@
  	}
  
  	var warnings, errs []string
-@@ -826,69 +799,4 @@ func (s *server) Exit(ctx context.Context) error {
+@@ -831,74 +804,4 @@ func (s *server) Exit(ctx context.Context) error {
  	// We don't terminate the process on a normal exit, we just allow it to
  	// close naturally if needed after the connection is closed.
  	return nil
@@ -135,6 +135,11 @@
 -		{"Antigravity", "gopls/client:antigravity"},
 -		{"Jetski", "gopls/client:antigravity"},
 -		{"Windsurf", "gopls/client:windsurf"},
+-
+-		// https://github.com/unstablebuild/rune/blob/22d6a52611c6f7a18d5948724a06616e3b345f19/internal/ide/idelsp/server.go#L44
+-		{"rune", "gopls/client:rune"},
+-
+-		// TODO: add 'gopls-cli' once telemetry proposal is approved.
 -	} {
 -		if strings.HasPrefix(clientName, cli.clientNamePrefix) {
 -			counter.Inc(cli.telemetryKey)

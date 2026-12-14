@@ -1,0 +1,9 @@
+--- Makefile.deps.orig	2026-12-14 15:08:23 UTC
++++ Makefile.deps
+@@ -28,6 +28,3 @@ GH_TUPLE=	\
+ 		# Mirrors for the following packages are not currently known, please look them up and handle these tuples manually:
+ 		#	::e3970619a1a4:group_name/vendor/golang.org/x/exp/typeparams (from golang.org/x/exp/typeparams@e3970619a1a4)
+ 		#	::v2.6.0:group_name/vendor/mvdan.cc/xurls/v2 (from mvdan.cc/xurls/v2@v2.6.0)
+-post-extract:
+-	@${MKDIR} ${WRKSRC}/vendor/golang.org/x
+-	@${RLN} ${WRKSRC_fsnotify_fsnotify} ${WRKSRC}/vendor/golang.org/x/vuln
