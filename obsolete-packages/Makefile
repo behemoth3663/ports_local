@@ -1,5 +1,5 @@
 PORTNAME=	obsolete-packages
-PORTVERSION=	0.1.47
+PORTVERSION=	0.1.48
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local ports-mgmt
 
