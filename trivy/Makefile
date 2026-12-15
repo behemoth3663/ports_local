@@ -1,5 +1,5 @@
 PORTNAME=	trivy
-PORTVERSION=	0.76.2
+PORTVERSION=	0.77.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local security
 PKGNAMESUFFIX=	-local
@@ -12,6 +12,8 @@ LICENSE=	APACHE20
 
 ONLY_FOR_ARCHS=		aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	module modernc.org/sqlite only supported on aarch64 and amd64
+
+BUILD_DEPENDS+=	ast:local/ast
 
 USES=		go:modules
 
@@ -39,6 +41,9 @@ pre-build: .PHONY
 	${RM} ${WRKSRC}/vendor/github.com/docker/cli/cli/command/telemetry_docker.go
 	${RM} ${WRKSRC}/vendor/github.com/dylibso/observe-sdk/go/otel_formatter.go
 	${RM} ${WRKSRC}/vendor/github.com/go-openapi/runtime/client/opentelemetry.go
+	${RM} ${WRKSRC}/vendor/github.com/googleapis/gax-go/v2/telemetry.go
+	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
+	${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
 post-install: .PHONY
 	${MKDIR} ${STAGEDIR}${DATADIR}
