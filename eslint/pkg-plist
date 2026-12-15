@@ -72,6 +72,7 @@ lib/node_modules/eslint/lib/shared/assert.js
 lib/node_modules/eslint/lib/shared/runtime-info.js
 lib/node_modules/eslint/lib/shared/message-counts.js
 lib/node_modules/eslint/lib/shared/deep-merge-arrays.js
+lib/node_modules/eslint/lib/shared/rule-filter.js
 lib/node_modules/eslint/lib/shared/naming.js
 lib/node_modules/eslint/lib/shared/relative-module-resolver.js
 lib/node_modules/eslint/lib/shared/serialization.js
@@ -260,6 +261,7 @@ lib/node_modules/eslint/lib/rules/utils/unicode/is-regional-indicator-symbol.js
 lib/node_modules/eslint/lib/rules/utils/unicode/is-emoji-modifier.js
 lib/node_modules/eslint/lib/rules/utils/unicode/index.js
 lib/node_modules/eslint/lib/rules/utils/unicode/is-combining-character.js
+lib/node_modules/eslint/lib/rules/utils/fix-utils.js
 lib/node_modules/eslint/lib/rules/utils/fix-tracker.js
 lib/node_modules/eslint/lib/rules/utils/regular-expressions.js
 lib/node_modules/eslint/lib/rules/utils/code-path-utils.js
@@ -418,6 +420,11 @@ lib/node_modules/eslint/lib/rules/no-case-declarations.js
 lib/node_modules/eslint/lib/rules/no-mixed-operators.js
 lib/node_modules/eslint/lib/rule-tester/rule-tester.js
 lib/node_modules/eslint/lib/rule-tester/index.js
+lib/node_modules/eslint/node_modules/flatted/rust/Cargo.toml
+lib/node_modules/eslint/node_modules/flatted/rust/README.md
+lib/node_modules/eslint/node_modules/flatted/rust/src/main.rs
+lib/node_modules/eslint/node_modules/flatted/rust/src/lib.rs
+lib/node_modules/eslint/node_modules/flatted/rust/src/value.rs
 lib/node_modules/eslint/node_modules/flatted/golang/README.md
 lib/node_modules/eslint/node_modules/flatted/golang/pkg/flatted/flatted.go
 lib/node_modules/eslint/node_modules/flatted/types/index.d.ts
@@ -580,11 +587,6 @@ lib/node_modules/eslint/node_modules/fast-json-stable-stringify/test/nested.js
 lib/node_modules/eslint/node_modules/fast-json-stable-stringify/test/to-json.js
 lib/node_modules/eslint/node_modules/fast-json-stable-stringify/test/str.js
 lib/node_modules/eslint/node_modules/fast-json-stable-stringify/.eslintrc.yml
-lib/node_modules/eslint/node_modules/esrecurse/esrecurse.js
-lib/node_modules/eslint/node_modules/esrecurse/README.md
-lib/node_modules/eslint/node_modules/esrecurse/package.json
-lib/node_modules/eslint/node_modules/esrecurse/gulpfile.babel.js
-lib/node_modules/eslint/node_modules/esrecurse/.babelrc
 lib/node_modules/eslint/node_modules/natural-compare/index.js
 lib/node_modules/eslint/node_modules/natural-compare/README.md
 lib/node_modules/eslint/node_modules/natural-compare/package.json
@@ -593,10 +595,6 @@ lib/node_modules/eslint/node_modules/@types/estree/flow.d.ts
 lib/node_modules/eslint/node_modules/@types/estree/LICENSE
 lib/node_modules/eslint/node_modules/@types/estree/README.md
 lib/node_modules/eslint/node_modules/@types/estree/package.json
-lib/node_modules/eslint/node_modules/@types/esrecurse/index.d.ts
-lib/node_modules/eslint/node_modules/@types/esrecurse/LICENSE
-lib/node_modules/eslint/node_modules/@types/esrecurse/README.md
-lib/node_modules/eslint/node_modules/@types/esrecurse/package.json
 lib/node_modules/eslint/node_modules/@types/json-schema/index.d.ts
 lib/node_modules/eslint/node_modules/@types/json-schema/LICENSE
 lib/node_modules/eslint/node_modules/@types/json-schema/README.md
@@ -773,6 +771,7 @@ lib/node_modules/eslint/node_modules/eslint-scope/lib/variable.js
 lib/node_modules/eslint/node_modules/eslint-scope/lib/referencer.js
 lib/node_modules/eslint/node_modules/eslint-scope/lib/pattern-visitor.js
 lib/node_modules/eslint/node_modules/eslint-scope/lib/reference.js
+lib/node_modules/eslint/node_modules/eslint-scope/lib/visitor.js
 lib/node_modules/eslint/node_modules/eslint-scope/lib/index.js
 lib/node_modules/eslint/node_modules/eslint-scope/lib/definition.js
 lib/node_modules/eslint/node_modules/eslint-scope/lib/index.d.cts
