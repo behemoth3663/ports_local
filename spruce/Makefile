@@ -1,5 +1,5 @@
 PORTNAME=	spruce
-PORTVERSION=	1.35.29
+PORTVERSION=	1.35.30
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local textproc
 
@@ -8,6 +8,8 @@ COMMENT=	YAML & JSON merging tool
 WWW=		https://${GO_MODULE}
 
 LICENSE=	MIT
+
+BUILD_DEPENDS+=	ast:local/ast
 
 USES=		go:modules
 
@@ -24,7 +26,8 @@ PLIST_FILES=	bin/${PORTNAME}
 
 pre-build: .PHONY
 	${RM} -r ${WRKSRC}/vendor/go.opentelemetry.io
-	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
 	${RM} ${WRKSRC}/vendor/github.com/googleapis/gax-go/v2/telemetry.go
+	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
+	${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
 .include <bsd.port.mk>
