@@ -35,10 +35,10 @@ GH_TUPLE=	\
 		go-logr:logr:v1.4.4:go_logr_logr/vendor/github.com/go-logr/logr \
 		go-logr:stdr:v1.2.2:go_logr_stdr/vendor/github.com/go-logr/stdr \
 		go-warnings:warnings:v0.1.2:go_warnings_warnings/vendor/gopkg.in/warnings.v0 \
-		golang:crypto:v0.59.0:golang_crypto/vendor/golang.org/x/crypto \
+		golang:crypto:v0.60.0:golang_crypto/vendor/golang.org/x/crypto \
 		golang:groupcache:2c02b8208cf8:golang_groupcache/vendor/github.com/golang/groupcache \
 		golang:mod:v0.43.0:golang_mod/vendor/golang.org/x/mod \
-		golang:net:v0.62.0:golang_net/vendor/golang.org/x/net \
+		golang:net:v0.64.0:golang_net/vendor/golang.org/x/net \
 		golang:oauth2:v0.38.0:golang_oauth2/vendor/golang.org/x/oauth2 \
 		golang:sync:v0.25.0:golang_sync/vendor/golang.org/x/sync \
 		golang:sys:v0.50.0:golang_sys/vendor/golang.org/x/sys \

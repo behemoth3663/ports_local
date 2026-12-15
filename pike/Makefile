@@ -1,5 +1,5 @@
 PORTNAME=	pike
-PORTVERSION=	1.0.17
+PORTVERSION=	1.0.18
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local sysutils
 
@@ -8,6 +8,8 @@ COMMENT=	Determine permissions or policy required for IaC code
 WWW=		https://github.com/${GH_ACCOUNT}/${GH_PROJECT}
 
 LICENSE=	APACHE20
+
+BUILD_DEPENDS+=	ast:local/ast
 
 USES=		go:modules
 
@@ -28,6 +30,10 @@ post-extract: .PHONY
 	@${RM} ${WRKSRC}/vendor/github.com/googleapis/gax-go/v2/telemetry.go
 	@${MKDIR} ${WRKSRC}/vendor/google.golang.org/genproto/googleapis
 	@${TEST} -z ${WRKSRC_google_go_genproto_rpc} || ${RLN} ${WRKSRC_google_go_genproto_rpc}/googleapis/rpc ${WRKSRC}/vendor/google.golang.org/genproto/googleapis
+	if [ -d ${WRKSRC}/vendor/github.com/aws ]; then \
+		${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing; \
+		${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...; \
+	fi
 
 post-patch: .PHONY
 	${REINPLACE_CMD} -r \
