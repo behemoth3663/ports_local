@@ -1,5 +1,5 @@
 PORTNAME=	get-next-version
-PORTVERSION=	2.8.3
+PORTVERSION=	2.8.4
 CATEGORIES=	local sysutils
 
 MAINTAINER=	none@freebsd.org
@@ -42,6 +42,6 @@ post-deps-all: .PHONY
 
 COMMIT_CMD=	git ls-remote \
 		https://github.com/${GH_ACCOUNT}/${GH_PROJECT} \
-		refs/tags/${DISTVERSIONFULL} | cut -c1-7
+		refs/tags/${DISTVERSIONFULL} | ${CUT} -c1-7
 
 .include <bsd.port.post.mk>
