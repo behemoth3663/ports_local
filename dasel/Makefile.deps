@@ -1,7 +1,8 @@
 GH_TUPLE=	\
 		agext:levenshtein:v1.2.1:agext_levenshtein/vendor/github.com/agext/levenshtein \
-		alecthomas:kong:v1.14.0:alecthomas_kong/vendor/github.com/alecthomas/kong \
+		alecthomas:kong:v1.17.0:alecthomas_kong/vendor/github.com/alecthomas/kong \
 		apparentlymart:go-textseg:v15.0.0:apparentlymart_go_textseg_v15/vendor/github.com/apparentlymart/go-textseg/v15 \
+		apparentlymart:go-textseg:v17.0.1:apparentlymart_go_textseg_v17/vendor/github.com/apparentlymart/go-textseg/v17 \
 		atotto:clipboard:v0.1.4:atotto_clipboard/vendor/github.com/atotto/clipboard \
 		aymanbagabas:go-osc52:v2.0.1:aymanbagabas_go_osc52_v2/vendor/github.com/aymanbagabas/go-osc52/v2 \
 		charmbracelet:bubbles:v1.0.0:charmbracelet_bubbles/vendor/github.com/charmbracelet/bubbles \
@@ -15,8 +16,8 @@ GH_TUPLE=	\
 		clipperhouse:stringish:v0.1.1:clipperhouse_stringish/vendor/github.com/clipperhouse/stringish \
 		clipperhouse:uax29:v2.5.0:clipperhouse_uax29_v2/vendor/github.com/clipperhouse/uax29/v2 \
 		erikgeiser:coninput:1c3628e74d0f:erikgeiser_coninput/vendor/github.com/erikgeiser/coninput \
-		go-ini:ini:v1.67.0:go_ini_ini/vendor/gopkg.in/ini.v1 \
-		goccy:go-json:v0.10.6:goccy_go_json/vendor/github.com/goccy/go-json \
+		go-ini:ini:v1.68.0:go_ini_ini/vendor/gopkg.in/ini.v1 \
+		goccy:go-json:v0.12.0:goccy_go_json/vendor/github.com/goccy/go-json \
 		golang:mod:v0.26.0:golang_mod/vendor/golang.org/x/mod \
 		golang:sync:v0.16.0:golang_sync/vendor/golang.org/x/sync \
 		golang:sys:v0.38.0:golang_sys/vendor/golang.org/x/sys \
@@ -32,12 +33,11 @@ GH_TUPLE=	\
 		muesli:ansi:276c6243b2f6:muesli_ansi/vendor/github.com/muesli/ansi \
 		muesli:cancelreader:v0.2.2:muesli_cancelreader/vendor/github.com/muesli/cancelreader \
 		muesli:termenv:v0.16.0:muesli_termenv/vendor/github.com/muesli/termenv \
-		pelletier:go-toml:a0e846496753:pelletier_go_toml_v2/vendor/github.com/pelletier/go-toml/v2 \
+		pelletier:go-toml:v2.4.3:pelletier_go_toml_v2/vendor/github.com/pelletier/go-toml/v2 \
 		rivo:uniseg:v0.4.7:rivo_uniseg/vendor/github.com/rivo/uniseg \
-		stretchr:testify:v1.11.1:stretchr_testify/vendor/github.com/stretchr/testify \
 		xo:terminfo:abceb7e1c41e:xo_terminfo/vendor/github.com/xo/terminfo \
-		yaml:go-yaml:v4.0.0-rc.3:yaml_go_yaml/vendor/go.yaml.in/yaml/v4 \
-		zclconf:go-cty:v1.17.0:zclconf_go_cty/vendor/github.com/zclconf/go-cty
+		yaml:go-yaml:v4.0.0:yaml_go_yaml/vendor/go.yaml.in/yaml/v4 \
+		zclconf:go-cty:v1.20.0:zclconf_go_cty/vendor/github.com/zclconf/go-cty
 post-extract:
 	@${RM} -r ${WRKSRC}/vendor/github.com/charmbracelet/x/ansi
 	@${RLN} ${WRKSRC_charmbracelet_x_ansi}/ansi ${WRKSRC}/vendor/github.com/charmbracelet/x/ansi
