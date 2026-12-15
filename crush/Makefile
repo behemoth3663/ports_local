@@ -1,5 +1,5 @@
 PORTNAME=	crush
-PORTVERSION=	0.104.0
+PORTVERSION=	1.0.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local misc devel
 PKGNAMESUFFIX=	-local
@@ -28,7 +28,7 @@ PORTDOCS=	README.md
 OPTIONS_DEFINE=		COMPLETIONS DOCS MANPAGES
 OPTIONS_DEFAULT=	COMPLETIONS MANPAGES
 
-COMPLETIONS_DESC=		Build and/or install shell completions
+COMPLETIONS_DESC=	Build and/or install shell completions
 
 COMPLETIONS_PLIST_FILES=etc/bash_completion.d/${PORTNAME} \
 			share/fish/completions/${PORTNAME}.fish \
@@ -49,8 +49,7 @@ pre-build: .PHONY
 post-build-COMPLETIONS-on:
 	@${MKDIR} ${GO_WRKSRC}/completions
 .for _sh in bash fish zsh
-	${GO_WRKDIR_BIN}/${PORTNAME} completion ${_sh} > \
-		${GO_WRKSRC}/completions/${PORTNAME}.${_sh}
+	${GO_WRKDIR_BIN}/${PORTNAME} completion ${_sh} > ${GO_WRKSRC}/completions/${PORTNAME}.${_sh}
 .endfor
 
 post-build-MANPAGES-on:
@@ -69,7 +68,6 @@ post-install-DOCS-on:
 	${INSTALL_MAN} ${PORTDOCS:S|^|${GO_WRKSRC}/|} ${STAGEDIR}${DOCSDIR}
 
 post-install-MANPAGES-on:
-	${INSTALL_MAN} ${GO_WRKSRC}/manpages/${PORTNAME}.1 \
-		${STAGEDIR}/${PREFIX}/share/man/man1
+	${INSTALL_MAN} ${GO_WRKSRC}/manpages/${PORTNAME}.1 ${STAGEDIR}/${PREFIX}/share/man/man1
 
 .include <bsd.port.mk>
