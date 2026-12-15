@@ -1,5 +1,5 @@
 PORTNAME=	rclone
-PORTVERSION=	1.76.0
+PORTVERSION=	1.76.1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local net
 PKGNAMESUFFIX=	-local
@@ -12,6 +12,8 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss
+
+BUILD_DEPENDS+=	ast:local/ast
 
 USES=		go:modules
 GO_MODULE=	github.com/${PORTNAME}/${PORTNAME}
@@ -35,6 +37,8 @@ CMOUNT_VARS=		GO_BUILDFLAGS+="-tags cmount"
 pre-build: .PHONY
 	${RM} -r ${WRKSRC}/vendor/go.opentelemetry.io
 	${RM} ${WRKSRC}/vendor/github.com/googleapis/gax-go/v2/telemetry.go
+	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
+	${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
 post-install: .PHONY
 	${INSTALL_MAN} ${WRKSRC}/${PORTNAME}.1 ${STAGEDIR}${PREFIX}/share/man/man1
