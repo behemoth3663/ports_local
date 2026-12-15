@@ -1,5 +1,5 @@
-TIMESTAMP = 1794948197
-SHA256 (go/local_infracost/infracost-v0.10.50/v0.10.50.mod) = 7af651dda192024bc02ea43a3c74928093f761bd749774425f928c71dbce35e7
-SIZE (go/local_infracost/infracost-v0.10.50/v0.10.50.mod) = 15787
-SHA256 (go/local_infracost/infracost-v0.10.50/v0.10.50.zip) = 53279602ec13052d2d5b99eece5a19b2c2ac3605357f57af0f884c7cf3927589
-SIZE (go/local_infracost/infracost-v0.10.50/v0.10.50.zip) = 7291673
+TIMESTAMP = 1797375645
+SHA256 (go/local_infracost/infracost-v0.10.54/v0.10.54.mod) = 16b189c13012bb462fe61e7f51b8134f7804d8547ac997d043acaec36da16b87
+SIZE (go/local_infracost/infracost-v0.10.54/v0.10.54.mod) = 16025
+SHA256 (go/local_infracost/infracost-v0.10.54/v0.10.54.zip) = d4c51ed01748f830eb82ab87fe8cfbf5d1188417e8f6946ee9ea189f0dc3ec3c
+SIZE (go/local_infracost/infracost-v0.10.54/v0.10.54.zip) = 7299330
