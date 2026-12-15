@@ -1,5 +1,5 @@
 PORTNAME=	ssosync
-PORTVERSION=	2.12.2
+PORTVERSION=	2.12.3
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local sysutils
 
@@ -9,7 +9,8 @@ WWW=		https://github.com/${GH_ACCOUNT}/${GH_PROJECT}
 
 LICENSE=	APACHE20
 
-BUILD_DEPENDS=	git:devel/git
+BUILD_DEPENDS+=	ast:local/ast
+BUILD_DEPENDS+=	git:devel/git
 
 USES=		go:modules
 
@@ -34,6 +35,10 @@ post-extract: .PHONY
 	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
 	@${FIND} ${WRKSRC} -name '*_test.go' -type f -delete
 	@${RM} ${WRKSRC}/vendor/github.com/googleapis/gax-go/v2/telemetry.go
+	if [ -d ${WRKSRC}/vendor/github.com/aws ]; then \
+		${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing; \
+		${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...; \
+	fi
 
 pre-deps-all: .PHONY
 	${CP} ${WRKSRC}/vendor/modules.txt ${PATCHDIR}_
@@ -59,15 +64,15 @@ post-deps-all: .PHONY
 #-aws:aws-sdk-go-v2:v1.30.3:aws_aws_sdk_go_v2_sts/vendor/github.com/aws/aws-sdk-go-v2/service/sts
 GH_TUPLE:=	${GH_TUPLE:N*/vendor/github.com/aws/aws-sdk-go-v2/*}
 
-GH_TUPLE:=	${GH_TUPLE:S|/gax-go/v2|/gax-go|1}
+GH_TUPLE:=	${GH_TUPLE:S|/gax-go/v2$|/gax-go|1}
 
 #-googleapis:google-cloud-go:v0.16.4:googleapis_google_cloud_go_auth/vendor/cloud.google.com/go/auth
 #+googleapis:google-cloud-go:auth/v0.16.4:googleapis_google_cloud_go_auth/vendor/cloud.google.com/go
-GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+/.*/cloud.google.com/go)/(auth),:\2/\1,1}
+GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+/.*/cloud.google.com/go)/(auth)$,:\2/\1,1}
 
 #-google:go-genproto:a7a43d27e69b:google_go_genproto/vendor/google.golang.org/genproto/googleapis/rpc
 #+google:go-genproto:a7a43d27e69b:google_go_genproto/vendor/google.golang.org/genproto/googleapis
-GH_TUPLE:=	${GH_TUPLE:S|/googleapis/rpc||1}
+GH_TUPLE:=	${GH_TUPLE:S|/googleapis/rpc$||1}
 
 .sinclude "${.CURDIR}/generated.deps.mk"
 .include <bsd.port.pre.mk>

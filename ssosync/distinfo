@@ -1,6 +1,6 @@
-TIMESTAMP = 1795351836
-SHA256 (awslabs-ssosync-v2.12.2_GH0.tar.gz) = fe1aa811ae1df5f6da9290b743c71e965fc92bea20eda9a146ca4dcf5914d662
-SIZE (awslabs-ssosync-v2.12.2_GH0.tar.gz) = 335184
+TIMESTAMP = 1797369200
+SHA256 (awslabs-ssosync-v2.12.3_GH0.tar.gz) = 2a535177ead18975a9ce7947b5c2bdc49d9951a58094039c2619248ce77070e2
+SIZE (awslabs-ssosync-v2.12.3_GH0.tar.gz) = 340151
 SHA256 (BurntSushi-toml-v1.6.0_GH0.tar.gz) = eecda85357b0df8b623191a027de3ce43282cceb403f412200a6c5f9776b2098
 SIZE (BurntSushi-toml-v1.6.0_GH0.tar.gz) = 142004
 SHA256 (aws-aws-lambda-go-v1.54.0_GH0.tar.gz) = d4a3df2c57bb58854a5fb4ccbe62511aaf5c9018befc56829912f5480b855ecc
