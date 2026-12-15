@@ -31,6 +31,8 @@ GH_TUPLE=	\
 		charmbracelet:x:2c3ea96c31dd:charmbracelet_x_cellbuf \
 		charmbracelet:x:ansi/v0.10.1:charmbracelet_x_ansi \
 		charmbracelet:x:term/v0.2.1:charmbracelet_x_term/vendor/github.com/charmbracelet/x \
+		chromedp:cdproto:v0.161.4:chromedp_cdproto/vendor/github.com/chromedp/cdproto \
+		chromedp:chromedp:v0.24.8:chromedp_chromedp/vendor/github.com/chromedp/chromedp \
 		cloudflare:circl:v1.6.3:cloudflare_circl/vendor/github.com/cloudflare/circl \
 		cpuguy83:go-md2man:v2.0.7:cpuguy83_go_md2man_v2/vendor/github.com/cpuguy83/go-md2man/v2 \
 		dustin:go-humanize:v1.0.1:dustin_go_humanize/vendor/github.com/dustin/go-humanize \
@@ -44,6 +46,7 @@ GH_TUPLE=	\
 		getlantern:ops:d70cb0d6f85f:getlantern_ops/vendor/github.com/getlantern/ops \
 		getlantern:systray:v1.2.2:getlantern_systray/vendor/github.com/getlantern/systray \
 		go-chi:chi:v5.4.0:go_chi_chi_v5/vendor/github.com/go-chi/chi/v5 \
+		go-json-experiment:json:44df1a37e875:go_json_experiment_json/vendor/github.com/go-json-experiment/json \
 		go-stack:stack:v1.8.0:go_stack_stack/vendor/github.com/go-stack/stack \
 		go-viper:mapstructure:v2.4.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \
 		godbus:dbus:v5.1.0:godbus_dbus_v5/vendor/github.com/godbus/dbus/v5 \
