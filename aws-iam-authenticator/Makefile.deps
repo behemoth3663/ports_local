@@ -42,7 +42,7 @@ GH_TUPLE=	\
 		go-yaml:yaml:v2.4.0:go_yaml_yaml/vendor/gopkg.in/yaml.v2 \
 		gofrs:flock:v0.13.0:gofrs_flock/vendor/github.com/gofrs/flock \
 		golang:mod:v0.41.0:golang_mod/vendor/golang.org/x/mod \
-		golang:net:v0.61.0:golang_net/vendor/golang.org/x/net \
+		golang:net:v0.62.0:golang_net/vendor/golang.org/x/net \
 		golang:oauth2:v0.36.0:golang_oauth2/vendor/golang.org/x/oauth2 \
 		golang:sync:v0.24.0:golang_sync/vendor/golang.org/x/sync \
 		golang:sys:v0.49.0:golang_sys/vendor/golang.org/x/sys \

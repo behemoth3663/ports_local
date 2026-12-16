@@ -1,5 +1,5 @@
 PORTNAME=	aws-iam-authenticator
-PORTVERSION=	0.7.24
+PORTVERSION=	0.7.25
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local security
 PKGNAMESUFFIX=	-local
@@ -10,7 +10,8 @@ WWW=		https://github.com/${GH_ACCOUNT}/${GH_PROJECT}
 
 LICENSE=	APACHE20
 
-BUILD_DEPENDS=	git:devel/git
+BUILD_DEPENDS+=	ast:local/ast
+BUILD_DEPENDS+=	git:devel/git
 
 USES=		go:modules
 
@@ -37,6 +38,10 @@ post-extract: .PHONY
 	@${TEST} ! -d ${WRKSRC}/vendor/github.com || ${LN} -s ${WRKSRC}/src/github.com/${GH_ACCOUNT} ${WRKSRC}/vendor/github.com
 	@${MKDIR} ${WRKSRC}/vendor/go.yaml.in/yaml
 	@${TEST} ! -e ${WRKSRC}/vendor/gopkg.in/yaml.v2 || ${RLN} ${WRKSRC}/vendor/gopkg.in/yaml.v2 ${WRKSRC}/vendor/go.yaml.in/yaml/v2
+	if [ -d ${WRKSRC}/vendor/github.com/aws ]; then \
+		${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing; \
+		${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...; \
+	fi
 
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
