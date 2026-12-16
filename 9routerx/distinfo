@@ -1,6 +1,6 @@
-TIMESTAMP = 1797363257
-SHA256 (yanstd888-9routerx-v1.8.4_GH0.tar.gz) = 7e4518188d9fcddb594d1be3d26232eb0a26fc926f54909945e25f7b45183edd
-SIZE (yanstd888-9routerx-v1.8.4_GH0.tar.gz) = 18700892
+TIMESTAMP = 1797419388
+SHA256 (yanstd888-9routerx-v1.9.0_GH0.tar.gz) = 7bc17b104ee73437ee7a5181714df42270053cff9a2236a4e1ea861c24b82054
+SIZE (yanstd888-9routerx-v1.9.0_GH0.tar.gz) = 18750643
 SHA256 (andybalholm-brotli-v1.2.7_GH0.tar.gz) = 49524b91593d6bc7e218cc98882fe9b57aae466e3b4c2f10aebee6909d8cc146
 SIZE (andybalholm-brotli-v1.2.7_GH0.tar.gz) = 1851993
 SHA256 (aws-aws-sdk-go-v2-config-v1.33.9_GH0.tar.gz) = a023eaa259f8c6db8904b81cf6dcf519cd5a236fbba8696666efb7e8ed918d77
