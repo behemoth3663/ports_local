@@ -1,7 +1,6 @@
 PORTNAME=	gonzo
-PORTVERSION=	0.4.3
+PORTVERSION=	0.5.1
 DISTVERSIONPREFIX=	v
-#PORTREVISION=	1
 CATEGORIES=	local sysutils
 PKGNAMESUFFIX?=	-local
 
@@ -21,7 +20,7 @@ PLIST_FILES=	bin/${PORTNAME}
 GO_TARGET=	./cmd/${PORTNAME}
 
 CGO_ENABLED=	0
-GO_BUILDFLAGS+=	-ldflags="-s -w"
+GO_LDFLAGS+=	-w
 GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
 #M2T_OFFLINE=	true
@@ -47,10 +46,10 @@ GH_TUPLE:=	${GH_TUPLE:C,(:charmbracelet_x_(ansi|cellbuf|term)).*,\1,}
 
 #-charmbracelet:x:2fdc97757edf:charmbracelet_x_slice
 #+charmbracelet:x:2fdc97757edf:charmbracelet_x_slice/vendor/github.com/charmbracelet/x/exp/slice
-GH_TUPLE:=	${GH_TUPLE:S,:charmbracelet_x_slice$,&/vendor/github.com/charmbracelet/x,1}
+GH_TUPLE:=	${GH_TUPLE:S|:charmbracelet_x_slice$|&/vendor/github.com/charmbracelet/x|1}
 
 #-open-telemetry:opentelemetry-proto-go:v1.7.0:open_telemetry_opentelemetry_proto_go/vendor/go.opentelemetry.io/proto
 #+open-telemetry:opentelemetry-proto-go:v1.7.0:open_telemetry_opentelemetry_proto_go/vendor/go.opentelemetry.io/proto/otlp
-GH_TUPLE:=	${GH_TUPLE:S,/otlp$,,1}
+GH_TUPLE:=	${GH_TUPLE:S|/otlp$||1}
 
 .include <bsd.port.mk>
