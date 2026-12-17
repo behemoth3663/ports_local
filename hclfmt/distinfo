@@ -1,6 +1,6 @@
-TIMESTAMP = 1789507802
-SHA256 (hashicorp-hcl-v2.25.0_GH0.tar.gz) = a2cc385ada570cea4e623c4e7eae862e1a920482e91fb08d24590fc1c546e8d1
-SIZE (hashicorp-hcl-v2.25.0_GH0.tar.gz) = 465059
+TIMESTAMP = 1797535472
+SHA256 (hashicorp-hcl-v2.26.0_GH0.tar.gz) = 9481c6554782c166687a4515a6d7f7c42a9d2c0dcb9c43ec61bec4dc19287c0c
+SIZE (hashicorp-hcl-v2.26.0_GH0.tar.gz) = 482120
 SHA256 (agext-levenshtein-v1.2.1_GH0.tar.gz) = c6e4bc2db1f0d9bc57fd3f1887567d527f6df1bcfbb079d1d1c4eab17f320b50
 SIZE (agext-levenshtein-v1.2.1_GH0.tar.gz) = 12728
 SHA256 (apparentlymart-go-textseg-v15.0.0_GH0.tar.gz) = d73ee2bce8c1a8e35b0355a8cb66d05cd65a07099b7edaf1e44edc51cf33210d
