@@ -1,6 +1,6 @@
-TIMESTAMP = 1797367244
-SHA256 (AlexNabokikh-tfsort-v0.8.1_GH0.tar.gz) = a87dbd3fd3cbd483dccb338b8bc3e3d4f152e650e872c23ac41f05039b1509ab
-SIZE (AlexNabokikh-tfsort-v0.8.1_GH0.tar.gz) = 73996
+TIMESTAMP = 1797508844
+SHA256 (AlexNabokikh-tfsort-v0.9.0_GH0.tar.gz) = d6d1177f1f688bf6947afde83094002712ebd9dfbb0910257147e25623710d52
+SIZE (AlexNabokikh-tfsort-v0.9.0_GH0.tar.gz) = 74671
 SHA256 (agext-levenshtein-v1.2.3_GH0.tar.gz) = ba59a69fcaea38ec40470cac08620dd2cca1980355d9b10e90e37b3b3ac2eb46
 SIZE (agext-levenshtein-v1.2.3_GH0.tar.gz) = 13227
 SHA256 (apparentlymart-go-textseg-v15.0.0_GH0.tar.gz) = d73ee2bce8c1a8e35b0355a8cb66d05cd65a07099b7edaf1e44edc51cf33210d
