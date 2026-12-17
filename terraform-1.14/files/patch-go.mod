@@ -59,20 +59,20 @@
 -	github.com/hashicorp/terraform/internal/backend/remote-state/pg v0.0.0-00010101000000-000000000000
 -	github.com/hashicorp/terraform/internal/backend/remote-state/s3 v0.0.0-00010101000000-000000000000
 -	github.com/hashicorp/terraform/internal/legacy v0.0.0-00010101000000-000000000000
-+	github.com/hashicorp/terraform/internal/backend/remote-state/azure v0.0.0-20261201103624-443ebd734f18
-+	github.com/hashicorp/terraform/internal/backend/remote-state/consul v0.0.0-20261201103624-443ebd734f18
-+	github.com/hashicorp/terraform/internal/backend/remote-state/cos v0.0.0-20261201103624-443ebd734f18
-+	github.com/hashicorp/terraform/internal/backend/remote-state/gcs v0.0.0-20261201103624-443ebd734f18
-+	github.com/hashicorp/terraform/internal/backend/remote-state/kubernetes v0.0.0-20261201103624-443ebd734f18
-+	github.com/hashicorp/terraform/internal/backend/remote-state/oci v0.0.0-20261201103624-443ebd734f18
-+	github.com/hashicorp/terraform/internal/backend/remote-state/oss v0.0.0-20261201103624-443ebd734f18
-+	github.com/hashicorp/terraform/internal/backend/remote-state/pg v0.0.0-20261201103624-443ebd734f18
-+	github.com/hashicorp/terraform/internal/backend/remote-state/s3 v0.0.0-20261201103624-443ebd734f18
++	github.com/hashicorp/terraform/internal/backend/remote-state/azure v0.0.0-20261208140136-ff79b3b490ca
++	github.com/hashicorp/terraform/internal/backend/remote-state/consul v0.0.0-20261208140136-ff79b3b490ca
++	github.com/hashicorp/terraform/internal/backend/remote-state/cos v0.0.0-20261208140136-ff79b3b490ca
++	github.com/hashicorp/terraform/internal/backend/remote-state/gcs v0.0.0-20261208140136-ff79b3b490ca
++	github.com/hashicorp/terraform/internal/backend/remote-state/kubernetes v0.0.0-20261208140136-ff79b3b490ca
++	github.com/hashicorp/terraform/internal/backend/remote-state/oci v0.0.0-20261208140136-ff79b3b490ca
++	github.com/hashicorp/terraform/internal/backend/remote-state/oss v0.0.0-20261208140136-ff79b3b490ca
++	github.com/hashicorp/terraform/internal/backend/remote-state/pg v0.0.0-20261208140136-ff79b3b490ca
++	github.com/hashicorp/terraform/internal/backend/remote-state/s3 v0.0.0-20261208140136-ff79b3b490ca
  	github.com/kardianos/osext v0.0.0-20190222173326-2bc1f35cddc0
 -	github.com/masterzen/winrm v0.0.0-20200615185753-c42b5136ff88
 -	github.com/mattn/go-isatty v0.0.20
 -	github.com/mattn/go-shellwords v1.0.12
-+	github.com/masterzen/winrm v0.0.0-20261114181639-d693523ae428
++	github.com/masterzen/winrm v0.0.0-20261203182748-da935e8e1142
 +	github.com/mattn/go-isatty v0.0.24
 +	github.com/mattn/go-shellwords v1.0.17
  	github.com/mitchellh/colorstring v0.0.0-20190213212951-d06e56a500db
@@ -104,19 +104,19 @@
 -	golang.org/x/term v0.41.0
 -	golang.org/x/text v0.35.0
 -	golang.org/x/tools v0.42.0
-+	golang.org/x/crypto v0.59.0
-+	golang.org/x/mod v0.43.0
-+	golang.org/x/net v0.63.0
++	golang.org/x/crypto v0.61.0
++	golang.org/x/mod v0.44.0
++	golang.org/x/net v0.65.0
 +	golang.org/x/oauth2 v0.37.0
-+	golang.org/x/sys v0.50.0
-+	golang.org/x/term v0.48.0
-+	golang.org/x/text v0.44.0
-+	golang.org/x/tools v0.53.1-0.20261126161324-9b1bd87ef490
++	golang.org/x/sys v0.51.0
++	golang.org/x/term v0.49.0
++	golang.org/x/text v0.45.0
++	golang.org/x/tools v0.54.0
  	golang.org/x/tools/cmd/cover v0.1.0-deprecated
 -	google.golang.org/grpc v1.80.0
 -	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.2.0
 -	google.golang.org/protobuf v1.36.11
-+	google.golang.org/grpc v1.84.0
++	google.golang.org/grpc v1.84.1
 +	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.3.0
 +	google.golang.org/protobuf v1.36.12
  	honnef.co/go/tools v0.6.0
@@ -194,30 +194,30 @@
 -	github.com/aws/aws-sdk-go-v2/service/sts v1.41.9 // indirect
 -	github.com/aws/smithy-go v1.24.2 // indirect
 -	github.com/beorn7/perks v1.0.1 // indirect
-+	github.com/aws/aws-sdk-go-v2 v1.49.0 // indirect
-+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
-+	github.com/aws/aws-sdk-go-v2/config v1.33.24 // indirect
-+	github.com/aws/aws-sdk-go-v2/credentials v1.21.6 // indirect
-+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 // indirect
++	github.com/aws/aws-sdk-go-v2 v1.51.0 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 // indirect
++	github.com/aws/aws-sdk-go-v2/config v1.33.30 // indirect
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.11 // indirect
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.15 // indirect
 +	github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.17.85 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.18 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.18 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.18 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.70.3 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/iam v1.64.9 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.13.15 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.30 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.19 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.13.18 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.18 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/s3 v1.114.10 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
++	github.com/aws/aws-sdk-go-v2/service/signin v1.15.0 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/sns v1.42.8 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/sqs v1.52.11 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 // indirect
-+	github.com/aws/smithy-go v1.28.12 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sso v1.40.0 // indirect
++	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.45.0 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sts v1.56.1 // indirect
++	github.com/aws/smithy-go v1.31.2 // indirect
  	github.com/bgentry/go-netrc v0.0.0-20140422174119-9fd32a8b3d3d // indirect
  	github.com/bmatcuk/doublestar/v4 v4.6.1 // indirect
  	github.com/bradleyfalzon/ghinstallation/v2 v2.11.0 // indirect
@@ -277,7 +277,7 @@
 -	github.com/hashicorp/aws-sdk-go-base/v2 v2.0.0-beta.72 // indirect
 -	github.com/hashicorp/consul/api v1.32.1 // indirect
 +	github.com/google/s2a-go v0.1.11 // indirect
-+	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
++	github.com/googleapis/enterprise-certificate-proxy v0.3.26 // indirect
 +	github.com/googleapis/gax-go/v2 v2.24.1 // indirect
 +	github.com/hashicorp/aws-sdk-go-base/v2 v2.0.0-beta.76 // indirect
 +	github.com/hashicorp/consul/api v1.32.4 // indirect
@@ -300,7 +300,7 @@
 -	github.com/hashicorp/terraform-plugin-log v0.10.0 // indirect
 +	github.com/hashicorp/terraform-plugin-log v0.11.0 // indirect
  	github.com/hashicorp/terraform-plugin-sdk/v2 v2.36.1 // indirect
-+	github.com/hashicorp/terraform/internal/legacy v0.0.0-20261201103624-443ebd734f18 // indirect
++	github.com/hashicorp/terraform/internal/legacy v0.0.0-20261208140136-ff79b3b490ca // indirect
  	github.com/hashicorp/yamux v0.1.2 // indirect
  	github.com/huandu/xstrings v1.5.0 // indirect
  	github.com/inconshreveable/mousetrap v1.1.0 // indirect
@@ -412,7 +412,7 @@
 +	go.opentelemetry.io/otel/sdk/metric v1.45.0 // indirect
 +	go.opentelemetry.io/otel/trace v1.46.0 // indirect
 +	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
-+	golang.org/x/exp v0.0.0-20261201141121-3a02d0e5bd21 // indirect
++	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f // indirect
  	golang.org/x/exp/typeparams v0.0.0-20231108232855-2478ac86f678 // indirect
 -	golang.org/x/sync v0.20.0 // indirect
 -	golang.org/x/telemetry v0.0.0-20260209163413-e7419c687ee4 // indirect
@@ -420,16 +420,16 @@
 -	golang.org/x/tools/go/expect v0.1.1-deprecated // indirect
 -	google.golang.org/api v0.271.0 // indirect
 +	golang.org/x/sync v0.25.0 // indirect
-+	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
++	golang.org/x/telemetry v0.0.0-20261209163622-71384a4e5764 // indirect
 +	golang.org/x/time v0.16.0 // indirect
 +	google.golang.org/api v0.299.0 // indirect
  	google.golang.org/appengine v1.6.8 // indirect
 -	google.golang.org/genproto v0.0.0-20260128011058-8636f8732409 // indirect
 -	google.golang.org/genproto/googleapis/api v0.0.0-20260406210006-6f92a3bedf2d // indirect
 -	google.golang.org/genproto/googleapis/rpc v0.0.0-20260406210006-6f92a3bedf2d // indirect
-+	google.golang.org/genproto v0.0.0-20261130183617-828f6ef09496 // indirect
-+	google.golang.org/genproto/googleapis/api v0.0.0-20261130183617-828f6ef09496 // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261130183617-828f6ef09496 // indirect
++	google.golang.org/genproto v0.0.0-20261214173527-5f09e1c32006 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261214173527-5f09e1c32006 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
  	gopkg.in/evanphx/json-patch.v4 v4.12.0 // indirect
  	gopkg.in/inf.v0 v0.9.1 // indirect
 -	gopkg.in/ini.v1 v1.66.2 // indirect
@@ -446,7 +446,7 @@
 -	k8s.io/utils v0.0.0-20241104100929-3ea5e8cea738 // indirect
 -	sigs.k8s.io/json v0.0.0-20241010143419-9aa6b5e7a4b3 // indirect
 +	k8s.io/kube-openapi v0.0.0-20261124193638-7c5f465a2be7 // indirect
-+	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab // indirect
++	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd // indirect
 +	sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5 // indirect
  	sigs.k8s.io/randfill v1.0.0 // indirect
  	sigs.k8s.io/structured-merge-diff/v4 v4.6.0 // indirect
@@ -456,6 +456,6 @@
  	honnef.co/go/tools/cmd/staticcheck
  )
 +
-+replace k8s.io/kube-openapi => k8s.io/kube-openapi v0.0.0-20250318190949-c8a335a9a2ff
-+
 +replace google.golang.org/genproto => google.golang.org/genproto v0.0.0-20260803160001-6ac0973c030d
++
++replace k8s.io/kube-openapi => k8s.io/kube-openapi v0.0.0-20250318190949-c8a335a9a2ff

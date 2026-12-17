@@ -1,7 +1,7 @@
 PORTNAME=	terraform
 PORTVERSION=	1.14.9
 DISTVERSIONPREFIX=	v
-PORTREVISION=	20261201
+PORTREVISION=	20261217
 CATEGORIES=	local sysutils
 PKGNAMESUFFIX=	-${PORTVERSION:R}
 
@@ -106,7 +106,7 @@ make-from-deps: .PHONY
 
 #-aws:aws-sdk-go-v2:v1.64.9:aws_aws_sdk_go_v2_iam/vendor/github.com/aws/aws-sdk-go-v2/service/iam
 #+aws:aws-sdk-go-v2:service/iam/v1.64.9:aws_aws_sdk_go_v2_iam
-GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+)/.*/aws/aws-sdk-go-v2/(service/iam)$,:\2/\1,1}
+GH_TUPLE:=	${GH_TUPLE:C,:([^:]+:[^:/]+)/.*/aws/aws-sdk-go-v2/service/(dynamodb|iam|s3|signin|sso|ssooidc|sts)$,:service/\2/\1,}
 GH_TUPLE:=	${GH_TUPLE:Naws*aws_aws_sdk_go_v2_*/vendor/github.com/aws/aws-sdk-go-v2/*}
 
 #-GoogleCloudPlatform:opentelemetry-operations-go:d637680bde0c:googlecloudplatform_opentelemetry_operations_go_gcp
@@ -175,6 +175,9 @@ GH_TUPLE:=	${GH_TUPLE:S|/vendor/github.com/tencentcloud/tencentcloud-sdk-go/tenc
 
 #-tencentcloud:tencentcloud-sdk-go:v1.0.588:tencentcloud_tencentcloud_sdk_go_sts/vendor/github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sts
 GH_TUPLE:=	${GH_TUPLE:N*/tencentcloud-sdk-go/*}
+
+#-golang:telemetry:71384a4e5764:golang_telemetry/vendor/golang.org/x/telemetry
+GH_TUPLE:=	${GH_TUPLE:N*/telemetry}
 
 # Missing in Makefile.deps, but present in modules.txt
 GH_TUPLE+=	hashicorp:go-plugin:v1.7.0:hashicorp_go_plugin/vendor/github.com/hashicorp/go-plugin
