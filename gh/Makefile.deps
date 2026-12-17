@@ -9,13 +9,14 @@ GH_TUPLE=	\
 		atotto:clipboard:v0.1.4:atotto_clipboard/vendor/github.com/atotto/clipboard \
 		aymanbagabas:go-osc52:v2.0.1:aymanbagabas_go_osc52_v2/vendor/github.com/aymanbagabas/go-osc52/v2 \
 		aymerick:douceur:v0.2.0:aymerick_douceur/vendor/github.com/aymerick/douceur \
+		bits-and-blooms:bitset:v1.24.6:bits_and_blooms_bitset/vendor/github.com/bits-and-blooms/bitset \
 		briandowns:spinner:v1.23.2:briandowns_spinner/vendor/github.com/briandowns/spinner \
 		catppuccin:go:v0.3.0:catppuccin_go/vendor/github.com/catppuccin/go \
 		cenkalti:backoff:v4.3.0:cenkalti_backoff_v4/vendor/github.com/cenkalti/backoff/v4 \
 		cenkalti:backoff:v5.0.3:cenkalti_backoff_v5/vendor/github.com/cenkalti/backoff/v5 \
 		cespare:xxhash:v2.3.0:cespare_xxhash_v2/vendor/github.com/cespare/xxhash/v2 \
 		charmbracelet:colorprofile:v0.4.3:charmbracelet_colorprofile/vendor/github.com/charmbracelet/colorprofile \
-		charmbracelet:ultraviolet:6b8d4baf91b4:charmbracelet_ultraviolet/vendor/github.com/charmbracelet/ultraviolet \
+		charmbracelet:ultraviolet:39a299002c94:charmbracelet_ultraviolet/vendor/github.com/charmbracelet/ultraviolet \
 		charmbracelet:x:821143405392:charmbracelet_x_slice/vendor/github.com/charmbracelet/x/exp/slice \
 		charmbracelet:x:821143405392:charmbracelet_x_strings/vendor/github.com/charmbracelet/x/exp/strings \
 		charmbracelet:x:v0.1.0:charmbracelet_x_ordered/vendor/github.com/charmbracelet/x/exp/ordered \
@@ -44,45 +45,44 @@ GH_TUPLE=	\
 		gabriel-vasile:mimetype:v1.4.16:gabriel_vasile_mimetype/vendor/github.com/gabriel-vasile/mimetype \
 		go-logr:logr:v1.4.4:go_logr_logr/vendor/github.com/go-logr/logr \
 		go-logr:stdr:v1.2.2:go_logr_stdr/vendor/github.com/go-logr/stdr \
-		go-openapi:analysis:v1.0.1:go_openapi_analysis/vendor/github.com/go-openapi/analysis \
+		go-openapi:analysis:v1.0.2:go_openapi_analysis/vendor/github.com/go-openapi/analysis \
 		go-openapi:errors:v0.22.9:go_openapi_errors/vendor/github.com/go-openapi/errors \
-		go-openapi:jsonpointer:v1.0.2:go_openapi_jsonpointer/vendor/github.com/go-openapi/jsonpointer \
+		go-openapi:jsonpointer:v1.0.3:go_openapi_jsonpointer/vendor/github.com/go-openapi/jsonpointer \
 		go-openapi:jsonreference:v1.0.3:go_openapi_jsonreference/vendor/github.com/go-openapi/jsonreference \
-		go-openapi:loads:v0.25.3:go_openapi_loads/vendor/github.com/go-openapi/loads \
-		go-openapi:runtime:v0.33.4:go_openapi_runtime/vendor/github.com/go-openapi/runtime \
-		go-openapi:runtime:v0.33.4:go_openapi_runtime_server_middleware/vendor/github.com/go-openapi/runtime/server-middleware \
-		go-openapi:spec:v1.0.1:go_openapi_spec/vendor/github.com/go-openapi/spec \
-		go-openapi:strfmt:v0.27.4:go_openapi_strfmt/vendor/github.com/go-openapi/strfmt \
-		go-openapi:swag:v0.29.2:go_openapi_swag_conv/vendor/github.com/go-openapi/swag/conv \
-		go-openapi:swag:v0.29.2:go_openapi_swag_fileutils/vendor/github.com/go-openapi/swag/fileutils \
-		go-openapi:swag:v0.29.2:go_openapi_swag_jsonutils/vendor/github.com/go-openapi/swag/jsonutils \
+		go-openapi:loads:v0.25.4:go_openapi_loads/vendor/github.com/go-openapi/loads \
+		go-openapi:runtime:v0.33.5:go_openapi_runtime_server_middleware/vendor/github.com/go-openapi/runtime/server-middleware \
+		go-openapi:runtime:v0.33.6:go_openapi_runtime/vendor/github.com/go-openapi/runtime \
+		go-openapi:spec:v1.0.2:go_openapi_spec/vendor/github.com/go-openapi/spec \
+		go-openapi:strfmt:v0.27.5:go_openapi_strfmt/vendor/github.com/go-openapi/strfmt \
 		go-openapi:swag:v0.29.2:go_openapi_swag_loading/vendor/github.com/go-openapi/swag/loading \
 		go-openapi:swag:v0.29.2:go_openapi_swag_mangling/vendor/github.com/go-openapi/swag/mangling \
-		go-openapi:swag:v0.29.2:go_openapi_swag_pools/vendor/github.com/go-openapi/swag/pools \
-		go-openapi:swag:v0.29.2:go_openapi_swag_stringutils/vendor/github.com/go-openapi/swag/stringutils \
-		go-openapi:swag:v0.29.2:go_openapi_swag_typeutils/vendor/github.com/go-openapi/swag/typeutils \
 		go-openapi:swag:v0.29.2:go_openapi_swag_yamlutils/vendor/github.com/go-openapi/swag/yamlutils \
-		go-openapi:validate:v1.0.1:go_openapi_validate/vendor/github.com/go-openapi/validate \
+		go-openapi:swag:v0.29.3:go_openapi_swag_conv/vendor/github.com/go-openapi/swag/conv \
+		go-openapi:swag:v0.29.3:go_openapi_swag_fileutils/vendor/github.com/go-openapi/swag/fileutils \
+		go-openapi:swag:v0.29.3:go_openapi_swag_jsonutils/vendor/github.com/go-openapi/swag/jsonutils \
+		go-openapi:swag:v0.29.3:go_openapi_swag_pools/vendor/github.com/go-openapi/swag/pools \
+		go-openapi:swag:v0.29.3:go_openapi_swag_stringutils/vendor/github.com/go-openapi/swag/stringutils \
+		go-openapi:swag:v0.29.3:go_openapi_swag_typeutils/vendor/github.com/go-openapi/swag/typeutils \
+		go-openapi:validate:v1.0.3:go_openapi_validate/vendor/github.com/go-openapi/validate \
 		go-viper:mapstructure:v2.5.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \
 		go-yaml:yaml:v3.0.1:go_yaml_yaml/vendor/gopkg.in/yaml.v3 \
 		godbus:dbus:v5.2.2:godbus_dbus_v5/vendor/github.com/godbus/dbus/v5 \
-		golang:crypto:v0.60.0:golang_crypto/vendor/golang.org/x/crypto \
-		golang:mod:v0.43.0:golang_mod/vendor/golang.org/x/mod \
-		golang:net:v0.63.0:golang_net/vendor/golang.org/x/net \
+		golang:crypto:v0.61.0:golang_crypto/vendor/golang.org/x/crypto \
+		golang:mod:v0.44.0:golang_mod/vendor/golang.org/x/mod \
+		golang:net:v0.64.0:golang_net/vendor/golang.org/x/net \
 		golang:sync:v0.25.0:golang_sync/vendor/golang.org/x/sync \
 		golang:sys:v0.51.0:golang_sys/vendor/golang.org/x/sys \
-		golang:term:v0.48.0:golang_term/vendor/golang.org/x/term \
-		golang:text:v0.44.0:golang_text/vendor/golang.org/x/text \
-		google:certificate-transparency-go:v1.4.0:google_certificate_transparency_go/vendor/github.com/google/certificate-transparency-go \
+		golang:term:v0.49.0:golang_term/vendor/golang.org/x/term \
+		golang:text:v0.45.0:golang_text/vendor/golang.org/x/text \
 		google:go-containerregistry:v0.22.1:google_go_containerregistry/vendor/github.com/google/go-containerregistry \
-		google:go-genproto:2ffab32bce7e:google_go_genproto_api/vendor/google.golang.org/genproto/googleapis/api \
-		google:go-genproto:ce908d29299b:google_go_genproto_rpc/vendor/google.golang.org/genproto/googleapis/rpc \
+		google:go-genproto:22e8acf14972:google_go_genproto_rpc/vendor/google.golang.org/genproto/googleapis/rpc \
+		google:go-genproto:c8830f628b3f:google_go_genproto_api/vendor/google.golang.org/genproto/googleapis/api \
 		google:shlex:e7afc7fbc510:google_shlex/vendor/github.com/google/shlex \
 		google:uuid:v1.6.0:google_uuid/vendor/github.com/google/uuid \
 		gorilla:css:v1.0.1:gorilla_css/vendor/github.com/gorilla/css \
 		gorilla:websocket:d67f41855da4:gorilla_websocket/vendor/github.com/gorilla/websocket \
-		grpc-ecosystem:grpc-gateway:v2.33.0:grpc_ecosystem_grpc_gateway_v2/vendor/github.com/grpc-ecosystem/grpc-gateway/v2 \
-		grpc:grpc-go:v1.85.0:grpc_grpc_go/vendor/google.golang.org/grpc \
+		grpc-ecosystem:grpc-gateway:v2.34.0:grpc_ecosystem_grpc_gateway_v2/vendor/github.com/grpc-ecosystem/grpc-gateway/v2 \
+		grpc:grpc-go:v1.86.0:grpc_grpc_go/vendor/google.golang.org/grpc \
 		hashicorp:go-version:v1.9.0:hashicorp_go_version/vendor/github.com/hashicorp/go-version \
 		henvic:httpretty:v0.2.0:henvic_httpretty/vendor/github.com/henvic/httpretty \
 		huandu:xstrings:v1.5.0:huandu_xstrings/vendor/github.com/huandu/xstrings \
@@ -123,11 +123,11 @@ GH_TUPLE=	\
 		shurcooL:githubv4:48295856cce7:shurcool_githubv4/vendor/github.com/shurcooL/githubv4 \
 		shurcooL:graphql:ed46e5a46466:shurcool_graphql/vendor/github.com/shurcooL/graphql \
 		sigstore:protobuf-specs:a84bc5ff572a:sigstore_protobuf_specs/vendor/github.com/sigstore/protobuf-specs \
-		sigstore:rekor-tiles:v2.4.2:sigstore_rekor_tiles_v2/vendor/github.com/sigstore/rekor-tiles/v2 \
-		sigstore:rekor:v1.6.1:sigstore_rekor/vendor/github.com/sigstore/rekor \
-		sigstore:sigstore-go:v1.4.1:sigstore_sigstore_go/vendor/github.com/sigstore/sigstore-go \
+		sigstore:rekor-tiles:v2.4.11:sigstore_rekor_tiles_v2/vendor/github.com/sigstore/rekor-tiles/v2 \
+		sigstore:rekor:v1.6.6:sigstore_rekor/vendor/github.com/sigstore/rekor \
+		sigstore:sigstore-go:v1.4.2:sigstore_sigstore_go/vendor/github.com/sigstore/sigstore-go \
 		sigstore:sigstore:v1.11.4:sigstore_sigstore/vendor/github.com/sigstore/sigstore \
-		sigstore:timestamp-authority:v2.2.0:sigstore_timestamp_authority_v2/vendor/github.com/sigstore/timestamp-authority/v2 \
+		sigstore:timestamp-authority:v2.2.2:sigstore_timestamp_authority_v2/vendor/github.com/sigstore/timestamp-authority/v2 \
 		sirupsen:logrus:v1.9.4:sirupsen_logrus/vendor/github.com/sirupsen/logrus \
 		spf13:cast:v1.10.0:spf13_cast/vendor/github.com/spf13/cast \
 		spf13:cobra:v1.10.2:spf13_cobra/vendor/github.com/spf13/cobra \
@@ -142,20 +142,19 @@ GH_TUPLE=	\
 		youmark:pkcs8:a2c0da244d78:youmark_pkcs8/vendor/github.com/youmark/pkcs8 \
 		yuin:goldmark-emoji:v1.0.6:yuin_goldmark_emoji/vendor/github.com/yuin/goldmark-emoji \
 		yuin:goldmark:v1.8.7:yuin_goldmark/vendor/github.com/yuin/goldmark \
-		zalando:go-keyring:v0.2.8:zalando_go_keyring/vendor/github.com/zalando/go-keyring
+		zalando:go-keyring:v0.2.9:zalando_go_keyring/vendor/github.com/zalando/go-keyring
 		# Mirrors for the following packages are not currently known, please look them up and handle these tuples manually:
 		#	::010543cac1a0:group_name/vendor/charm.land/glamour/v2 (from charm.land/glamour/v2@010543cac1a0)
 		#	::v1.0.2:group_name/vendor/dario.cat/mergo (from dario.cat/mergo@v1.0.2)
 		#	::v1.2.0:group_name/vendor/filippo.io/edwards25519 (from filippo.io/edwards25519@v1.2.0)
-		#	::v1.2.1:group_name/vendor/go.opentelemetry.io/auto/sdk (from go.opentelemetry.io/auto/sdk@v1.2.1)
-		#	::v1.47.0:group_name/vendor/go.opentelemetry.io/otel (from go.opentelemetry.io/otel@v1.47.0)
-		#	::v1.47.0:group_name/vendor/go.opentelemetry.io/otel/log (from go.opentelemetry.io/otel/log@v1.47.0)
-		#	::v1.47.0:group_name/vendor/go.opentelemetry.io/otel/metric (from go.opentelemetry.io/otel/metric@v1.47.0)
-		#	::v1.47.0:group_name/vendor/go.opentelemetry.io/otel/trace (from go.opentelemetry.io/otel/trace@v1.47.0)
+		#	::v1.2.2:group_name/vendor/go.opentelemetry.io/auto/sdk (from go.opentelemetry.io/auto/sdk@v1.2.2)
+		#	::v1.48.0:group_name/vendor/go.opentelemetry.io/otel (from go.opentelemetry.io/otel@v1.48.0)
+		#	::v1.48.0:group_name/vendor/go.opentelemetry.io/otel/log (from go.opentelemetry.io/otel/log@v1.48.0)
+		#	::v1.48.0:group_name/vendor/go.opentelemetry.io/otel/metric (from go.opentelemetry.io/otel/metric@v1.48.0)
+		#	::v1.48.0:group_name/vendor/go.opentelemetry.io/otel/trace (from go.opentelemetry.io/otel/trace@v1.48.0)
 		#	::v2.0.3:group_name/vendor/charm.land/huh/v2 (from charm.land/huh/v2@v2.0.3)
 		#	::v2.1.1:group_name/vendor/charm.land/lipgloss/v2 (from charm.land/lipgloss/v2@v2.1.1)
-		#	::v2.140.0:group_name/vendor/k8s.io/klog/v2 (from k8s.io/klog/v2@v2.140.0)
-		#	::v2.2.0:group_name/vendor/charm.land/bubbletea/v2 (from charm.land/bubbletea/v2@v2.2.0)
 		#	::v2.2.2:group_name/vendor/charm.land/bubbles/v2 (from charm.land/bubbles/v2@v2.2.2)
-		#	::v3.0.5:group_name/vendor/go.yaml.in/yaml/v3 (from go.yaml.in/yaml/v3@v3.0.5)
+		#	::v2.3.0:group_name/vendor/charm.land/bubbletea/v2 (from charm.land/bubbletea/v2@v2.3.0)
+		#	::v3.0.6:group_name/vendor/go.yaml.in/yaml/v3 (from go.yaml.in/yaml/v3@v3.0.6)
 		#	::v3.5.2:group_name/vendor/gotest.tools/v3 (from gotest.tools/v3@v3.5.2)

@@ -1,5 +1,5 @@
 PORTNAME=	gh
-PORTVERSION=	2.107.0
+PORTVERSION=	2.108.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local devel
 PKGNAMESUFFIX=	-local
@@ -70,7 +70,6 @@ pre-deps-all: .PHONY
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=charmbracelet GHT_PROJ=lipgloss GHT_PATH=charm.land/lipgloss/v2 )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=FiloSottile GHT_PROJ=edwards25519 GHT_PATH=filippo.io/edwards25519 )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=imdario GHT_PROJ=mergo GHT_PATH=dario.cat/mergo )
-	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=kubernetes GHT_PROJ=klog GHT_PATH=k8s.io/klog/v2 )
 
 make-from-deps: .PHONY
 	@${SED} -rn \
@@ -83,6 +82,7 @@ post-deps-all: .PHONY
 post-extract: .PHONY
 	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor || :
 	# Comment out the following 7 lines before run "make deps"
+.if empty(_DEPS_TARGET)
 	@${RM} -r ${WRKSRC}/internal/barista/observability
 	@${RM} -r ${WRKSRC}/internal/telemetry
 	@${RM} -r ${WRKSRC}/pkg/cmd/send-telemetry
@@ -90,6 +90,7 @@ post-extract: .PHONY
 	@${RM} ${WRKSRC}/pkg/cmdutil/telemetry.go
 	@${RM} ${WRKSRC}/pkg/cmd/auth/shared/telemetry.go
 	@${RM} ${WRKSRC}/vendor/github.com/go-openapi/runtime/client/opentelemetry.go
+.endif
 	@${FIND} ${WRKSRC} -name '*_test.go' -delete
 	@${MKDIR} ${WRKSRC}/vendor/google.golang.org/genproto/googleapis
 	@${TEST} -z ${WRKSRC_google_go_genproto_api} || ${RLN} ${WRKSRC_google_go_genproto_api}/googleapis/api ${WRKSRC}/vendor/google.golang.org/genproto/googleapis
@@ -143,7 +144,7 @@ GH_TUPLE:=	${GH_TUPLE:N*/charmbracelet/x/exp/slice}
 #-go-openapi:swag:v0.24.0:go_openapi_swag_yamlutils/vendor/github.com/go-openapi/swag/yamlutils
 # go-openapi:swag:v0.24.1:go_openapi_swag/vendor/github.com/go-openapi/swag
 GH_TUPLE:=	${GH_TUPLE:N*/go-openapi/swag/*}
-GH_TUPLE+=	go-openapi:swag:v0.29.2:go_openapi_swag/vendor/github.com/go-openapi/swag
+GH_TUPLE+=	go-openapi:swag:v0.29.3:go_openapi_swag/vendor/github.com/go-openapi/swag
 
 .sinclude "${.CURDIR}/generated.deps.mk"
 
