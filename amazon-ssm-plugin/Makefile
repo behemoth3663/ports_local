@@ -1,5 +1,5 @@
 PORTNAME=	amazon-ssm-plugin
-PORTVERSION=	1.2.896.0
+PORTVERSION=	1.2.936.0
 CATEGORIES=	local sysutils
 PKGNAMESUFFIX=	-local
 
@@ -9,6 +9,7 @@ WWW=		https://github.com/${GH_ACCOUNT}/session-manager-plugin
 
 LICENSE=	APACHE20
 
+BUILD_DEPENDS=	ast:local/ast
 RUN_DEPENDS=	aws:devel/py-awscli2@${PY_FLAVOR}
 
 USES=		go:modules python:env
@@ -55,6 +56,10 @@ post-install-DOCS-on: .PHONY
 _OPTIONS_extract+=	750:post-post-extract
 post-post-extract: .PHONY
 	${CP} ${FILESDIR}/modules.txt ${WRKSRC}/vendor
+	if [ -d ${WRKSRC}/vendor/github.com/aws ]; then \
+		${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing; \
+		${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...; \
+	fi
 
 pre-deps: .PHONY .SILENT
 	cd ${WRKSRC} && ${SETENV} GOPATH=${WRKDIR}/.gopath ${GO_CMD} mod init ${GO_PKGNAME}
