@@ -1,5 +1,5 @@
-TIMESTAMP = 1795723036
-SHA256 (go/local_terragrunt/terragrunt-v1.2.3/v1.2.3.mod) = 89997f6bde66d98b59717fa00e356d4aacfff657a66ebde5706d73e5601694b7
-SIZE (go/local_terragrunt/terragrunt-v1.2.3/v1.2.3.mod) = 15795
-SHA256 (go/local_terragrunt/terragrunt-v1.2.3/v1.2.3.zip) = 295dee6e101cf508d2195380e5219fbd5e7409bb49e3010e7d1b2c064ffbe100
-SIZE (go/local_terragrunt/terragrunt-v1.2.3/v1.2.3.zip) = 15152654
+TIMESTAMP = 1797535925
+SHA256 (go/local_terragrunt/terragrunt-v1.2.4/v1.2.4.mod) = a86f13b18324bf95aa161e996fb1038e2bd99c6f0c4eec5fe2f90a3dda619b13
+SIZE (go/local_terragrunt/terragrunt-v1.2.4/v1.2.4.mod) = 15732
+SHA256 (go/local_terragrunt/terragrunt-v1.2.4/v1.2.4.zip) = 18cbb1a0f80bdbd74d9fef51696318df3bedf1e91a14f2d94c81fa202f61f38d
+SIZE (go/local_terragrunt/terragrunt-v1.2.4/v1.2.4.zip) = 15390176

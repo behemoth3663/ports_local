@@ -9,15 +9,15 @@
  	"golang.org/x/sync/errgroup"
  
  	"github.com/gruntwork-io/terragrunt/internal/cache"
-@@ -57,7 +55,6 @@ import (
+@@ -51,7 +49,6 @@ import (
+ 	"github.com/gruntwork-io/terragrunt/internal/iacargs"
  	"github.com/gruntwork-io/terragrunt/internal/os/exec"
- 	"github.com/gruntwork-io/terragrunt/internal/runner/run"
  	semver "github.com/gruntwork-io/terragrunt/internal/semver"
 -	"github.com/gruntwork-io/terragrunt/internal/telemetry"
  	"github.com/gruntwork-io/terragrunt/internal/tips"
  	"github.com/gruntwork-io/terragrunt/pkg/config"
  	"github.com/gruntwork-io/terragrunt/pkg/log/format/placeholders"
-@@ -169,12 +166,7 @@ const telemetryShutdownTimeout = 30 * time.Second
+@@ -163,12 +160,7 @@ const telemetryShutdownTimeout = 30 * time.Second
  // telemetryShutdownTimeout limits how long the telemetry flush can delay exit.
  const telemetryShutdownTimeout = 30 * time.Second
  
@@ -31,10 +31,16 @@
  func WrapWithTelemetry(
  	l log.Logger,
  	opts *options.TerragruntOptions,
-@@ -185,44 +177,14 @@ func WrapWithTelemetry(
+@@ -179,52 +171,14 @@ func WrapWithTelemetry(
  		cliCtx *clihelper.Context,
  		action clihelper.ActionFunc,
  	) error {
+-		var tlmOpts []telemetry.TelemeterOption
+-
+-		if opts.Experiments.Evaluate(experiment.OtelLogs) {
+-			tlmOpts = append(tlmOpts, telemetry.WithLogs(v.Env))
+-		}
+-
 -		telemeter, err := telemetry.NewTelemeter(
 -			ctx,
 -			l,
@@ -42,7 +48,7 @@
 -			cliCtx.App.Version,
 -			cliCtx.App.Writer,
 -			opts.Telemetry,
--			opts.Experiments.Evaluate(experiment.OtelLogs),
+-			tlmOpts...,
 -		)
 -		if err != nil {
 -			return err
@@ -54,7 +60,7 @@
 -			defer cancel()
 -
 -			if err := telemeter.Shutdown(shutdownCtx); err != nil {
--				if _, writeErr := cliCtx.App.ErrWriter.Write([]byte(err.Error())); writeErr != nil {
+-				if _, writeErr := fmt.Fprintf(cliCtx.App.ErrWriter, "Telemetry shutdown: %v\n", err); writeErr != nil {
 -					l.Debugf("Failed to report telemetry shutdown error %v: %v", err, writeErr)
 -				}
 -			}
@@ -64,7 +70,9 @@
 -
  		resolveErr := resolveWorkingDir(v, opts)
  
--		return telemeter.Collect(ctx, l, cliCtx.Command.Name, map[string]any{
+-		var successResult error
+-
+-		err = telemeter.Collect(ctx, l, cliCtx.Command.Name, map[string]any{
 -			"dir": opts.WorkingDir,
 -		}, func(childCtx context.Context, l log.Logger) error {
  			// Engines emit telemetry during shutdown, so stop them while the
@@ -77,7 +85,7 @@
  					l,
  					opts.Experiments,
  					opts.EngineOptions.NoEngine,
-@@ -241,15 +203,12 @@ func WrapWithTelemetry(
+@@ -243,27 +197,13 @@ func WrapWithTelemetry(
  				return err
  			}
  
@@ -86,15 +94,27 @@
 -			if err := RunAction(childCtx, cliCtx, l, opts, v, action); err != nil {
 +			if err := RunAction(ctx, cliCtx, l, opts, v, action); err != nil {
  				opts.Tips.Find(tips.DebuggingDocs).Evaluate(l)
+ 
+-				if isSuccessResult(err) {
+-					successResult = err
+-
+-					return nil
+-				}
+-
  				return err
  			}
  
  			return nil
 -		})
+-		if err != nil {
+-			return err
+-		}
+-
+-		return successResult
  	}
  }
  
-@@ -771,21 +730,6 @@ func guardTerminal(l log.Logger, v *venv.Venv, reporte
+@@ -524,21 +464,6 @@ func guardTerminal(l log.Logger, v *venv.Venv, reporte
  
  // setCommandSpanAttributes records on the command span the tofu command and
  // arguments that initialSetup resolves, for a command that runs OpenTofu/Terraform.
