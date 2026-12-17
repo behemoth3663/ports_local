@@ -8,7 +8,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/tf"
  	"github.com/gruntwork-io/terragrunt/internal/venv"
  	"github.com/gruntwork-io/terragrunt/internal/vfs"
-@@ -613,17 +612,9 @@ func generateUnits(
+@@ -615,17 +614,9 @@ func generateUnits(
  				util.RelPathForLog(opts.rootWorkingDir, opts.sourceFile, opts.logShowAbsPaths),
  			)
  
@@ -29,7 +29,7 @@
  		})
  	}
  
-@@ -669,17 +660,9 @@ func generateStacks(
+@@ -671,17 +662,9 @@ func generateStacks(
  				util.RelPathForLog(opts.rootWorkingDir, opts.sourceFile, opts.logShowAbsPaths),
  			)
  
@@ -50,7 +50,7 @@
  		})
  	}
  
-@@ -1129,11 +1112,6 @@ func fetchComponentSource(
+@@ -1135,11 +1118,6 @@ func fetchComponentSource(
  		cmp.name,
  		casErr,
  	)

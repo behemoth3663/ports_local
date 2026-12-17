@@ -17,7 +17,7 @@
  	// Attributes to override in AWS provider nested within modules as part of the aws-provider-patch command.
  	AwsProviderPatchOverrides map[string]string
  	// Errors is a configuration for error handling.
-@@ -356,7 +353,6 @@ func NewTerragruntOptions() *TerragruntOptions {
+@@ -357,7 +354,6 @@ func NewTerragruntOptions() *TerragruntOptions {
  		StrictControls:         controls.New(),
  		Experiments:            experiment.NewExperiments(),
  		Tips:                   tips.NewTips(),

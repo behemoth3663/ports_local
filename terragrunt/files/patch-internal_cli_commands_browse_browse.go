@@ -18,7 +18,7 @@
  )
  
  // Run runs the browse command. It opens the browser immediately over a tree the
-@@ -110,22 +105,7 @@ func runDiscovery(
+@@ -111,22 +106,7 @@ func runDiscovery(
  	opts *Options,
  	d *discovery.Discovery,
  ) tui.DiscoveryResult {

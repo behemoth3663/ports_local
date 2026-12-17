@@ -1,4 +1,4 @@
---- vendor/github.com/moby/moby/client/client_options.go.orig	2026-11-15 15:04:54 UTC
+--- vendor/github.com/moby/moby/client/client_options.go.orig	2026-12-19 22:24:57 UTC
 +++ vendor/github.com/moby/moby/client/client_options.go
 @@ -15,8 +15,6 @@ import (
  	cerrdefs "github.com/containerd/errdefs"
@@ -9,7 +9,7 @@
  )
  
  type clientConfig struct {
-@@ -62,7 +60,7 @@ type clientConfig struct {
+@@ -64,7 +62,7 @@ type clientConfig struct {
  	responseHooks []ResponseHook
  
  	// traceOpts is a list of options to configure the tracing span.
@@ -17,8 +17,8 @@
 +	traceOpts []any
  }
  
- // ResponseHook is called for each HTTP response returned by the daemon.
-@@ -396,17 +394,17 @@ func WithAPIVersionNegotiation() Opt {
+ // RequestHook is called for each HTTP request made by the client.
+@@ -406,17 +404,17 @@ func WithAPIVersionNegotiation() Opt {
  
  // WithTraceProvider sets the trace provider for the client.
  // If this is not set then the global trace provider is used.

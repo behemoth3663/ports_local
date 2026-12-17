@@ -8,7 +8,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/tfimpl"
  	"github.com/gruntwork-io/terragrunt/internal/util"
  	"github.com/gruntwork-io/terragrunt/internal/venv"
-@@ -184,22 +183,16 @@ func PrepareSource(
+@@ -186,22 +185,16 @@ func PrepareSource(
  
  	var updatedRunOpts *run.Options
  

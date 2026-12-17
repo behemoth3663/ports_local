@@ -8,7 +8,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/tf"
  	"github.com/gruntwork-io/terragrunt/internal/util"
  	"github.com/gruntwork-io/terragrunt/internal/vendored/opentofu/patch"
-@@ -1305,18 +1304,8 @@ func getAWSField(
+@@ -1433,18 +1432,8 @@ func getAWSField(
  
  	var result string
  
@@ -28,7 +28,7 @@
  	return result, err
  }
  
-@@ -1665,17 +1654,7 @@ func SopsDecryptFileWithDecrypter(
+@@ -1784,17 +1773,7 @@ func SopsDecryptFileWithDecrypter(
  
  	var rawData []byte
  

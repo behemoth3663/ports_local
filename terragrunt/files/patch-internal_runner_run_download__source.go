@@ -10,7 +10,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/venv"
 @@ -146,19 +145,14 @@ func DownloadTerraformSource(
  
- 		copyOpts := moduleCopyOptions(opts, cfg)
+ 		copyOpts := ModuleCopyOptions(opts, cfg)
  
 -		err = telemetry.TelemeterFromContext(ctx).
 -			Collect(ctx, l, "copy_folder_contents", map[string]any{
@@ -36,7 +36,7 @@
  		if err != nil {
  			return nil, err
  		}
-@@ -640,12 +634,6 @@ func tryCASDownload(
+@@ -642,12 +636,6 @@ func tryCASDownload(
  		}
  
  		l.Warnf("Failed to initialize CAS: %v. Falling back to standard getter.", err)
@@ -49,7 +49,7 @@
  
  		return false, nil
  	}
-@@ -656,12 +644,6 @@ func tryCASDownload(
+@@ -658,12 +646,6 @@ func tryCASDownload(
  		}
  
  		l.Warnf("Failed to initialize CAS environment: %v. Falling back to standard getter.", err)
@@ -62,7 +62,7 @@
  
  		return false, nil
  	}
-@@ -710,12 +692,6 @@ func tryCASDownload(
+@@ -712,12 +694,6 @@ func tryCASDownload(
  		}
  
  		l.Warnf("CAS download failed: %v. Falling back to standard getter.", err)

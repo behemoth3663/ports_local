@@ -1,4 +1,4 @@
---- vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/client.go.orig	2026-11-26 21:11:25 UTC
+--- vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/client.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/client.go
 @@ -8,10 +8,8 @@ import (
  	armpolicy "github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/policy"

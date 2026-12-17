@@ -77,7 +77,7 @@
  	return linkedTreeKey, nil
  }
  
-@@ -394,10 +370,6 @@ func (c *CAS) probeSource(
+@@ -399,10 +375,6 @@ func (c *CAS) probeSource(
  				src.URL,
  				err,
  			)
@@ -88,7 +88,7 @@
  		}
  
  		return "", nil
-@@ -517,15 +489,10 @@ func (c *CAS) recordSourceProbe(l log.Logger, v *venv.
+@@ -522,15 +494,10 @@ func (c *CAS) recordSourceProbe(l log.Logger, v *venv.
  	}
  }
  
@@ -107,7 +107,7 @@
  }
  
  // probeOrigin names where a probe answer came from. It travels as the
-@@ -577,19 +544,10 @@ func recordProbeOrigin(ctx context.Context, origin pro
+@@ -582,19 +549,10 @@ func recordProbeOrigin(ctx context.Context, origin pro
  	sink.origin = origin
  }
  

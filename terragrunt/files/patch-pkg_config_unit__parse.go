@@ -1,6 +1,6 @@
 --- pkg/config/unit_parse.go.orig	1979-11-29 21:00:00 UTC
 +++ pkg/config/unit_parse.go
-@@ -317,38 +317,27 @@ func (s *Store) resolveParsed(
+@@ -341,38 +341,27 @@ func (s *Store) resolveParsed(
  		cfg *TerragruntConfig
  	)
  

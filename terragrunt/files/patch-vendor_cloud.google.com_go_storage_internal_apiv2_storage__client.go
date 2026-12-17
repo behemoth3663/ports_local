@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/storage/internal/apiv2/storage_client.go.orig	2026-11-15 15:04:53 UTC
+--- vendor/cloud.google.com/go/storage/internal/apiv2/storage_client.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/cloud.google.com/go/storage/internal/apiv2/storage_client.go
 @@ -29,7 +29,6 @@ import (
  	iampb "cloud.google.com/go/iam/apiv1/iampb"

@@ -1,6 +1,6 @@
 --- internal/runner/run/run.go.orig	1979-11-29 21:00:00 UTC
 +++ internal/runner/run/run.go
-@@ -29,7 +29,6 @@ import (
+@@ -30,7 +30,6 @@ import (
  	"github.com/gruntwork-io/terragrunt/internal/runner/run/creds"
  	"github.com/gruntwork-io/terragrunt/internal/runner/run/creds/providers/amazonsts"
  	"github.com/gruntwork-io/terragrunt/internal/runner/runcfg"
@@ -8,7 +8,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/tf"
  	"github.com/gruntwork-io/terragrunt/internal/util"
  	"github.com/gruntwork-io/terragrunt/internal/venv"
-@@ -190,13 +189,8 @@ func Run(
+@@ -189,13 +188,8 @@ func Run(
  	}
  
  	if !skipCache {

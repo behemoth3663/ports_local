@@ -8,7 +8,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/venv"
  	"github.com/gruntwork-io/terragrunt/pkg/log"
  )
-@@ -60,16 +59,7 @@ func (provider *Provider) GetCredentials(
+@@ -58,16 +57,7 @@ func (provider *Provider) GetCredentials(
  
  	var creds *providers.Credentials
  

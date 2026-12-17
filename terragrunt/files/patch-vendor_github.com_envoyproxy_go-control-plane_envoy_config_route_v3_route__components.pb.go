@@ -1,4 +1,4 @@
---- vendor/github.com/envoyproxy/go-control-plane/envoy/config/route/v3/route_components.pb.go.orig	2026-11-26 20:51:49 UTC
+--- vendor/github.com/envoyproxy/go-control-plane/envoy/config/route/v3/route_components.pb.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/github.com/envoyproxy/go-control-plane/envoy/config/route/v3/route_components.pb.go
 @@ -14,7 +14,6 @@ import (
  	v31 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"

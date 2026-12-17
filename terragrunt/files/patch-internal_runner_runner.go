@@ -17,7 +17,7 @@
  )
  
  // Seen together in a unit's plan stderr, these mean the unit failed because a
-@@ -444,17 +440,8 @@ func (rnr *Runner) Run(
+@@ -450,17 +446,8 @@ func (rnr *Runner) Run(
  		}
  
  		unitPath := u.Path()
@@ -36,7 +36,7 @@
  				l.Debugf(
  					"Runner Pool Task: starting unit=%s command=%s",
  					unitPath,
-@@ -504,28 +491,17 @@ func (rnr *Runner) Run(
+@@ -510,28 +497,17 @@ func (rnr *Runner) Run(
  
  				var cfg *config.TerragruntConfig
  
@@ -69,7 +69,7 @@
  				if err != nil {
  					logTaskOutcome(childCtx, l, unitPath, unitOpts.TofuCommand, err)
  
-@@ -557,17 +533,10 @@ func (rnr *Runner) Run(
+@@ -563,17 +539,10 @@ func (rnr *Runner) Run(
  
  				runCfg := cfg.ToRunConfig(unitLogger, unitV.FS)
  
@@ -90,7 +90,7 @@
  							unitLogger,
  							unitV,
  							unitOpts,
-@@ -576,8 +545,9 @@ func (rnr *Runner) Run(
+@@ -582,8 +551,9 @@ func (rnr *Runner) Run(
  							runCfg,
  							credsGetter,
  						)
@@ -101,7 +101,7 @@
  				// This unit's terraform commands are all done, so release its engine now
  				// instead of holding it until the batch Shutdown. Skip units that another
  				// in-run unit depends on: that dependent re-reads this unit's outputs through
-@@ -604,7 +574,7 @@ func (rnr *Runner) Run(
+@@ -610,7 +580,7 @@ func (rnr *Runner) Run(
  				logTaskOutcome(childCtx, l, unitPath, unitOpts.TofuCommand, err)
  
  				return err
@@ -110,7 +110,7 @@
  	}
  
  	rnr.queue.FailFast = stackOpts.FailFast
-@@ -976,18 +946,12 @@ func reachableDependencies(unit *component.Unit) []str
+@@ -982,18 +952,12 @@ func reachableDependencies(unit *component.Unit) []str
  	return paths
  }
  

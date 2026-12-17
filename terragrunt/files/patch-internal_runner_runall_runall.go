@@ -1,6 +1,6 @@
 --- internal/runner/runall/runall.go.orig	1979-11-29 21:00:00 UTC
 +++ internal/runner/runall/runall.go
-@@ -24,7 +24,6 @@ import (
+@@ -23,7 +23,6 @@ import (
  	"github.com/gruntwork-io/terragrunt/internal/os/stdout"
  	"github.com/gruntwork-io/terragrunt/internal/report"
  	"github.com/gruntwork-io/terragrunt/internal/shell"
@@ -8,7 +8,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/tf"
  	"github.com/gruntwork-io/terragrunt/pkg/log"
  	"github.com/gruntwork-io/terragrunt/pkg/options"
-@@ -151,18 +150,12 @@ func Run(
+@@ -150,18 +149,12 @@ func Run(
  
  		// Clean stack folders before calling `generate` when the `--source-update` flag is passed
  		if opts.SourceUpdate {
@@ -32,7 +32,7 @@
  			if errClean != nil {
  				return fmt.Errorf(
  					"failed to clean stack directories under %q: %w",
-@@ -172,14 +165,8 @@ func Run(
+@@ -171,14 +164,8 @@ func Run(
  			}
  		}
  
@@ -48,7 +48,7 @@
  
  		// Handle any errors during stack generation
  		if err != nil {
-@@ -266,36 +253,13 @@ func RunAllOnStack(
+@@ -264,36 +251,13 @@ func RunAllOnStack(
  		}
  	}
  

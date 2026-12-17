@@ -1,4 +1,4 @@
---- vendor/github.com/envoyproxy/go-control-plane/envoy/extensions/filters/network/http_connection_manager/v3/http_connection_manager.pb.go.orig	2026-11-26 20:52:46 UTC
+--- vendor/github.com/envoyproxy/go-control-plane/envoy/extensions/filters/network/http_connection_manager/v3/http_connection_manager.pb.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/github.com/envoyproxy/go-control-plane/envoy/extensions/filters/network/http_connection_manager/v3/http_connection_manager.pb.go
 @@ -15,7 +15,6 @@ import (
  	v34 "github.com/envoyproxy/go-control-plane/envoy/config/route/v3"

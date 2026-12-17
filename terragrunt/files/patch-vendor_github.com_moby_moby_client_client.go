@@ -1,6 +1,6 @@
---- vendor/github.com/moby/moby/client/client.go.orig	2026-11-15 15:04:54 UTC
+--- vendor/github.com/moby/moby/client/client.go.orig	2026-12-19 22:24:57 UTC
 +++ vendor/github.com/moby/moby/client/client.go
-@@ -70,7 +70,6 @@ import (
+@@ -69,7 +69,6 @@ import (
  	"github.com/docker/go-connections/sockets"
  	"github.com/moby/moby/client/internal/mod"
  	"github.com/moby/moby/client/pkg/versions"
@@ -8,7 +8,7 @@
  )
  
  // DummyHost is a hostname used for local communication.
-@@ -205,11 +204,6 @@ func New(ops ...Opt) (*Client, error) {
+@@ -204,11 +203,6 @@ func New(ops ...Opt) (*Client, error) {
  			client:  client,
  			proto:   hostURL.Scheme,
  			addr:    hostURL.Host,
@@ -20,12 +20,12 @@
  		},
  	}
  	cfg := &c.clientConfig
-@@ -247,8 +241,6 @@ func New(ops ...Opt) (*Client, error) {
+@@ -246,8 +240,6 @@ func New(ops ...Opt) (*Client, error) {
  			c.scheme = "http"
  		}
  	}
 -
 -	c.client.Transport = otelhttp.NewTransport(c.client.Transport, c.traceOpts...)
  
- 	if len(cfg.responseHooks) > 0 {
- 		c.client.Transport = &responseHookTransport{
+ 	if len(cfg.requestHooks) > 0 || len(cfg.responseHooks) > 0 {
+ 		c.client.Transport = &hookTransport{

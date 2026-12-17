@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/auth/grpctransport/grpctransport.go.orig	2026-11-15 15:04:53 UTC
+--- vendor/cloud.google.com/go/auth/grpctransport/grpctransport.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/cloud.google.com/go/auth/grpctransport/grpctransport.go
 @@ -22,27 +22,18 @@ import (
  	"errors"
@@ -28,7 +28,7 @@
  )
  
  const (
-@@ -478,220 +469,7 @@ func addOpenTelemetryStatsHandler(dialOpts []grpc.Dial
+@@ -482,220 +473,7 @@ func addOpenTelemetryStatsHandler(dialOpts []grpc.Dial
  }
  
  func addOpenTelemetryStatsHandler(dialOpts []grpc.DialOption, opts *Options, endpoint string) []grpc.DialOption {

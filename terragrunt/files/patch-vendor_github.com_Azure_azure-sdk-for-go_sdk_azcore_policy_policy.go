@@ -1,4 +1,4 @@
---- vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/policy/policy.go.orig	2026-11-15 15:04:53 UTC
+--- vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/policy/policy.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/policy/policy.go
 @@ -11,7 +11,6 @@ import (
  	"github.com/Azure/azure-sdk-for-go/sdk/azcore/cloud"

@@ -8,7 +8,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/venv"
  	"github.com/gruntwork-io/terragrunt/internal/vfs"
  	"github.com/gruntwork-io/terragrunt/internal/view/tui/form"
-@@ -297,16 +296,8 @@ func Prepare(
+@@ -298,16 +297,8 @@ func Prepare(
  
  	l.Debugf("Scaffolding a new Terragrunt module %s to %s", resolvedURL, outputDir)
  
@@ -27,7 +27,7 @@
  		return nil, err
  	}
  
-@@ -809,27 +800,18 @@ func downloadTemplate(
+@@ -817,27 +808,18 @@ func downloadTemplate(
  	l.Debugf("Downloading template from %s into %s", baseURL.String(), templateDir)
  	// Downloading baseURL to support boilerplate dependencies and partials.
  	// Go-getter discards all but specified folder if one is provided.

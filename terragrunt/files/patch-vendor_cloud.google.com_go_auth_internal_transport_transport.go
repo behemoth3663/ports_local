@@ -1,4 +1,4 @@
---- vendor/cloud.google.com/go/auth/internal/transport/transport.go.orig	2026-11-15 15:04:53 UTC
+--- vendor/cloud.google.com/go/auth/internal/transport/transport.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/cloud.google.com/go/auth/internal/transport/transport.go
 @@ -24,7 +24,6 @@ import (
  	"time"

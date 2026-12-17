@@ -8,7 +8,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/tf"
  	"github.com/gruntwork-io/terragrunt/internal/tfimpl"
  	"github.com/gruntwork-io/terragrunt/internal/tflint"
-@@ -46,7 +45,6 @@ type Options struct {
+@@ -47,7 +46,6 @@ type Options struct {
  	EngineOptions                *engine.EngineOptions
  	Errors                       *errorconfig.Config
  	FeatureFlags                 map[string]string
@@ -16,11 +16,11 @@
  	SourceMap                    map[string]string
  	TFPath                       string
  	TerraformCommand             string
-@@ -199,7 +197,6 @@ func (o *Options) shellRunOptions(env map[string]strin
+@@ -201,7 +199,6 @@ func (o *Options) shellRunOptions(e vexec.Exec, env ma
  	s := shell.NewShellOptions(env).
  		WithWorkingDir(o.CacheDir).
  		WithUnitDir(o.UnitDir).
 -		WithTelemetry(o.Telemetry).
  		WithEngine(o.EngineConfig, o.EngineOptions).
- 		WithTFPath(o.TFPath).
+ 		WithTFPath(tfimpl.BinaryOrDefault(e, o.TFPath)).
  		WithRootWorkingDir(o.RootWorkingDir).

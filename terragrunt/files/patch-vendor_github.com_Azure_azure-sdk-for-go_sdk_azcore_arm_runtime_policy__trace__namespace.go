@@ -1,4 +1,4 @@
---- vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/runtime/policy_trace_namespace.go.orig	2026-11-15 15:04:53 UTC
+--- vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/runtime/policy_trace_namespace.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/runtime/policy_trace_namespace.go
 @@ -6,22 +6,9 @@ import (
  import (

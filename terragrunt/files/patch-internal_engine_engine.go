@@ -1,6 +1,14 @@
 --- internal/engine/engine.go.orig	1979-11-29 21:00:00 UTC
 +++ internal/engine/engine.go
-@@ -21,7 +21,6 @@ import (
+@@ -7,7 +7,6 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"io"
+-	"maps"
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
+@@ -22,7 +21,6 @@ import (
  	"github.com/gruntwork-io/terragrunt/internal/experiment"
  	"github.com/gruntwork-io/terragrunt/internal/github"
  	"github.com/gruntwork-io/terragrunt/internal/os/signal"
@@ -8,7 +16,7 @@
  	"github.com/gruntwork-io/terragrunt/internal/venv"
  	"github.com/gruntwork-io/terragrunt/internal/vexec"
  	"github.com/gruntwork-io/terragrunt/internal/vfs"
-@@ -235,17 +234,14 @@ func Run(
+@@ -236,17 +234,14 @@ func Run(
  
  	var output *util.CmdOutput
  
@@ -29,7 +37,7 @@
  	if runErr != nil {
  		return nil, runErr
  	}
-@@ -313,10 +309,7 @@ func downloadEngine(
+@@ -314,10 +309,7 @@ func downloadEngine(
  		return nil
  	}
  
@@ -41,7 +49,7 @@
  		// If source is empty, we cannot download the engine
  		// This indicates an engine block was configured but source was not provided
  		if e.Source == "" {
-@@ -414,7 +407,7 @@ func downloadEngine(
+@@ -415,7 +407,7 @@ func downloadEngine(
  		l.Infof("Engine available as %s", path)
  
  		return nil
@@ -50,7 +58,7 @@
  }
  
  func lastReleaseVersion(
-@@ -820,11 +813,7 @@ func createEngine(
+@@ -821,11 +813,7 @@ func createEngine(
  		pluginClient *plugin.Client
  	)
  
@@ -63,7 +71,7 @@
  		path, err := engineDir(v, execOptions)
  		if err != nil {
  			return err
-@@ -927,7 +916,7 @@ func createEngine(
+@@ -928,7 +916,7 @@ func createEngine(
  		pluginClient = client
  
  		return nil
@@ -72,7 +80,7 @@
  	if err != nil {
  		return nil, nil, err
  	}
-@@ -945,10 +934,7 @@ func invoke(
+@@ -946,10 +934,7 @@ func invoke(
  ) (*util.CmdOutput, error) {
  	var result *util.CmdOutput
  
@@ -84,7 +92,18 @@
  		l = l.WithField(placeholders.TFPathKeyName, "engine")
  
  		meta, err := ConvertMetaToProtobuf(runOptions.EngineConfig.Meta)
-@@ -1079,7 +1065,7 @@ func invoke(
+@@ -958,10 +943,6 @@ func invoke(
+ 		}
+ 
+ 		envVars := v.Env
+-		if traceParent := telemetry.TraceParentFromContext(ctx, nil); traceParent != "" {
+-			envVars = maps.Clone(v.Env)
+-			envVars[telemetry.TraceParentEnv] = traceParent
+-		}
+ 
+ 		response, err := (*client).Run(ctx, &proto.RunRequest{
+ 			Command:           runOptions.Command,
+@@ -1086,7 +1067,7 @@ func invoke(
  		result = &output
  
  		return nil
@@ -93,7 +112,7 @@
  	if err != nil {
  		return nil, err
  	}
-@@ -1126,9 +1112,7 @@ func initialize(
+@@ -1133,9 +1114,7 @@ func initialize(
  	runOptions *ExecutionOptions,
  	client *proto.EngineClient,
  ) error {
@@ -104,7 +123,7 @@
  		meta, err := ConvertMetaToProtobuf(runOptions.EngineConfig.Meta)
  		if err != nil {
  			return err
-@@ -1192,7 +1176,7 @@ func initialize(
+@@ -1199,7 +1178,7 @@ func initialize(
  
  			return outputLine, nil
  		})
@@ -113,7 +132,7 @@
  }
  
  // ErrEngineShutdownFailed is wrapped by the error returned when the engine's Shutdown call exits with a non-zero code.
-@@ -1206,9 +1190,7 @@ func shutdown(
+@@ -1213,9 +1192,7 @@ func shutdown(
  	runOptions *ExecutionOptions,
  	terragruntEngine *proto.EngineClient,
  ) error {
@@ -124,7 +143,7 @@
  		meta, err := ConvertMetaToProtobuf(runOptions.EngineConfig.Meta)
  		if err != nil {
  			return err
-@@ -1275,7 +1257,7 @@ func shutdown(
+@@ -1282,7 +1259,7 @@ func shutdown(
  
  			return outputLine, nil
  		})

@@ -1,4 +1,4 @@
---- vendor/github.com/googleapis/gax-go/v2/call_option.go.orig	2026-11-15 15:04:54 UTC
+--- vendor/github.com/googleapis/gax-go/v2/call_option.go.orig	2026-12-19 22:24:56 UTC
 +++ vendor/github.com/googleapis/gax-go/v2/call_option.go
 @@ -251,20 +251,15 @@ type clientMetricsOpt struct {
  }

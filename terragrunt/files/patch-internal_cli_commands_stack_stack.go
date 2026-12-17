@@ -1,14 +1,14 @@
 --- internal/cli/commands/stack/stack.go.orig	1979-11-29 21:00:00 UTC
 +++ internal/cli/commands/stack/stack.go
-@@ -8,7 +8,6 @@ import (
+@@ -12,7 +12,6 @@ import (
+ 	"unicode/utf8"
  
- 	rewrite "github.com/gruntwork-io/terragrunt/internal/config/rewrite"
  	"github.com/gruntwork-io/terragrunt/internal/configbridge"
 -	"github.com/gruntwork-io/terragrunt/internal/telemetry"
  	"github.com/hashicorp/hcl/v2"
  	"github.com/hashicorp/hcl/v2/hclsyntax"
  	"github.com/zclconf/go-cty/cty"
-@@ -48,13 +47,8 @@ func RunGenerate(
+@@ -52,13 +51,8 @@ func RunGenerate(
  
  	// Clean stack folders before calling `generate` when the `--source-update` flag is passed
  	if opts.SourceUpdate {
@@ -24,7 +24,7 @@
  		if err != nil {
  			return fmt.Errorf(
  				"failed to clean stack directories under %q: %w",
-@@ -93,12 +87,7 @@ func RunGenerate(
+@@ -97,12 +91,7 @@ func RunGenerate(
  
  	gen := generate.NewGenerator()
  
@@ -38,8 +38,8 @@
  	if err != nil {
  		return err
  	}
-@@ -122,12 +111,7 @@ func Run(ctx context.Context, l log.Logger, v *venv.Ve
- func Run(ctx context.Context, l log.Logger, v *venv.Venv, s *rewrite.Store, opts *options.TerragruntOptions) error {
+@@ -125,12 +114,7 @@ func Run(ctx context.Context, l log.Logger, v *venv.Ve
+ func Run(ctx context.Context, l log.Logger, v *venv.Venv, s *config.Store, opts *options.TerragruntOptions) error {
  	opts.StackAction = "run"
  
 -	err := telemetry.TelemeterFromContext(ctx).Collect(ctx, l, "stack_run", map[string]any{
@@ -52,7 +52,7 @@
  	if err != nil {
  		return err
  	}
-@@ -150,15 +134,8 @@ func RunOutput(
+@@ -153,15 +137,8 @@ func RunOutput(
  	var outputs cty.Value
  
  	// collect outputs
@@ -70,7 +70,7 @@
  	if err != nil {
  		return err
  	}
-@@ -283,14 +260,7 @@ func RunClean(
+@@ -398,14 +375,7 @@ func RunClean(
  	v *venv.Venv,
  	opts *options.TerragruntOptions,
  ) error {

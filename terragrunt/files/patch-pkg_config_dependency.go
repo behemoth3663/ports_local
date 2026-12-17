@@ -1,6 +1,6 @@
 --- pkg/config/dependency.go.orig	1979-11-29 21:00:00 UTC
 +++ pkg/config/dependency.go
-@@ -51,15 +51,10 @@ import (
+@@ -52,15 +52,10 @@ import (
  	"github.com/gruntwork-io/terragrunt/internal/runner/run/creds/providers/amazonsts"
  	"github.com/gruntwork-io/terragrunt/internal/runner/runcfg"
  	"github.com/gruntwork-io/terragrunt/internal/shell"
@@ -16,7 +16,7 @@
  )
  
  const (
-@@ -1697,70 +1692,28 @@ func getOutputJSONWithCaching(
+@@ -1756,70 +1751,28 @@ func getOutputJSONWithCaching(
  		fetchAttrs["dependency_name"] = name
  	}
  
@@ -94,7 +94,7 @@
  	return newJSONBytes, nil
  }
  
-@@ -2712,7 +2665,6 @@ func RunOptionsFromParsingContext(pctx *ParsingContext
+@@ -2777,7 +2730,6 @@ func RunOptionsFromParsingContext(pctx *ParsingContext
  	runOpts.Debug = pctx.Debug
  	runOpts.AutoInit = pctx.AutoInit
  	runOpts.BackendBootstrap = pctx.BackendBootstrap
@@ -102,7 +102,7 @@
  	runOpts.AuthProviderCmd = pctx.AuthProviderCmd
  	runOpts.NoCAS = pctx.NoCAS
  	runOpts.CASCloneDepth = pctx.CASCloneDepth
-@@ -2727,7 +2679,6 @@ func shellRunOptsFromPctx(v *venv.Venv, pctx *ParsingC
+@@ -2792,7 +2744,6 @@ func shellRunOptsFromPctx(v *venv.Venv, pctx *ParsingC
  func shellRunOptsFromPctx(v *venv.Venv, pctx *ParsingContext) *shell.ShellOptions {
  	s := shell.NewShellOptions(v.Env).
  		WithWorkingDir(pctx.WorkingDir).
