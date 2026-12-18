@@ -1,6 +1,6 @@
-TIMESTAMP = 1771511051
-SHA256 (bufbuild-protoc-gen-validate-v1.3.3_GH0.tar.gz) = 9e47ef41ec0e269a173a94b6766cc4be4e1a1098fcda040b2f0441c51bfb6ae2
-SIZE (bufbuild-protoc-gen-validate-v1.3.3_GH0.tar.gz) = 174811
+TIMESTAMP = 1797593236
+SHA256 (bufbuild-protoc-gen-validate-v1.3.4_GH0.tar.gz) = 711e77a426046f50901cbaa3401d1c30d9581ea349fe4d71379d4f8ea7ede1a1
+SIZE (bufbuild-protoc-gen-validate-v1.3.4_GH0.tar.gz) = 182248
 SHA256 (golang-mod-v0.32.0_GH0.tar.gz) = 720e07d384a0dd9822afd605670ba645d1c2e53981a0b9b303c1ddc3a1f0d150
 SIZE (golang-mod-v0.32.0_GH0.tar.gz) = 126357
 SHA256 (golang-net-v0.49.0_GH0.tar.gz) = b1b704222b6be7ed2e1f8c0d456b973c708b6065a1fe9aab1526a10baf5c01a1
