@@ -1,5 +1,5 @@
 PORTNAME=	crush
-PORTVERSION=	1.0.0
+PORTVERSION=	1.1.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local misc devel
 PKGNAMESUFFIX=	-local
@@ -12,6 +12,8 @@ LICENSE=	FSL-1.1-MIT
 LICENSE_NAME=	Functional Source License, Version 1.1, MIT Future License
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
+
+BUILD_DEPENDS+=	ast:local/ast
 
 USES=		go:modules
 
@@ -38,13 +40,14 @@ MANPAGES_PLIST_FILES=	share/man/man1/${PORTNAME}.1.gz
 
 pre-build: .PHONY
 	${RM} -r ${WRKSRC}/vendor/go.opentelemetry.io
-	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
 	${RM} -r ${WRKSRC}/vendor/github.com/anthropics/anthropic-sdk-go/internal/telemetry
 	${RM} -r ${WRKSRC}/vendor/github.com/anthropics/anthropic-sdk-go/internal/tracing
 	${RM} -r ${WRKSRC}/vendor/github.com/anthropics/anthropic-sdk-go/internal/requestconfig/otel.go
 	${RM} -r ${WRKSRC}/vendor/github.com/anthropics/anthropic-sdk-go/option/opentelemetry.go
 	${RM} -r ${WRKSRC}/vendor/github.com/anthropics/anthropic-sdk-go/option/tracing.go
 	${RM} ${WRKSRC}/vendor/github.com/googleapis/gax-go/v2/telemetry.go
+	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
+	${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
 post-build-COMPLETIONS-on:
 	@${MKDIR} ${GO_WRKSRC}/completions
