@@ -1,7 +1,8 @@
 PORTNAME=	bat
+PORTVERSION=	0.27.0
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.27.0
-CATEGORIES=	textproc
+PORTREVISION=	1
+CATEGORIES=	local textproc
 PKGNAMESUFFIX=	-local
 
 MAINTAINER=	pizzamig@FreeBSD.org
@@ -22,15 +23,16 @@ GH_ACCOUNT=	sharkdp
 PLIST_FILES=	bin/bat \
 		share/man/man1/bat.1.gz
 
-post-install:
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/bat
-	${FIND} ${WRKDIR}/target -name "bat.1" -exec ${CP} {} ${WRKSRC}/doc/bat.1 \;
-#	${FIND} ${WRKDIR}/target -name "bat.zsh" -exec ${CP} {} ${WRKSRC}/doc/bat.zsh \;
-	${INSTALL_MAN} ${WRKSRC}/doc/bat.1 ${STAGEDIR}${PREFIX}/share/man/man1
-#	${MKDIR} ${STAGEDIR}${PREFIX}/share/zsh/site-functions
-#	${INSTALL_DATA} ${WRKSRC}/doc/bat.zsh ${STAGEDIR}${PREFIX}/share/zsh/site-functions/_bat
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_DEBUG=0
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_OPT_LEVEL=z
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_STRIP=symbols
 
 FETCH_ENV=	HTTP_USER_AGENT='Mozilla/5.0 (X11; Linux x86_64; rv:${FIREFOX_VERSION_CMD:sh}) Gecko/20100101 Firefox/${FIREFOX_VERSION_CMD:sh}'
+
+post-install: .PHONY
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${PLIST_FILES:Mbin/*}
+	${FIND} ${WRKDIR}/target -name bat.1 -exec ${CP} {} ${WRKSRC}/doc/bat.1 \;
+	${INSTALL_MAN} ${WRKSRC}/doc/bat.1 ${STAGEDIR}${PREFIX}/share/man/man1
 
 #https://www.freebsd.org/doc/en_US.ISO8859-1/books/porters-handbook/building.html#using-cargo
 deps: .PHONY
