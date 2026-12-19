@@ -1,5 +1,5 @@
 PORTNAME=	9routerx
-PORTVERSION=	1.9.0
+PORTVERSION=	1.10.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local misc
 
@@ -24,6 +24,7 @@ GH_ACCOUNT=	yanstd888
 USE_GITLAB=	nodefault
 
 GO_LDFLAGS+=	-w
+# local/garble is not used due to CGO_ENABLED=1
 GO_LDFLAGS+=	-extldflags -static
 GO_LDFLAGS+=	-X main.currentVersion=${PORTVERSION}
 # ${WRKSRC}/internal/{updater,brand}
@@ -33,8 +34,7 @@ GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
 PLIST_FILES=	bin/${PORTNAME}
 
-_OPTIONS_extract+=	750:post-post-extract
-post-post-extract: .PHONY
+post-extract-script: .PHONY
 	${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
 	${LOCALBASE}/bin/oxipng --strip safe --preserve --recursive ${WRKSRC}/web
 	${FIND} ${WRKSRC} -name '*.svg' -type f -exec ${SH} -c 'for f; do \
