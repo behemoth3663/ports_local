@@ -1,5 +1,5 @@
 PORTNAME=	convert2json
-PORTVERSION=	3.0.3
+PORTVERSION=	3.1.0
 CATEGORIES=	local converters
 
 MAINTAINER=	none@freebsd.org
@@ -38,6 +38,13 @@ PLIST_FILES=	\
 	bin/xq \
 	bin/yaml2json \
 	bin/yq
+
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_DEBUG=0
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_OPT_LEVEL=z
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_STRIP=symbols
+
+WITH_LTO=	yes
+LTO_FLAGS=	-flto=full
 
 FETCH_ENV=	HTTP_USER_AGENT='Mozilla/5.0 (X11; Linux x86_64; rv:${FIREFOX_VERSION_CMD:sh}) Gecko/20100101 Firefox/${FIREFOX_VERSION_CMD:sh}'
 
