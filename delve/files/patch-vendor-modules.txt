@@ -1,0 +1,27 @@
+--- vendor/modules.txt.orig	2026-12-18 07:44:42 UTC
++++ vendor/modules.txt
+@@ -82,24 +82,10 @@
+ golang.org/x/arch/ppc64/ppc64asm
+ golang.org/x/arch/riscv64/riscv64asm
+ golang.org/x/arch/x86/x86asm
+-# golang.org/x/sync v0.22.0
+-## explicit; go 1.25.0
+-golang.org/x/sync/errgroup
+ # golang.org/x/sys v0.46.0
+ ## explicit; go 1.25.0
+ golang.org/x/sys/unix
+ golang.org/x/sys/windows
+-# golang.org/x/telemetry v0.0.0-20241106142447-58a1122356f5
+-## explicit; go 1.21
+-golang.org/x/telemetry
+-golang.org/x/telemetry/counter
+-golang.org/x/telemetry/internal/config
+-golang.org/x/telemetry/internal/configstore
+-golang.org/x/telemetry/internal/counter
+-golang.org/x/telemetry/internal/crashmonitor
+-golang.org/x/telemetry/internal/mmap
+-golang.org/x/telemetry/internal/telemetry
+-golang.org/x/telemetry/internal/upload
+ # golang.org/x/text v0.40.0
+ ## explicit; go 1.25.0
+ golang.org/x/text/encoding
