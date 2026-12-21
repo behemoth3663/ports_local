@@ -1,5 +1,5 @@
 PORTNAME=	cosign
-PORTVERSION=	3.1.6
+PORTVERSION=	3.1.7
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local security
 PKGNAMESUFFIX=	-local
@@ -9,6 +9,8 @@ COMMENT=	Signing OCI containers and other artifacts using Sigstore
 WWW=		https://www.sigstore.dev/
 
 LICENSE=	APACHE20
+
+BUILD_DEPENDS+=	ast:local/ast
 
 USES=		cpe go:modules
 CPE_VENDOR=	sigstore
@@ -31,6 +33,8 @@ pre-build: .PHONY
 	${RM} -r ${WRKSRC}/vendor/go.opentelemetry.io
 	${RM} ${WRKSRC}/vendor/github.com/go-openapi/runtime/client/opentelemetry.go
 	${RM} ${WRKSRC}/vendor/github.com/googleapis/gax-go/v2/telemetry.go
+	${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing
+	${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
 .include <bsd.port.pre.mk>
 
