@@ -1,6 +1,7 @@
 PORTNAME=	terragrunt
 PORTVERSION=	1.2.4
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	local sysutils
 PKGNAMESUFFIX?=	-local
 
@@ -33,6 +34,7 @@ pre-build: .PHONY
 	${FIND} ${WRKSRC} '(' \
 		-name opentelemetry -or \
 		-name telemetry -or \
+		-name trace -or \
 		-name tracing \
 	')' -type d -print -exec ${RM} -r -- {} +
 	${FIND} ${WRKSRC} '(' \
@@ -42,7 +44,7 @@ pre-build: .PHONY
 		-name telemetry.go -or \
 		-name trace.go -or \
 		-name tracing.go \
-	')' -type f -not -path '*/golang.org/x/net/trace/*' -delete
+	')' -type f -delete
 	${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
 do-build: .PHONY
