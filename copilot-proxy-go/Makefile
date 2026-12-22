@@ -1,5 +1,5 @@
 PORTNAME=	copilot-proxy-go
-PORTVERSION=	20260907
+PORTVERSION=	20261205
 CATEGORIES=	local misc
 
 MAINTAINER=	none@FreeBSD.org
@@ -12,18 +12,17 @@ USES=		go:modules
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	tonghaoch
-GH_TAGNAME=	4827e07
+GH_TAGNAME=	8bb5cca
 
 CGO_ENABLED=	0
 GO_LDFLAGS+=	-w
-GO_LDFLAGS+=	-X main.version=${GH_TAGNAME}/${DISTVERSION}
+GO_LDFLAGS+=	-X main.version=${GH_TAGNAME}/${PORTVERSION}
 GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
 PLIST_FILES=	bin/${PORTNAME}
 
-_OPTIONS_extract+=	750:post-post-extract
-post-post-extract: .PHONY
-	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
+post-patch: .PHONY
+	@${TEST} -f ${PATCHDIR}/modules.txt && ${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor || :
 
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
