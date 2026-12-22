@@ -1,6 +1,6 @@
 GH_TUPLE=	\
 		charmbracelet:colorprofile:v0.4.3:charmbracelet_colorprofile/vendor/github.com/charmbracelet/colorprofile \
-		charmbracelet:lipgloss:v2.1.0:charmbracelet_lipgloss_v2/vendor/charm.land/lipgloss/v2 \
+		charmbracelet:lipgloss:v2.1.1:charmbracelet_lipgloss_v2/vendor/charm.land/lipgloss/v2 \
 		charmbracelet:ultraviolet:006e29f97886:charmbracelet_ultraviolet/vendor/github.com/charmbracelet/ultraviolet \
 		charmbracelet:x:ansi/v0.11.9:charmbracelet_x_ansi \
 		charmbracelet:x:term/v0.2.2:charmbracelet_x_term/vendor/github.com/charmbracelet/x \

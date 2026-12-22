@@ -1,10 +1,10 @@
-TIMESTAMP = 1796131827
-SHA256 (mfridman-tparse-v0.20.0_GH0.tar.gz) = f4755207b178523096a592ff2b67d3142467938676d87d5b0f6a03d83e7be71b
-SIZE (mfridman-tparse-v0.20.0_GH0.tar.gz) = 251498
+TIMESTAMP = 1797981233
+SHA256 (mfridman-tparse-v0.20.1_GH0.tar.gz) = e5a103c805c9d4cc08124166fa5e5ab7a8065bf064d71d943371e6e313440333
+SIZE (mfridman-tparse-v0.20.1_GH0.tar.gz) = 251562
 SHA256 (charmbracelet-colorprofile-v0.4.3_GH0.tar.gz) = 6198c13d091c917ee808038b87a4cf6994d7eeafcf98a9ef9dc5849fe7c76444
 SIZE (charmbracelet-colorprofile-v0.4.3_GH0.tar.gz) = 15769
-SHA256 (charmbracelet-lipgloss-v2.1.0_GH0.tar.gz) = 21d471bc12e01cdf680ce617ffa0d0376442bc34eaa5236403beaccd77e39fb5
-SIZE (charmbracelet-lipgloss-v2.1.0_GH0.tar.gz) = 145553
+SHA256 (charmbracelet-lipgloss-v2.1.1_GH0.tar.gz) = 8f59d1613c97aeec275b4c2f520c5147037701f8c8e5e22edafba237950e977e
+SIZE (charmbracelet-lipgloss-v2.1.1_GH0.tar.gz) = 145557
 SHA256 (charmbracelet-ultraviolet-006e29f97886_GH0.tar.gz) = 6e63aafaf45631572e1fd275ad07596935bf3ba113b6e51405fb3e3e26799d8b
 SIZE (charmbracelet-ultraviolet-006e29f97886_GH0.tar.gz) = 217291
 SHA256 (charmbracelet-x-ansi-v0.11.9_GH0.tar.gz) = 0fab76efb2253083dfac37de42ad189e6d297efba8839ac040cdede85de183a5

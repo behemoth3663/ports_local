@@ -1,5 +1,5 @@
 PORTNAME=	tparse
-PORTVERSION=	0.20.0
+PORTVERSION=	0.20.1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local textproc
 
@@ -21,9 +21,8 @@ GO_LDFLAGS+=	-w
 GO_LDFLAGS+=	-X main.version=${PORTVERSION}
 GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
-_OPTIONS_extract+=	750:post-post-extract
-post-post-extract: .PHONY
-	${TEST} -f ${WRKSRC}/vendor/modules.txt || ${TEST} ! -f ${PATCHDIR}/modules.txt || ${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
+post-patch: .PHONY
+	@${TEST} -f ${WRKSRC}/vendor/modules.txt || ${TEST} ! -f ${PATCHDIR}/modules.txt || ${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
 
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
