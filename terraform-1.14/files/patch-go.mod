@@ -74,11 +74,11 @@
 -	github.com/mattn/go-shellwords v1.0.12
 +	github.com/masterzen/winrm v0.0.0-20261203182748-da935e8e1142
 +	github.com/mattn/go-isatty v0.0.24
-+	github.com/mattn/go-shellwords v1.0.17
++	github.com/mattn/go-shellwords v1.0.18
  	github.com/mitchellh/colorstring v0.0.0-20190213212951-d06e56a500db
  	github.com/mitchellh/go-homedir v1.1.0
  	github.com/mitchellh/go-linereader v0.0.0-20190213213312-1b945b3263eb
-@@ -60,132 +56,119 @@
+@@ -60,132 +56,120 @@
  	github.com/packer-community/winrmcp v0.0.0-20221126162354-6e900dd2c68f
  	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
  	github.com/posener/complete v1.2.3
@@ -124,6 +124,7 @@
  
  require (
 -	cel.dev/expr v0.25.1 // indirect
++	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2 // indirect
 +	cel.dev/expr v0.25.3 // indirect
  	cloud.google.com/go v0.123.0 // indirect
 -	cloud.google.com/go/auth v0.18.2 // indirect
@@ -194,21 +195,21 @@
 -	github.com/aws/aws-sdk-go-v2/service/sts v1.41.9 // indirect
 -	github.com/aws/smithy-go v1.24.2 // indirect
 -	github.com/beorn7/perks v1.0.1 // indirect
-+	github.com/aws/aws-sdk-go-v2 v1.51.0 // indirect
++	github.com/aws/aws-sdk-go-v2 v1.51.1 // indirect
 +	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 // indirect
 +	github.com/aws/aws-sdk-go-v2/config v1.33.30 // indirect
 +	github.com/aws/aws-sdk-go-v2/credentials v1.21.11 // indirect
-+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.15 // indirect
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.16 // indirect
 +	github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.17.85 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.18 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.18 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.18 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.19 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.19 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.19 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.70.3 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/iam v1.64.9 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.30 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.19 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.13.18 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.18 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.31 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.20 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.13.19 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.19 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/s3 v1.114.10 // indirect
 +	github.com/aws/aws-sdk-go-v2/service/signin v1.15.0 // indirect
@@ -230,7 +231,7 @@
 -	github.com/cncf/xds/go v0.0.0-20251210132809-ee656c7534f5 // indirect
 -	github.com/creack/pty v1.1.17 // indirect
 +	github.com/cloudflare/circl v1.6.5 // indirect
-+	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 // indirect
++	github.com/cncf/xds/go v0.0.0-20261218164300-4d933fe32d2f // indirect
  	github.com/dylanmei/iso8601 v0.1.0 // indirect
 -	github.com/emicklei/go-restful/v3 v3.11.0 // indirect
 -	github.com/envoyproxy/go-control-plane/envoy v1.36.0 // indirect
@@ -239,7 +240,7 @@
 -	github.com/felixge/httpsnoop v1.0.4 // indirect
 +	github.com/emicklei/go-restful/v3 v3.11.3 // indirect
 +	github.com/envoyproxy/go-control-plane/envoy v1.37.0 // indirect
-+	github.com/envoyproxy/protoc-gen-validate v1.3.3 // indirect
++	github.com/envoyproxy/protoc-gen-validate v1.3.4 // indirect
 +	github.com/fatih/color v1.19.0 // indirect
 +	github.com/felixge/httpsnoop v1.1.0 // indirect
  	github.com/fsnotify/fsnotify v1.7.0 // indirect
@@ -284,7 +285,7 @@
  	github.com/hashicorp/copywrite v0.20.0 // indirect
  	github.com/hashicorp/errwrap v1.1.0 // indirect
  	github.com/hashicorp/go-azure-helpers v0.72.0 // indirect
-@@ -193,19 +176,26 @@
+@@ -193,19 +177,26 @@
  	github.com/hashicorp/go-azure-sdk/sdk v0.20250131.1134653 // indirect
  	github.com/hashicorp/go-cty v1.4.1 // indirect
  	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
@@ -314,7 +315,7 @@
  	github.com/jedib0t/go-pretty v4.3.0+incompatible // indirect
  	github.com/jedib0t/go-pretty/v6 v6.5.9 // indirect
  	github.com/jmespath/go-jmespath v0.4.0 // indirect
-@@ -213,12 +203,12 @@
+@@ -213,12 +204,12 @@
  	github.com/josharian/intern v1.0.0 // indirect
  	github.com/json-iterator/go v1.1.12 // indirect
  	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 // indirect
@@ -331,7 +332,7 @@
  	github.com/mattn/go-runewidth v0.0.16 // indirect
  	github.com/mergestat/timediff v0.0.3 // indirect
  	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d // indirect
-@@ -229,83 +219,66 @@
+@@ -229,83 +220,66 @@
  	github.com/mitchellh/reflectwalk v1.0.2 // indirect
  	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
  	github.com/modern-go/reflect2 v1.0.2 // indirect
@@ -412,7 +413,7 @@
 +	go.opentelemetry.io/otel/sdk/metric v1.45.0 // indirect
 +	go.opentelemetry.io/otel/trace v1.46.0 // indirect
 +	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
-+	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f // indirect
++	golang.org/x/exp v0.0.0-20261221221335-b60be12c2001 // indirect
  	golang.org/x/exp/typeparams v0.0.0-20231108232855-2478ac86f678 // indirect
 -	golang.org/x/sync v0.20.0 // indirect
 -	golang.org/x/telemetry v0.0.0-20260209163413-e7419c687ee4 // indirect
@@ -427,9 +428,9 @@
 -	google.golang.org/genproto v0.0.0-20260128011058-8636f8732409 // indirect
 -	google.golang.org/genproto/googleapis/api v0.0.0-20260406210006-6f92a3bedf2d // indirect
 -	google.golang.org/genproto/googleapis/rpc v0.0.0-20260406210006-6f92a3bedf2d // indirect
-+	google.golang.org/genproto v0.0.0-20261214173527-5f09e1c32006 // indirect
-+	google.golang.org/genproto/googleapis/api v0.0.0-20261214173527-5f09e1c32006 // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
++	google.golang.org/genproto v0.0.0-20261221170044-6871568f69e5 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261221170044-6871568f69e5 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5 // indirect
  	gopkg.in/evanphx/json-patch.v4 v4.12.0 // indirect
  	gopkg.in/inf.v0 v0.9.1 // indirect
 -	gopkg.in/ini.v1 v1.66.2 // indirect
@@ -451,7 +452,7 @@
  	sigs.k8s.io/randfill v1.0.0 // indirect
  	sigs.k8s.io/structured-merge-diff/v4 v4.6.0 // indirect
  	sigs.k8s.io/yaml v1.4.0 // indirect
-@@ -364,3 +337,7 @@
+@@ -364,3 +338,7 @@
  	golang.org/x/tools/cmd/stringer
  	honnef.co/go/tools/cmd/staticcheck
  )

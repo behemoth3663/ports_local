@@ -1,7 +1,7 @@
 PORTNAME=	terraform
 PORTVERSION=	1.14.9
 DISTVERSIONPREFIX=	v
-PORTREVISION=	20261217
+PORTREVISION=	20261222
 CATEGORIES=	local sysutils
 PKGNAMESUFFIX=	-${PORTVERSION:R}
 
@@ -37,12 +37,12 @@ GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 M2T_OFFLINE=	true
 .export	M2T_OFFLINE
 
-_OPTIONS_extract+=	750:post-post-extract
-post-post-extract: .PHONY
-	if [ -d ${WRKSRC}/vendor/github.com/aws ]; then \
-		${RM} -r ${WRKSRC}/vendor/github.com/aws/smithy-go/tracing; \
-		${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...; \
-	fi
+post-patch: .PHONY .SILENT
+	${TEST} ! -d ${WRKSRC}/vendor/github.com/cncf/xds/go/xds \
+		|| ${FIND} ${WRKSRC}/vendor/github.com/cncf/xds/go/xds -name '*.go' -type f -exec ${SED} -ri.orig \
+			'/^[[:blank:]]+_[[:blank:]]+"buf\.build\/gen\/go\/bufbuild\/protovalidate\/protocolbuffers\/go\/buf\/validate"[[:blank:]]*$$/d' {} \;
+	${TEST} ! -d ${WRKSRC}/vendor/github.com/aws \
+		|| ${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
 post-install: .PHONY
 	${MV} ${STAGEDIR}${PREFIX}/bin/${PORTNAME} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}-${PORTVERSION}
