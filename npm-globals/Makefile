@@ -1,5 +1,5 @@
 PORTNAME=	globals
-PORTVERSION=	17.15.0
+PORTVERSION=	17.15.1
 CATEGORIES=	local devel
 MASTER_SITES=	LOCAL/o1vm/:npm
 PKGNAMEPREFIX=	npm-
@@ -29,7 +29,7 @@ FETCH_SCRIPT=	${PORTSDIR}/Tools/scripts/npmjs-fetch-with-dependencies.sh
 do-fetch: .PHONY
 	DISTFILE=${PORTNAME}-${PORTVERSION}${EXTRACT_SUFX}; \
 	if [ ! -f ${DISTDIR}/$${DISTFILE} ]; then \
-		${RM} -fv -- ${FILESDIR}/package.json; \
+		${RM} -v -- ${FILESDIR}/package.json; \
 		${SETENV} TMPDIR=${WRKDIR} LOCALBASE=${LOCALBASE} \
 			${FETCH_SCRIPT} ${PACKAGE_NAME} ${PORTVERSION} ${FILESDIR}/package.json ${DISTDIR}/$${DISTFILE}; \
 	fi
