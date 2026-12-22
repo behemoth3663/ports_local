@@ -79,11 +79,11 @@
 -	github.com/mattn/go-shellwords v1.0.12
 +	github.com/masterzen/winrm v0.0.0-20261203182748-da935e8e1142
 +	github.com/mattn/go-isatty v0.0.24
-+	github.com/mattn/go-shellwords v1.0.17
++	github.com/mattn/go-shellwords v1.0.18
  	github.com/mitchellh/colorstring v0.0.0-20190213212951-d06e56a500db
  	github.com/mitchellh/go-homedir v1.1.0
  	github.com/mitchellh/go-linereader v0.0.0-20190213213312-1b945b3263eb
-@@ -58,220 +54,232 @@
+@@ -58,220 +54,233 @@
  	github.com/packer-community/winrmcp v0.0.0-20221126162354-6e900dd2c68f
  	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
  	github.com/posener/complete v1.2.3
@@ -134,6 +134,7 @@
 -	cloud.google.com/go/iam v1.1.1 // indirect
 -	cloud.google.com/go/storage v1.30.1 // indirect
 -	github.com/AlecAivazis/survey/v2 v2.3.6 // indirect
++	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2 // indirect
 +	cel.dev/expr v0.25.3 // indirect
 +	cloud.google.com/go v0.123.0 // indirect
 +	cloud.google.com/go/auth v0.20.0 // indirect
@@ -256,13 +257,13 @@
 +	github.com/cli/shurcooL-graphql v0.0.4 // indirect
 +	github.com/clipperhouse/uax29/v2 v2.2.0 // indirect
 +	github.com/cloudflare/circl v1.3.9 // indirect
-+	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 // indirect
++	github.com/cncf/xds/go v0.0.0-20261218164300-4d933fe32d2f // indirect
  	github.com/dimchansky/utfbom v1.1.1 // indirect
  	github.com/dylanmei/iso8601 v0.1.0 // indirect
  	github.com/emicklei/go-restful/v3 v3.8.0 // indirect
 -	github.com/fatih/color v1.16.0 // indirect
 +	github.com/envoyproxy/go-control-plane/envoy v1.37.0 // indirect
-+	github.com/envoyproxy/protoc-gen-validate v1.3.3 // indirect
++	github.com/envoyproxy/protoc-gen-validate v1.3.4 // indirect
 +	github.com/fatih/color v1.17.0 // indirect
 +	github.com/felixge/httpsnoop v1.1.0 // indirect
  	github.com/fsnotify/fsnotify v1.5.4 // indirect
@@ -353,7 +354,7 @@
 -	github.com/mattn/go-runewidth v0.0.13 // indirect
 -	github.com/mergestat/timediff v0.0.3 // indirect
 +	github.com/mattn/go-colorable v0.1.16 // indirect
-+	github.com/mattn/go-runewidth v0.0.33 // indirect
++	github.com/mattn/go-runewidth v0.0.34 // indirect
 +	github.com/mergestat/timediff v0.0.4 // indirect
  	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d // indirect
  	github.com/mitchellh/copystructure v1.2.0 // indirect
@@ -429,14 +430,14 @@
 +	go.opentelemetry.io/otel/sdk/metric v1.44.0 // indirect
 +	go.opentelemetry.io/otel/trace v1.46.0 // indirect
 +	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
-+	golang.org/x/exp v0.0.0-20261211212107-2c960c75c82f // indirect
-+	golang.org/x/exp/typeparams v0.0.0-20261211212107-2c960c75c82f // indirect
++	golang.org/x/exp v0.0.0-20261221221335-b60be12c2001 // indirect
++	golang.org/x/exp/typeparams v0.0.0-20261221221335-b60be12c2001 // indirect
 +	golang.org/x/sync v0.25.0 // indirect
 +	golang.org/x/time v0.15.0 // indirect
 +	google.golang.org/api v0.287.1 // indirect
-+	google.golang.org/genproto v0.0.0-20261208174415-ec42e8b014cb // indirect
-+	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb // indirect
++	google.golang.org/genproto v0.0.0-20261221170044-6871568f69e5 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261221170044-6871568f69e5 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5 // indirect
  	gopkg.in/inf.v0 v0.9.1 // indirect
 -	gopkg.in/ini.v1 v1.66.2 // indirect
 +	gopkg.in/ini.v1 v1.66.6 // indirect
@@ -459,7 +460,7 @@
  	sigs.k8s.io/structured-merge-diff/v4 v4.2.3 // indirect
  	sigs.k8s.io/yaml v1.2.0 // indirect
  )
-@@ -316,3 +324,13 @@
+@@ -316,3 +325,13 @@
  replace github.com/hashicorp/terraform/internal/backend/remote-state/s3 => ./internal/backend/remote-state/s3
  
  replace github.com/hashicorp/terraform/internal/legacy => ./internal/legacy

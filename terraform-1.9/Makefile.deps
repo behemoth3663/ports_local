@@ -73,14 +73,14 @@ GH_TUPLE=	\
 		cli:shurcooL-graphql:v0.0.4:cli_shurcool_graphql/vendor/github.com/cli/shurcooL-graphql \
 		clipperhouse:uax29:v2.2.0:clipperhouse_uax29_v2/vendor/github.com/clipperhouse/uax29/v2 \
 		cloudflare:circl:v1.3.9:cloudflare_circl/vendor/github.com/cloudflare/circl \
-		cncf:xds:dba9d589def2:cncf_xds_go/vendor/github.com/cncf/xds/go \
+		cncf:xds:4d933fe32d2f:cncf_xds_go/vendor/github.com/cncf/xds/go \
 		davecgh:go-spew:d8f796af33cc:davecgh_go_spew/vendor/github.com/davecgh/go-spew \
 		dimchansky:utfbom:v1.1.1:dimchansky_utfbom/vendor/github.com/dimchansky/utfbom \
 		dominikh:go-tools:v0.5.1:dominikh_go_tools/vendor/honnef.co/go/tools \
 		dylanmei:iso8601:v0.1.0:dylanmei_iso8601/vendor/github.com/dylanmei/iso8601 \
 		emicklei:go-restful:v3.8.0:emicklei_go_restful_v3/vendor/github.com/emicklei/go-restful/v3 \
 		envoyproxy:go-control-plane:v1.37.0:envoyproxy_go_control_plane_envoy/vendor/github.com/envoyproxy/go-control-plane/envoy \
-		envoyproxy:protoc-gen-validate:v1.3.3:envoyproxy_protoc_gen_validate/vendor/github.com/envoyproxy/protoc-gen-validate \
+		envoyproxy:protoc-gen-validate:v1.3.4:envoyproxy_protoc_gen_validate/vendor/github.com/envoyproxy/protoc-gen-validate \
 		fatih:color:v1.17.0:fatih_color/vendor/github.com/fatih/color \
 		felixge:httpsnoop:v1.1.0:felixge_httpsnoop/vendor/github.com/felixge/httpsnoop \
 		fsnotify:fsnotify:v1.5.4:fsnotify_fsnotify/vendor/github.com/fsnotify/fsnotify \
@@ -100,7 +100,7 @@ GH_TUPLE=	\
 		gogo:protobuf:v1.3.2:gogo_protobuf/vendor/github.com/gogo/protobuf \
 		golang-jwt:jwt:v4.5.2:golang_jwt_jwt_v4/vendor/github.com/golang-jwt/jwt/v4 \
 		golang:crypto:v0.61.0:golang_crypto/vendor/golang.org/x/crypto \
-		golang:exp:2c960c75c82f:golang_exp/vendor/golang.org/x/exp \
+		golang:exp:b60be12c2001:golang_exp/vendor/golang.org/x/exp \
 		golang:mod:v0.44.0:golang_mod/vendor/golang.org/x/mod \
 		golang:net:v0.65.0:golang_net/vendor/golang.org/x/net \
 		golang:oauth2:v0.36.0:golang_oauth2/vendor/golang.org/x/oauth2 \
@@ -112,9 +112,9 @@ GH_TUPLE=	\
 		golang:tools:v0.54.0:golang_tools/vendor/golang.org/x/tools \
 		google:gnostic:v0.5.7-v3refs:google_gnostic/vendor/github.com/google/gnostic \
 		google:go-cmp:v0.7.0:google_go_cmp/vendor/github.com/google/go-cmp \
+		google:go-genproto:6871568f69e5:google_go_genproto_api/vendor/google.golang.org/genproto/googleapis/api \
+		google:go-genproto:6871568f69e5:google_go_genproto_rpc/vendor/google.golang.org/genproto/googleapis/rpc \
 		google:go-genproto:6ac0973c030d:google_go_genproto/vendor/google.golang.org/genproto \
-		google:go-genproto:ec42e8b014cb:google_go_genproto_api/vendor/google.golang.org/genproto/googleapis/api \
-		google:go-genproto:ec42e8b014cb:google_go_genproto_rpc/vendor/google.golang.org/genproto/googleapis/rpc \
 		google:go-github:v45.2.0:google_go_github_v45/vendor/github.com/google/go-github/v45 \
 		google:go-github:v53.0.0:google_go_github_v53/vendor/github.com/google/go-github/v53 \
 		google:go-querystring:v1.1.0:google_go_querystring/vendor/github.com/google/go-querystring \
@@ -213,8 +213,8 @@ GH_TUPLE=	\
 		masterzen:winrm:da935e8e1142:masterzen_winrm/vendor/github.com/masterzen/winrm \
 		mattn:go-colorable:v0.1.16:mattn_go_colorable/vendor/github.com/mattn/go-colorable \
 		mattn:go-isatty:v0.0.24:mattn_go_isatty/vendor/github.com/mattn/go-isatty \
-		mattn:go-runewidth:v0.0.33:mattn_go_runewidth/vendor/github.com/mattn/go-runewidth \
-		mattn:go-shellwords:v1.0.17:mattn_go_shellwords/vendor/github.com/mattn/go-shellwords \
+		mattn:go-runewidth:v0.0.34:mattn_go_runewidth/vendor/github.com/mattn/go-runewidth \
+		mattn:go-shellwords:v1.0.18:mattn_go_shellwords/vendor/github.com/mattn/go-shellwords \
 		mergestat:timediff:v0.0.4:mergestat_timediff/vendor/github.com/mergestat/timediff \
 		mgutz:ansi:d51e80ef957d:mgutz_ansi/vendor/github.com/mgutz/ansi \
 		mitchellh:colorstring:d06e56a500db:mitchellh_colorstring/vendor/github.com/mitchellh/colorstring \
@@ -266,7 +266,7 @@ GH_TUPLE=	\
 		zclconf:go-cty:v1.14.4:zclconf_go_cty/vendor/github.com/zclconf/go-cty
 		# Mirrors for the following packages are not currently known, please look them up and handle these tuples manually:
 		#	::11ed52e25bc5:group_name/vendor/sigs.k8s.io/json (from sigs.k8s.io/json@11ed52e25bc5)
-		#	::2c960c75c82f:group_name/vendor/golang.org/x/exp/typeparams (from golang.org/x/exp/typeparams@2c960c75c82f)
+		#	::b60be12c2001:group_name/vendor/golang.org/x/exp/typeparams (from golang.org/x/exp/typeparams@b60be12c2001)
 		#	::v0.1.0-deprecated:group_name/vendor/golang.org/x/crypto/openpgp (from golang.org/x/crypto/openpgp@v0.1.0-deprecated)
 		#	::v0.1.0-deprecated:group_name/vendor/golang.org/x/tools/cmd/cover (from golang.org/x/tools/cmd/cover@v0.1.0-deprecated)
 		#	::v0.2.8:group_name/vendor/cloud.google.com/go/auth/oauth2adapt (from cloud.google.com/go/auth/oauth2adapt@v0.2.8)
@@ -276,6 +276,7 @@ GH_TUPLE=	\
 		#	::v0.69.0:group_name/vendor/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp (from go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.69.0)
 		#	::v0.9.1:group_name/vendor/cloud.google.com/go/compute/metadata (from cloud.google.com/go/compute/metadata@v0.9.1)
 		#	::v1.2.2:group_name/vendor/go.opentelemetry.io/auto/sdk (from go.opentelemetry.io/auto/sdk@v1.2.2)
+		#	::v1.36.12-20261204210525-474a40234d2e.2:group_name/vendor/buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go (from buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go@v1.36.12-20261204210525-474a40234d2e.2)
 		#	::v1.44.0:group_name/vendor/go.opentelemetry.io/contrib/detectors/gcp (from go.opentelemetry.io/contrib/detectors/gcp@v1.44.0)
 		#	::v1.44.0:group_name/vendor/go.opentelemetry.io/otel/sdk (from go.opentelemetry.io/otel/sdk@v1.44.0)
 		#	::v1.44.0:group_name/vendor/go.opentelemetry.io/otel/sdk/metric (from go.opentelemetry.io/otel/sdk/metric@v1.44.0)

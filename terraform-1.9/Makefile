@@ -1,7 +1,7 @@
 PORTNAME=	terraform
 PORTVERSION=	1.9.8
 DISTVERSIONPREFIX=	v
-PORTREVISION=	20261212
+PORTREVISION=	20261222
 CATEGORIES=	local sysutils
 PKGNAMESUFFIX=	-${PORTVERSION:R}
 
@@ -39,7 +39,10 @@ GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 M2T_OFFLINE=	true
 .export	M2T_OFFLINE
 
-post-patch: .PHONY
+post-patch: .PHONY .SILENT
+	${TEST} ! -d ${WRKSRC}/vendor/github.com/cncf/xds/go/xds \
+		|| ${FIND} ${WRKSRC}/vendor/github.com/cncf/xds/go/xds -name '*.go' -type f -exec ${SED} -ri.orig \
+			'/^[[:blank:]]+_[[:blank:]]+"buf\.build\/gen\/go\/bufbuild\/protovalidate\/protocolbuffers\/go\/buf\/validate"[[:blank:]]*$$/d' {} \;
 	${TEST} ! -d ${WRKSRC}/vendor/github.com/aws \
 		|| ${LOCALBASE}/bin/ast aws-smithy-go --verbose --directory ${WRKSRC}/vendor/github.com/aws ./...
 
