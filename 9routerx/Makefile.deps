@@ -45,7 +45,7 @@ GH_TUPLE=	\
 		getlantern:hidden:f02dbb02be55:getlantern_hidden/vendor/github.com/getlantern/hidden \
 		getlantern:ops:d70cb0d6f85f:getlantern_ops/vendor/github.com/getlantern/ops \
 		getlantern:systray:v1.2.2:getlantern_systray/vendor/github.com/getlantern/systray \
-		go-chi:chi:v5.4.0:go_chi_chi_v5/vendor/github.com/go-chi/chi/v5 \
+		go-chi:chi:v5.5.0:go_chi_chi_v5/vendor/github.com/go-chi/chi/v5 \
 		go-json-experiment:json:44df1a37e875:go_json_experiment_json/vendor/github.com/go-json-experiment/json \
 		go-stack:stack:v1.8.0:go_stack_stack/vendor/github.com/go-stack/stack \
 		go-viper:mapstructure:v2.4.0:go_viper_mapstructure_v2/vendor/github.com/go-viper/mapstructure/v2 \

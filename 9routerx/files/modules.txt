@@ -338,7 +338,7 @@ github.com/getlantern/ops
 # github.com/getlantern/systray v1.2.2
 ## explicit; go 1.13
 github.com/getlantern/systray
-# github.com/go-chi/chi/v5 v5.4.0
+# github.com/go-chi/chi/v5 v5.5.0
 ## explicit; go 1.24
 github.com/go-chi/chi/v5
 github.com/go-chi/chi/v5/middleware

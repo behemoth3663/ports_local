@@ -1,4 +1,4 @@
---- internal/handlers/consolelog.go.orig	2026-12-10 21:24:06 UTC
+--- internal/handlers/consolelog.go.orig	2026-12-22 13:07:57 UTC
 +++ internal/handlers/consolelog.go
 @@ -5,13 +5,11 @@ import (
  	json "encoding/json/v2"
@@ -30,7 +30,7 @@
 -		return
 -	}
 -	w.Header().Set("Content-Type", "application/json")
--	w.Write(body)
+-	_, _ = w.Write(body)
 +	handlerutil.WriteJSON(w, http.StatusOK, map[string]any{
 +		"spans":   []any{},
 +		"latency": []any{},
