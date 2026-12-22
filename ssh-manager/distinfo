@@ -1,6 +1,6 @@
-TIMESTAMP = 1797258429
-SHA256 (omegion-ssh-manager-v1.136.0_GH0.tar.gz) = 625aa1b3db3346c04424968ed781a4b2367c89cab6f79e71fc51c9206d59c3d8
-SIZE (omegion-ssh-manager-v1.136.0_GH0.tar.gz) = 60125
+TIMESTAMP = 1797956758
+SHA256 (omegion-ssh-manager-v1.137.0_GH0.tar.gz) = 48ff406c023bf34e2833577311c3d81671dead97a2acd6f6afa1b778bd771f84
+SIZE (omegion-ssh-manager-v1.137.0_GH0.tar.gz) = 60131
 SHA256 (aws-aws-sdk-go-v2-v1.30.3_GH0.tar.gz) = 5f8002fce2fa6d31a3b9c81b15d7796d98984135e78ea05e757debd262662310
 SIZE (aws-aws-sdk-go-v2-v1.30.3_GH0.tar.gz) = 46970311
 SHA256 (aws-smithy-go-v1.20.3_GH0.tar.gz) = 7a409cd74ffb0d15eaef12922bab143698ebdbd743e390c8fb48cee44165407f
