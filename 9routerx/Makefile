@@ -1,5 +1,5 @@
 PORTNAME=	9routerx
-PORTVERSION=	1.11.0
+PORTVERSION=	1.12.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local misc
 
@@ -34,7 +34,8 @@ GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
 PLIST_FILES=	bin/${PORTNAME}
 
-post-patch: .PHONY
+_OPTIONS_extract+=	750:post-post-extract
+post-post-extract: .PHONY
 	${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
 	${LOCALBASE}/bin/oxipng --strip safe --preserve --recursive ${WRKSRC}/web
 	${FIND} ${WRKSRC} -name '*.svg' -type f -exec ${SH} -c 'for f; do \
