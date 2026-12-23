@@ -1,5 +1,5 @@
 PORTNAME=	gosec
-PORTVERSION=	2.30.0
+PORTVERSION=	2.31.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local devel security
 PKGNAMESUFFIX=	-local
@@ -35,22 +35,29 @@ M2T_OFFLINE=	true
 post-extract: .PHONY .SILENT
 	${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
 	${RM} -r ${WRKSRC}/vendor/go.opentelemetry.io
-	${FIND} ${WRKSRC}/vendor '(' \
-		-name opentelemetry -or \
-		-name telemetry -or \
-		-name tracing \
-	')' -type d -exec ${RM} -r {} +
-	${FIND} ${WRKSRC}/vendor '(' \
-		-name '*_test.go' -or \
-		-name opentelemetry.go -or \
-		-name otel.go -or \
-		-name telemetry.go -or \
-		-name tracing.go \
-	')' -type f -delete
+	${RM} ${WRKSRC}/vendor/google.golang.org/grpc/trace_withtrace.go
 	${RM} -r ${WRKSRC}/vendor/cloud.google.com/go/auth
 	${TEST} -z ${WRKSRC_googleapis_google_cloud_go_auth} || ${RLN} ${WRKSRC_googleapis_google_cloud_go_auth}/auth ${WRKSRC}/vendor/cloud.google.com/go
 	${RM} -r ${WRKSRC}/vendor/cloud.google.com/go/compute/metadata
 	${TEST} ! -d ${WRKSRC}/vendor/cloud.google.com/go/compute || ${RLN} ${WRKSRC_googleapis_google_cloud_go_compute_metadata}/compute/metadata ${WRKSRC}/vendor/cloud.google.com/go/compute
+
+post-patch: .PHONY .SILENT
+	${FIND} ${WRKSRC}/vendor '(' \
+		-name opentelemetry -or \
+		-name telemetry -or \
+		-name trace -or \
+		-name tracing \
+	')' -type d -exec ${RM} -r {} +
+	${FIND} ${WRKSRC}/vendor '(' \
+		-name '*_test.go' -or \
+		-name '*spanattributes.go' -or \
+		-name opentelemetry.go -or \
+		-name otel.go -or \
+		-name telemetry.go -or \
+		-name trace.go -or \
+		-name tracing.go \
+	')' -type f -delete
+	${FIND} ${WRKSRC}/vendor/github.com/anthropics/anthropic-sdk-go/v2 -name '*.go' -type f -exec ${REINPLACE_CMD} -r '/\.WithSpan/d' {} \;
 
 pre-deps: .PHONY
 	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
@@ -64,6 +71,7 @@ pre-deps-all: .PHONY
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=googleapis GHT_PROJ=google-cloud-go GHT_PATH=cloud.google.com/go/compute/metadata )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=googleapis GHT_PROJ=go-genai GHT_PATH=google.golang.org/genai )
 	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=yaml GHT_PROJ=go-yaml GHT_PATH=go.yaml.in/yaml/v3 )
+	( ${MAKE} -C ${.CURDIR} make-from-deps GHT_ACNT=yaml GHT_PROJ=go-yaml GHT_PATH=go.yaml.in/yaml/v4 )
 
 make-from-deps: .PHONY
 	@${SED} -rn \
@@ -75,11 +83,11 @@ make-from-deps: .PHONY
 
 #-google:go-genproto:08b0e4226688:google_go_genproto_rpc/vendor/google.golang.org/genproto/googleapis/rpc
 #+google:go-genproto:08b0e4226688:google_go_genproto_rpc/vendor/google.golang.org/genproto
-GH_TUPLE:=	${GH_TUPLE:S|/googleapis/rpc||1}
+GH_TUPLE:=	${GH_TUPLE:S|/googleapis/rpc$||1}
 
 #-googleapis:gax-go:v2.14.1:googleapis_gax_go_v2/vendor/github.com/googleapis/gax-go/v2
 #+googleapis:gax-go:v2.14.1:googleapis_gax_go_v2/vendor/github.com/googleapis/gax-go
-GH_TUPLE:=	${GH_TUPLE:S|/gax-go/v2|/gax-go|1}
+GH_TUPLE:=	${GH_TUPLE:S|/gax-go/v2$|/gax-go|1}
 
 #-googleapis:google-cloud-go:v0.23.2:googleapis_google_cloud_go_auth/vendor/cloud.google.com/go/auth
 #+googleapis:google-cloud-go:v0.23.2:googleapis_google_cloud_go_auth

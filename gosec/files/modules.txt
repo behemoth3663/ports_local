@@ -1,7 +1,7 @@
 # cloud.google.com/go v0.123.0
 ## explicit; go 1.24.0
 cloud.google.com/go/civil
-# cloud.google.com/go/auth v0.24.1
+# cloud.google.com/go/auth v0.24.8
 ## explicit; go 1.26.0
 cloud.google.com/go/auth
 cloud.google.com/go/auth/credentials
@@ -29,37 +29,39 @@ github.com/BurntSushi/toml/internal
 # github.com/Masterminds/semver/v3 v3.5.0
 ## explicit; go 1.21
 github.com/Masterminds/semver/v3
-# github.com/anthropics/anthropic-sdk-go v1.82.0
-## explicit; go 1.24
-github.com/anthropics/anthropic-sdk-go
-github.com/anthropics/anthropic-sdk-go/config
-github.com/anthropics/anthropic-sdk-go/internal
-github.com/anthropics/anthropic-sdk-go/internal/apierror
-github.com/anthropics/anthropic-sdk-go/internal/apiform
-github.com/anthropics/anthropic-sdk-go/internal/apijson
-github.com/anthropics/anthropic-sdk-go/internal/apiquery
-github.com/anthropics/anthropic-sdk-go/internal/auth
-github.com/anthropics/anthropic-sdk-go/internal/encoding/json
-github.com/anthropics/anthropic-sdk-go/internal/encoding/json/sentinel
-github.com/anthropics/anthropic-sdk-go/internal/encoding/json/shims
-github.com/anthropics/anthropic-sdk-go/internal/paramutil
-github.com/anthropics/anthropic-sdk-go/internal/requestconfig
-github.com/anthropics/anthropic-sdk-go/internal/sendwindow
-github.com/anthropics/anthropic-sdk-go/internal/stainlessheader
-github.com/anthropics/anthropic-sdk-go/internal/telemetry
-github.com/anthropics/anthropic-sdk-go/internal/tracing
-github.com/anthropics/anthropic-sdk-go/option
-github.com/anthropics/anthropic-sdk-go/packages/jsonl
-github.com/anthropics/anthropic-sdk-go/packages/pagination
-github.com/anthropics/anthropic-sdk-go/packages/param
-github.com/anthropics/anthropic-sdk-go/packages/respjson
-github.com/anthropics/anthropic-sdk-go/packages/ssestream
-github.com/anthropics/anthropic-sdk-go/shared
-github.com/anthropics/anthropic-sdk-go/shared/constant
+# github.com/anthropics/anthropic-sdk-go/v2 v2.25.0
+## explicit; go 1.25
+github.com/anthropics/anthropic-sdk-go/v2
+github.com/anthropics/anthropic-sdk-go/v2/config
+github.com/anthropics/anthropic-sdk-go/v2/internal
+github.com/anthropics/anthropic-sdk-go/v2/internal/apierror
+github.com/anthropics/anthropic-sdk-go/v2/internal/apiform
+github.com/anthropics/anthropic-sdk-go/v2/internal/apijson
+github.com/anthropics/anthropic-sdk-go/v2/internal/apiquery
+github.com/anthropics/anthropic-sdk-go/v2/internal/auth
+github.com/anthropics/anthropic-sdk-go/v2/internal/encoding/json
+github.com/anthropics/anthropic-sdk-go/v2/internal/encoding/json/sentinel
+github.com/anthropics/anthropic-sdk-go/v2/internal/encoding/json/shims
+github.com/anthropics/anthropic-sdk-go/v2/internal/exitstack
+github.com/anthropics/anthropic-sdk-go/v2/internal/paramutil
+github.com/anthropics/anthropic-sdk-go/v2/internal/requestconfig
+github.com/anthropics/anthropic-sdk-go/v2/internal/securefs
+github.com/anthropics/anthropic-sdk-go/v2/internal/stainlessheader
+github.com/anthropics/anthropic-sdk-go/v2/internal/telemetry
+github.com/anthropics/anthropic-sdk-go/v2/internal/tracing
+github.com/anthropics/anthropic-sdk-go/v2/internal/worklease
+github.com/anthropics/anthropic-sdk-go/v2/option
+github.com/anthropics/anthropic-sdk-go/v2/packages/jsonl
+github.com/anthropics/anthropic-sdk-go/v2/packages/pagination
+github.com/anthropics/anthropic-sdk-go/v2/packages/param
+github.com/anthropics/anthropic-sdk-go/v2/packages/respjson
+github.com/anthropics/anthropic-sdk-go/v2/packages/ssestream
+github.com/anthropics/anthropic-sdk-go/v2/shared
+github.com/anthropics/anthropic-sdk-go/v2/shared/constant
 # github.com/bahlo/generic-list-go v0.2.0
 ## explicit; go 1.18
 github.com/bahlo/generic-list-go
-# github.com/buger/jsonparser v1.6.1
+# github.com/buger/jsonparser v1.7.0
 ## explicit; go 1.13
 github.com/buger/jsonparser
 # github.com/ccojocar/zxcvbn-go v1.0.4
@@ -76,8 +78,8 @@ github.com/ccojocar/zxcvbn-go/utils/math
 # github.com/cespare/xxhash/v2 v2.3.0
 ## explicit; go 1.11
 github.com/cespare/xxhash/v2
-# github.com/coder/websocket v1.8.15
-## explicit; go 1.23
+# github.com/coder/websocket v1.8.17
+## explicit; go 1.26
 github.com/coder/websocket
 github.com/coder/websocket/internal/bpool
 github.com/coder/websocket/internal/errd
@@ -103,7 +105,7 @@ github.com/google/go-cmp/cmp/internal/diff
 github.com/google/go-cmp/cmp/internal/flags
 github.com/google/go-cmp/cmp/internal/function
 github.com/google/go-cmp/cmp/internal/value
-# github.com/google/pprof v0.0.0-20261016150608-1facf8f91b50
+# github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b
 ## explicit; go 1.26.0
 github.com/google/pprof/profile
 # github.com/google/s2a-go v0.1.11
@@ -132,15 +134,14 @@ github.com/google/s2a-go/stream
 # github.com/google/uuid v1.6.0
 ## explicit
 github.com/google/uuid
-# github.com/googleapis/enterprise-certificate-proxy v0.3.23
+# github.com/googleapis/enterprise-certificate-proxy v0.3.26
 ## explicit; go 1.25.0
 github.com/googleapis/enterprise-certificate-proxy/client
 github.com/googleapis/enterprise-certificate-proxy/client/util
-# github.com/googleapis/gax-go/v2 v2.26.2
+# github.com/googleapis/gax-go/v2 v2.27.1
 ## explicit; go 1.26.0
 github.com/googleapis/gax-go/v2
 github.com/googleapis/gax-go/v2/apierror
-github.com/googleapis/gax-go/v2/apierror/internal/proto
 github.com/googleapis/gax-go/v2/callctx
 github.com/googleapis/gax-go/v2/internal
 github.com/googleapis/gax-go/v2/internallog
@@ -169,8 +170,8 @@ github.com/lib/pq/scram
 # github.com/mozilla/tls-observatory v0.0.0-20250923143331-eef96233227e
 ## explicit; go 1.15
 github.com/mozilla/tls-observatory/constants
-# github.com/onsi/ginkgo/v2 v2.33.1
-## explicit; go 1.25.0
+# github.com/onsi/ginkgo/v2 v2.39.1
+## explicit; go 1.26.7
 github.com/onsi/ginkgo/v2
 github.com/onsi/ginkgo/v2/config
 github.com/onsi/ginkgo/v2/formatter
@@ -186,6 +187,7 @@ github.com/onsi/ginkgo/v2/ginkgo/run
 github.com/onsi/ginkgo/v2/ginkgo/unfocus
 github.com/onsi/ginkgo/v2/ginkgo/watch
 github.com/onsi/ginkgo/v2/internal
+github.com/onsi/ginkgo/v2/internal/focusfailures
 github.com/onsi/ginkgo/v2/internal/global
 github.com/onsi/ginkgo/v2/internal/interrupt_handler
 github.com/onsi/ginkgo/v2/internal/parallel_support
@@ -193,8 +195,8 @@ github.com/onsi/ginkgo/v2/internal/reporters
 github.com/onsi/ginkgo/v2/internal/testingtproxy
 github.com/onsi/ginkgo/v2/reporters
 github.com/onsi/ginkgo/v2/types
-# github.com/onsi/gomega v1.44.0
-## explicit; go 1.25.0
+# github.com/onsi/gomega v1.47.1
+## explicit; go 1.26.7
 github.com/onsi/gomega
 github.com/onsi/gomega/format
 github.com/onsi/gomega/internal
@@ -206,40 +208,46 @@ github.com/onsi/gomega/matchers/support/goraph/edge
 github.com/onsi/gomega/matchers/support/goraph/node
 github.com/onsi/gomega/matchers/support/goraph/util
 github.com/onsi/gomega/types
-# github.com/openai/openai-go/v3 v3.82.0
+# github.com/openai/openai-go/v4 v4.15.0
 ## explicit; go 1.26.0
-github.com/openai/openai-go/v3
-github.com/openai/openai-go/v3/auth
-github.com/openai/openai-go/v3/conversations
-github.com/openai/openai-go/v3/internal
-github.com/openai/openai-go/v3/internal/apierror
-github.com/openai/openai-go/v3/internal/apiform
-github.com/openai/openai-go/v3/internal/apijson
-github.com/openai/openai-go/v3/internal/apiquery
-github.com/openai/openai-go/v3/internal/encoding/json
-github.com/openai/openai-go/v3/internal/encoding/json/sentinel
-github.com/openai/openai-go/v3/internal/encoding/json/shims
-github.com/openai/openai-go/v3/internal/paramutil
-github.com/openai/openai-go/v3/internal/requestconfig
-github.com/openai/openai-go/v3/internal/websockettransport
-github.com/openai/openai-go/v3/live
-github.com/openai/openai-go/v3/option
-github.com/openai/openai-go/v3/packages/pagination
-github.com/openai/openai-go/v3/packages/param
-github.com/openai/openai-go/v3/packages/respjson
-github.com/openai/openai-go/v3/packages/ssestream
-github.com/openai/openai-go/v3/packages/websocket
-github.com/openai/openai-go/v3/realtime
-github.com/openai/openai-go/v3/responses
-github.com/openai/openai-go/v3/shared
-github.com/openai/openai-go/v3/shared/constant
-github.com/openai/openai-go/v3/webhooks
-# github.com/pb33f/go-yaml v0.1.1
+github.com/openai/openai-go/v4
+github.com/openai/openai-go/v4/auth
+github.com/openai/openai-go/v4/conversations
+github.com/openai/openai-go/v4/internal
+github.com/openai/openai-go/v4/internal/apierror
+github.com/openai/openai-go/v4/internal/apiform
+github.com/openai/openai-go/v4/internal/apijson
+github.com/openai/openai-go/v4/internal/apiquery
+github.com/openai/openai-go/v4/internal/encoding/json
+github.com/openai/openai-go/v4/internal/encoding/json/sentinel
+github.com/openai/openai-go/v4/internal/encoding/json/shims
+github.com/openai/openai-go/v4/internal/encoding/sjson
+github.com/openai/openai-go/v4/internal/requestconfig
+github.com/openai/openai-go/v4/internal/streamdecode
+github.com/openai/openai-go/v4/internal/websockettransport
+github.com/openai/openai-go/v4/live
+github.com/openai/openai-go/v4/option
+github.com/openai/openai-go/v4/packages/pagination
+github.com/openai/openai-go/v4/packages/param
+github.com/openai/openai-go/v4/packages/respjson
+github.com/openai/openai-go/v4/packages/ssestream
+github.com/openai/openai-go/v4/packages/websocket
+github.com/openai/openai-go/v4/realtime
+github.com/openai/openai-go/v4/responses
+github.com/openai/openai-go/v4/shared
+github.com/openai/openai-go/v4/shared/constant
+github.com/openai/openai-go/v4/webhooks
+# github.com/pb33f/go-yaml v0.2.0
 ## explicit; go 1.18
 github.com/pb33f/go-yaml
 github.com/pb33f/go-yaml/internal/libyaml
 github.com/pb33f/go-yaml/internal/plugin
-github.com/pb33f/go-yaml/plugin/limit
+github.com/pb33f/go-yaml/internal/plugin/mergekey
+github.com/pb33f/go-yaml/plugin/aliasdata
+github.com/pb33f/go-yaml/plugin/errorformat/v3
+github.com/pb33f/go-yaml/plugin/errorformat/v4
+github.com/pb33f/go-yaml/plugin/loaderlimits
+github.com/pb33f/go-yaml/plugin/mergekey
 # github.com/pb33f/ordered-map/v2 v2.3.2
 ## explicit; go 1.24
 github.com/pb33f/ordered-map/v2
@@ -247,10 +255,10 @@ github.com/pb33f/ordered-map/v2
 ## explicit; go 1.21
 github.com/santhosh-tekuri/jsonschema/v6
 github.com/santhosh-tekuri/jsonschema/v6/kind
-# github.com/standard-webhooks/standard-webhooks/libraries v0.0.1
+# github.com/standard-webhooks/standard-webhooks/libraries v1.4.2
 ## explicit; go 1.21.0
 github.com/standard-webhooks/standard-webhooks/libraries/go
-# github.com/stretchr/objx v0.8.0
+# github.com/stretchr/objx v0.9.0
 ## explicit; go 1.25
 github.com/stretchr/objx
 # github.com/stretchr/testify v1.12.1
@@ -261,31 +269,32 @@ github.com/stretchr/testify/internal/difflib
 github.com/stretchr/testify/internal/spew
 github.com/stretchr/testify/mock
 github.com/stretchr/testify/require
-# github.com/tidwall/gjson v1.20.0
+# github.com/tidwall/gjson v1.21.3
 ## explicit; go 1.23
 github.com/tidwall/gjson
 # github.com/tidwall/match v1.2.0
 ## explicit; go 1.15
 github.com/tidwall/match
-# github.com/tidwall/pretty v1.2.2
+# github.com/tidwall/pretty v1.3.1
 ## explicit; go 1.16
 github.com/tidwall/pretty
-# github.com/tidwall/sjson v1.2.5
-## explicit; go 1.14
+# github.com/tidwall/sjson v1.2.12
+## explicit; go 1.23
 github.com/tidwall/sjson
-# github.com/xo/terminfo v1.2.0
+# github.com/xo/terminfo v1.3.1
 ## explicit; go 1.25
 github.com/xo/terminfo
-# go.opentelemetry.io/auto/sdk v1.2.1
-## explicit; go 1.24.0
+# go.opentelemetry.io/auto/sdk v1.2.2
+## explicit; go 1.25.0
 go.opentelemetry.io/auto/sdk
 go.opentelemetry.io/auto/sdk/internal/telemetry
-# go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
+# go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0
 ## explicit; go 1.26.0
 go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp
 go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/request
 go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/semconv
-# go.opentelemetry.io/otel v1.47.0
+go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/x
+# go.opentelemetry.io/otel v1.48.0
 ## explicit; go 1.26.0
 go.opentelemetry.io/otel
 go.opentelemetry.io/otel/attribute
@@ -300,27 +309,38 @@ go.opentelemetry.io/otel/propagation
 go.opentelemetry.io/otel/propagation/internal/hextable
 go.opentelemetry.io/otel/semconv/internal/metricpool
 go.opentelemetry.io/otel/semconv/v1.37.0
-go.opentelemetry.io/otel/semconv/v1.43.0
-go.opentelemetry.io/otel/semconv/v1.43.0/httpconv
-# go.opentelemetry.io/otel/log v1.47.0
+go.opentelemetry.io/otel/semconv/v1.45.0
+go.opentelemetry.io/otel/semconv/v1.45.0/httpconv
+# go.opentelemetry.io/otel/log v1.48.0
 ## explicit; go 1.26.0
 go.opentelemetry.io/otel/log
 go.opentelemetry.io/otel/log/embedded
-# go.opentelemetry.io/otel/metric v1.47.0
+# go.opentelemetry.io/otel/metric v1.48.0
 ## explicit; go 1.26.0
 go.opentelemetry.io/otel/metric
 go.opentelemetry.io/otel/metric/embedded
 go.opentelemetry.io/otel/metric/noop
-# go.opentelemetry.io/otel/trace v1.47.0
+# go.opentelemetry.io/otel/trace v1.48.0
 ## explicit; go 1.26.0
 go.opentelemetry.io/otel/trace
 go.opentelemetry.io/otel/trace/embedded
 go.opentelemetry.io/otel/trace/internal/telemetry
 go.opentelemetry.io/otel/trace/noop
-# go.yaml.in/yaml/v3 v3.0.5
+# go.yaml.in/yaml/v3 v3.0.6
 ## explicit; go 1.16
 go.yaml.in/yaml/v3
-# golang.org/x/crypto v0.58.0
+# go.yaml.in/yaml/v4 v4.0.0
+## explicit; go 1.18
+go.yaml.in/yaml/v4
+go.yaml.in/yaml/v4/internal/libyaml
+go.yaml.in/yaml/v4/internal/plugin
+go.yaml.in/yaml/v4/internal/plugin/mergekey
+go.yaml.in/yaml/v4/plugin/aliasdata
+go.yaml.in/yaml/v4/plugin/errorformat/v3
+go.yaml.in/yaml/v4/plugin/errorformat/v4
+go.yaml.in/yaml/v4/plugin/loaderlimits
+go.yaml.in/yaml/v4/plugin/mergekey
+# golang.org/x/crypto v0.62.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/blowfish
 golang.org/x/crypto/chacha20
@@ -333,13 +353,13 @@ golang.org/x/crypto/internal/alias
 golang.org/x/crypto/internal/poly1305
 golang.org/x/crypto/ssh
 golang.org/x/crypto/ssh/internal/bcrypt_pbkdf
-# golang.org/x/mod v0.42.0
+# golang.org/x/mod v0.44.0
 ## explicit; go 1.26.0
 golang.org/x/mod/internal/lazyregexp
 golang.org/x/mod/modfile
 golang.org/x/mod/module
 golang.org/x/mod/semver
-# golang.org/x/net v0.61.0
+# golang.org/x/net v0.65.0
 ## explicit; go 1.26.0
 golang.org/x/net/html
 golang.org/x/net/html/atom
@@ -352,16 +372,16 @@ golang.org/x/net/internal/httpcommon
 golang.org/x/net/internal/httpsfv
 golang.org/x/net/internal/timeseries
 golang.org/x/net/trace
-# golang.org/x/sync v0.24.0
+# golang.org/x/sync v0.25.0
 ## explicit; go 1.26.0
 golang.org/x/sync/errgroup
-# golang.org/x/sys v0.49.0
+# golang.org/x/sys v0.51.0
 ## explicit; go 1.26.0
 golang.org/x/sys/cpu
 golang.org/x/sys/unix
 golang.org/x/sys/windows
 golang.org/x/sys/windows/registry
-# golang.org/x/text v0.43.0
+# golang.org/x/text v0.45.0
 ## explicit; go 1.26.0
 golang.org/x/text
 golang.org/x/text/cases
@@ -393,7 +413,7 @@ golang.org/x/text/secure/bidirule
 golang.org/x/text/transform
 golang.org/x/text/unicode/bidi
 golang.org/x/text/unicode/norm
-# golang.org/x/tools v0.52.0
+# golang.org/x/tools v0.54.0
 ## explicit; go 1.26.0
 golang.org/x/tools/cover
 golang.org/x/tools/go/analysis
@@ -417,18 +437,20 @@ golang.org/x/tools/go/loader
 golang.org/x/tools/go/packages
 golang.org/x/tools/go/ssa
 golang.org/x/tools/go/ssa/ssautil
-golang.org/x/tools/go/types/objectpath
 golang.org/x/tools/go/types/typeutil
 golang.org/x/tools/internal/analysis/driverutil
+golang.org/x/tools/internal/astutil
 golang.org/x/tools/internal/astutil/free
+golang.org/x/tools/internal/cursorutil
 golang.org/x/tools/internal/diff
 golang.org/x/tools/internal/diff/lcs
 golang.org/x/tools/internal/event
 golang.org/x/tools/internal/event/core
 golang.org/x/tools/internal/event/keys
 golang.org/x/tools/internal/event/label
-golang.org/x/tools/internal/gcimporter
+golang.org/x/tools/internal/exportdata
 golang.org/x/tools/internal/gocommand
+golang.org/x/tools/internal/moreiters
 golang.org/x/tools/internal/moremaps
 golang.org/x/tools/internal/packagesinternal
 golang.org/x/tools/internal/pkgbits
@@ -438,12 +460,12 @@ golang.org/x/tools/internal/typeparams
 golang.org/x/tools/internal/typesinternal
 golang.org/x/tools/internal/versions
 golang.org/x/tools/txtar
-# google.golang.org/api v0.304.0
+# google.golang.org/api v0.319.0
 ## explicit; go 1.26.0
 google.golang.org/api/googleapi
 google.golang.org/api/internal/third_party/uritemplates
-# google.golang.org/genai v1.75.0
-## explicit; go 1.24
+# google.golang.org/genai v1.85.0
+## explicit; go 1.25.0
 google.golang.org/genai
 google.golang.org/genai/interactions
 google.golang.org/genai/interactions/internal/config
@@ -454,6 +476,7 @@ google.golang.org/genai/interactions/models/agents
 google.golang.org/genai/interactions/models/apierrors
 google.golang.org/genai/interactions/models/components
 google.golang.org/genai/interactions/models/credentials
+google.golang.org/genai/interactions/models/decisions
 google.golang.org/genai/interactions/models/environments
 google.golang.org/genai/interactions/models/interactions
 google.golang.org/genai/interactions/models/operations
@@ -465,13 +488,12 @@ google.golang.org/genai/interactions/redact
 google.golang.org/genai/interactions/retry
 google.golang.org/genai/interactions/types
 google.golang.org/genai/interactions/types/stream
-# google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941
+# google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006
 ## explicit; go 1.26.0
-google.golang.org/genproto/googleapis/rpc/code
 google.golang.org/genproto/googleapis/rpc/errdetails
 google.golang.org/genproto/googleapis/rpc/status
-# google.golang.org/grpc v1.84.0
-## explicit; go 1.25.0
+# google.golang.org/grpc v1.86.0
+## explicit; go 1.26.0
 google.golang.org/grpc
 google.golang.org/grpc/attributes
 google.golang.org/grpc/backoff

@@ -1,14 +1,14 @@
---- vendor/cloud.google.com/go/auth/internal/transport/transport.go.orig	2026-10-02 15:35:42 UTC
+--- vendor/cloud.google.com/go/auth/internal/transport/transport.go.orig	2026-12-16 02:06:15 UTC
 +++ vendor/cloud.google.com/go/auth/internal/transport/transport.go
-@@ -24,7 +24,6 @@ import (
- 	"time"
+@@ -25,7 +25,6 @@ import (
  
  	"cloud.google.com/go/auth/credentials"
+ 	"cloud.google.com/go/auth/internal"
 -	"go.opentelemetry.io/otel/attribute"
  )
  
  // knownKeys provides keys for reading telemetry attributes from Context.
-@@ -39,21 +38,6 @@ var knownKeys = []string{
+@@ -40,21 +39,6 @@ var knownKeys = []string{
  	"gcp.client.artifact",
  	"gcp.client.language",
  	"url.domain",
