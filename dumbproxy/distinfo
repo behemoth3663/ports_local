@@ -1,5 +1,5 @@
-TIMESTAMP = 1797371417
-SHA256 (go/local_dumbproxy/dumbproxy-v1.52.5/v1.52.5.mod) = cc7f25fba477b56d10f07f4fcc961c94135f3ba4fef2ea3744bae07389b5f18e
-SIZE (go/local_dumbproxy/dumbproxy-v1.52.5/v1.52.5.mod) = 1468
-SHA256 (go/local_dumbproxy/dumbproxy-v1.52.5/v1.52.5.zip) = 93e4e5cd1227b3167fb1d85b12a3e74a76abbe2a7743d9f80928b69d36e94e92
-SIZE (go/local_dumbproxy/dumbproxy-v1.52.5/v1.52.5.zip) = 143185
+TIMESTAMP = 1798055666
+SHA256 (go/local_dumbproxy/dumbproxy-v1.52.6/v1.52.6.mod) = b8174b8e2394ca4bb32374fae3697ce0c49290fc6ddf8b817c69b37f5cf2ff5c
+SIZE (go/local_dumbproxy/dumbproxy-v1.52.6/v1.52.6.mod) = 1469
+SHA256 (go/local_dumbproxy/dumbproxy-v1.52.6/v1.52.6.zip) = 8a5f52a68a044f5aebf6ab18b276489da5025352be30695cd3d9387e6659b60e
+SIZE (go/local_dumbproxy/dumbproxy-v1.52.6/v1.52.6.zip) = 144277
