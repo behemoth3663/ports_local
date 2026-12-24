@@ -1,5 +1,5 @@
 PORTNAME=	sqlc
-PORTVERSION=	1.31.1
+PORTVERSION=	1.32.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local databases
 
@@ -19,7 +19,7 @@ PLIST_FILES=	bin/${PORTNAME}
 GO_TARGET=	./cmd/${PORTNAME}
 
 CGO_ENABLED=	0
-GO_BUILDFLAGS+=	-ldflags="-s -w"
+GO_LDFLAGS+=	-w
 GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
 post-extract: .PHONY
