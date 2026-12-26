@@ -8,13 +8,13 @@
       "name": "npm-groovy-lint-installer",
       "version": "1.0.0",
       "dependencies": {
-        "npm-groovy-lint": "^19.0.2"
+        "npm-groovy-lint": "^19.0.3"
       }
     },
     "node_modules/npm-groovy-lint": {
-      "version": "19.0.2",
-      "resolved": "https://registry.npmjs.org/npm-groovy-lint/-/npm-groovy-lint-19.0.2.tgz",
-      "integrity": "sha512-PERu8kBiTvxw9gsLPXrsHFwxo4vG0euEQnW5UEYH9a/DAVaQZ9KmuiI4SEP9ufmjO6YIRMF3LEGT4jg5kWSqzg==",
+      "version": "19.0.3",
+      "resolved": "https://registry.npmjs.org/npm-groovy-lint/-/npm-groovy-lint-19.0.3.tgz",
+      "integrity": "sha512-KC5alclZBKDiLDI/TEqYcDMBB9TeWzcTElSvTVbq0hMIMyJ1N1pfoIE67FF+776MnxjsoF844nD918BHKUbl2A==",
       "license": "MIT",
       "dependencies": {
         "java-caller": "^7.0.0",
@@ -36,9 +36,9 @@
       "license": "MIT"
     },
     "node_modules/npm-groovy-lint/node_modules/argparse": {
-      "version": "3.0.4",
-      "resolved": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz",
-      "integrity": "sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==",
+      "version": "3.0.5",
+      "resolved": "https://registry.npmjs.org/argparse/-/argparse-3.0.5.tgz",
+      "integrity": "sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw==",
       "funding": [
         {
           "type": "github",
@@ -77,9 +77,9 @@
       }
     },
     "node_modules/npm-groovy-lint/node_modules/js-yaml": {
-      "version": "5.6.0",
-      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.0.tgz",
-      "integrity": "sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==",
+      "version": "5.6.1",
+      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.1.tgz",
+      "integrity": "sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==",
       "funding": [
         {
           "type": "github",
@@ -125,9 +125,9 @@
       }
     },
     "node_modules/npm-groovy-lint/node_modules/node-sarif-builder": {
-      "version": "5.0.0",
-      "resolved": "https://registry.npmjs.org/node-sarif-builder/-/node-sarif-builder-5.0.0.tgz",
-      "integrity": "sha512-i9es1LsuaifdPz3dkn6myOXuIhtwYr5yJsSIF+ecCpbe0E/eFQWUNUOpwrC/xRySXDnzxuHGBgw8pJubXFjNMg==",
+      "version": "5.0.1",
+      "resolved": "https://registry.npmjs.org/node-sarif-builder/-/node-sarif-builder-5.0.1.tgz",
+      "integrity": "sha512-GnUydBHMsE0xC+yF9CNmyoqAJ+nQjb0s8YJreDh9RFWLtWcMRMFUbTyfRzGjKr3IExAQqCiyjzIluXqY1bEN2Q==",
       "license": "MIT",
       "dependencies": {
         "@types/sarif": "^2.1.7"
@@ -181,9 +181,9 @@
       }
     },
     "node_modules/npm-groovy-lint/node_modules/tar": {
-      "version": "8.1.9",
-      "resolved": "https://registry.npmjs.org/tar/-/tar-8.1.9.tgz",
-      "integrity": "sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==",
+      "version": "8.2.1",
+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.2.1.tgz",
+      "integrity": "sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==",
       "license": "BlueOak-1.0.0",
       "engines": {
         "node": ">=22"
