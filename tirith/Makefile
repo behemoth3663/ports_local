@@ -1,5 +1,5 @@
 PORTNAME=	tirith
-PORTVERSION=	0.5.0
+PORTVERSION=	0.5.3
 DISTVERSIONPREFIX=	v
 CATEGORIES=	local devel
 
@@ -18,6 +18,17 @@ PLIST_FILES=	bin/${PORTNAME}
 
 #error: found a virtual manifest at `/usr/obj/usr/ports/local/tirith/work/tirith-0.4.2/Cargo.toml` instead of a package manifest
 CARGO_INSTALL_PATH=	crates/${PORTNAME}
+
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_DEBUG=0
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_OPT_LEVEL=z
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_STRIP=symbols
+
+WITH_LTO=	yes
+
+post-stage: .PHONY
+.for _f in ${PLIST_FILES:Mbin/*}
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${_f}
+.endfor
 
 FETCH_ENV=	HTTP_USER_AGENT='Mozilla/5.0 (X11; Linux x86_64; rv:${FIREFOX_VERSION_CMD:sh}) Gecko/20100101 Firefox/${FIREFOX_VERSION_CMD:sh}'
 
