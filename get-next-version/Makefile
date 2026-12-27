@@ -1,5 +1,5 @@
 PORTNAME=	get-next-version
-PORTVERSION=	2.8.5
+PORTVERSION=	2.8.6
 CATEGORIES=	local sysutils
 
 MAINTAINER=	none@freebsd.org

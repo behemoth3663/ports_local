@@ -1,6 +1,6 @@
-TIMESTAMP = 1798302006
-SHA256 (thenativeweb-get-next-version-2.8.5_GH0.tar.gz) = cde5105408bfd01e9b19fcfcb879e75d199e10f0520db861d0a77aba4614583c
-SIZE (thenativeweb-get-next-version-2.8.5_GH0.tar.gz) = 23892
+TIMESTAMP = 1798367733
+SHA256 (thenativeweb-get-next-version-2.8.6_GH0.tar.gz) = 5a183289a980a17bfa905baffbaea137cb0c03b4fe19911b07d804f9d05ccc41
+SIZE (thenativeweb-get-next-version-2.8.6_GH0.tar.gz) = 23902
 SHA256 (Masterminds-semver-v1.5.0_GH0.tar.gz) = c9140eddfb03dc862f826e7761561260b9a840afa7519cc0919e89a43b5be5ba
 SIZE (Masterminds-semver-v1.5.0_GH0.tar.gz) = 21188
 SHA256 (Microsoft-go-winio-v0.6.2_GH0.tar.gz) = 0bf0aedbb0a38c494fda60804679e270fe98ca05dc9c2659584df1e3e1e0bd17
