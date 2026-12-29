@@ -1,7 +1,6 @@
 PORTNAME=	speedtest-go-server
-PORTVERSION=	1.1.6
+PORTVERSION=	1.1.7
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	local net
 
 MAINTAINER=	none@freebsd.org
