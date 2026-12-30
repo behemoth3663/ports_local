@@ -1,14 +1,14 @@
---- internal/handlers/chat/fallback.go.orig	2026-12-10 21:24:06 UTC
+--- internal/handlers/chat/fallback.go.orig	2026-12-29 13:22:36 UTC
 +++ internal/handlers/chat/fallback.go
-@@ -16,7 +16,6 @@ import (
- 	"9routerx/proxy/internal/thinking"
- 	"9routerx/proxy/internal/tokensaver"
- 	"9routerx/proxy/internal/tokensaver/antislop"
--	"9routerx/proxy/internal/tracing"
- 	"9routerx/proxy/internal/translator"
- 	"9routerx/proxy/internal/usagetracker"
- 	"bytes"
-@@ -1402,14 +1401,6 @@ func (h *ChatHandler) tryForwardWithConnection(f forwa
+@@ -22,7 +22,6 @@ import (
+ 	"github.com/yanstd888/9routerx/internal/thinking"
+ 	"github.com/yanstd888/9routerx/internal/tokensaver"
+ 	"github.com/yanstd888/9routerx/internal/tokensaver/antislop"
+-	"github.com/yanstd888/9routerx/internal/tracing"
+ 	"github.com/yanstd888/9routerx/internal/translator"
+ 	"github.com/yanstd888/9routerx/internal/usagetracker"
+ 	"net/http"
+@@ -1517,14 +1516,6 @@ func (h *ChatHandler) tryForwardWithConnection(f forwa
  	}
  
  	var zc *internalproxy.ZeroContentError

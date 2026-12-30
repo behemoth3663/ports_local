@@ -1,20 +1,21 @@
---- internal/handlers/consolelog.go.orig	2026-12-22 13:07:57 UTC
+--- internal/handlers/consolelog.go.orig	2026-12-29 13:22:36 UTC
 +++ internal/handlers/consolelog.go
-@@ -5,13 +5,11 @@ import (
+@@ -5,14 +5,12 @@ import (
  	json "encoding/json/v2"
  	"io"
  	"net/http"
 -	"strconv"
  	"time"
  
- 	"9routerx/proxy/internal/handlerutil"
- 	"9routerx/proxy/internal/log"
- 	"9routerx/proxy/internal/shutdown"
--	"9routerx/proxy/internal/tracing"
+ 	"github.com/yanstd888/9routerx/internal/handlerutil"
+ 	"github.com/yanstd888/9routerx/internal/log"
+ 	"github.com/yanstd888/9routerx/internal/middleware"
+ 	"github.com/yanstd888/9routerx/internal/shutdown"
+-	"github.com/yanstd888/9routerx/internal/tracing"
  )
  
  // consolePingInterval matches the Next dashboard's 25s keepalive so proxies
-@@ -33,19 +31,10 @@ func HandleDebugTraces(w http.ResponseWriter, r *http.
+@@ -34,19 +32,10 @@ func HandleDebugTraces(w http.ResponseWriter, r *http.
  // HandleDebugTraces returns recent request spans + p50/p95/p99 latency per
  // provider+model. Optional ?n= query caps the span list.
  func HandleDebugTraces(w http.ResponseWriter, r *http.Request) {
