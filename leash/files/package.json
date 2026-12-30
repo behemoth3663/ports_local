@@ -1,0 +1,27 @@
+{
+  "name": "@melihmucuk/leash-installer",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "@melihmucuk/leash-installer",
+      "version": "1.0.0",
+      "dependencies": {
+        "@melihmucuk/leash": "^1.0.11"
+      }
+    },
+    "node_modules/@melihmucuk/leash": {
+      "version": "1.0.11",
+      "resolved": "https://registry.npmjs.org/@melihmucuk/leash/-/leash-1.0.11.tgz",
+      "integrity": "sha512-/Lwtr+wKXyZ8oO5CNcmW63XV+Osivhb0vYNh3PmcIjKowB9/WNuSvO09r0iuh3mKKFldamkFiqfv2kx+lg9Ycg==",
+      "license": "MIT",
+      "bin": {
+        "leash": "dist/cli/leash.js"
+      },
+      "peerDependencies": {
+        "@mariozechner/pi-coding-agent": "*"
+      }
+    }
+  }
+}

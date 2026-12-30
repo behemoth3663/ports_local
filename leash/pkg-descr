@@ -1,0 +1,4 @@
+Security guardrails for AI coding agents. Prevents accidental file operations
+outside working directory. Sandboxes file system access, blocks dangerous
+commands outside project directory, prevents destructive git operations,
+catches agent hallucinations before they cause damage.
