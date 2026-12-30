@@ -1,0 +1,5 @@
+Static analyzer and Quality Gate for AI assets: the instructions, agents,
+prompts, skills, tool definitions, MCP server configs and hooks that steer
+coding agents. Think "SonarQube for AI assets": one deterministic, offline
+binary that scans a repository in milliseconds and runs the same way in a
+pre-commit hook, an editor or CI.
