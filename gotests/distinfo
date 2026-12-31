@@ -1,6 +1,6 @@
-TIMESTAMP = 1795722741
-SHA256 (cweill-gotests-v1.10.0_GH0.tar.gz) = 9a2261435dae1002bafa596be86ab50b180f4d4642ed5bc293471a2c150b8115
-SIZE (cweill-gotests-v1.10.0_GH0.tar.gz) = 105066
+TIMESTAMP = 1798731118
+SHA256 (cweill-gotests-v1.10.2_GH0.tar.gz) = 3ac0f77f8048c6c4bf7cd936cf0c8ebf637b12ac5a9259f02191568d5636d8e2
+SIZE (cweill-gotests-v1.10.2_GH0.tar.gz) = 109786
 SHA256 (golang-mod-v0.29.0_GH0.tar.gz) = 4a154cdb364fbdd1c71d2f29d9aea1a3127568cf596877337e630e00e28840e6
 SIZE (golang-mod-v0.29.0_GH0.tar.gz) = 126550
 SHA256 (golang-sync-v0.17.0_GH0.tar.gz) = 43bb928dbf895ec51797c1ec8899dd8cbb57af34e8e0c4960609cb957af1aad7
