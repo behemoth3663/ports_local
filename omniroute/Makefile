@@ -1,5 +1,5 @@
 PORTNAME=	omniroute
-PORTVERSION=	3.8.56
+PORTVERSION=	3.8.57
 CATEGORIES=	local misc
 MASTER_SITES=	LOCAL/o1vm/:npm
 
@@ -25,7 +25,7 @@ PACKAGE_NAME=	${PORTNAME}
 
 FETCH_SCRIPT=	${PORTSDIR}/Tools/scripts/npmjs-fetch-with-dependencies.sh
 
-OSTYPE_CMD=	sysctl -n kern.ostype
+OSTYPE_CMD=	${SYSCTL} -n kern.ostype
 
 _NPM_NODEJS_ARCH_CONV_STR=	S/aarch64/arm64/:S/amd64/x64/:S/i386/ia32/
 NPM_NODEJS_ARCH=		${ARCH:${_NPM_NODEJS_ARCH_CONV_STR}}
