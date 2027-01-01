@@ -8,6 +8,10 @@ github.com/Masterminds/semver/v3
 # github.com/caarlos0/env/v11 v11.4.2
 ## explicit; go 1.26.0
 github.com/caarlos0/env/v11
+# github.com/client9/misspell v0.3.4
+## explicit
+github.com/client9/misspell
+github.com/client9/misspell/cmd/misspell
 # github.com/cpuguy83/go-md2man/v2 v2.0.7
 ## explicit; go 1.12
 github.com/cpuguy83/go-md2man/v2/md2man

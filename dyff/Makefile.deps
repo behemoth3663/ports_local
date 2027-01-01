@@ -2,6 +2,7 @@ GH_TUPLE=	\
 		BurntSushi:toml:v1.6.0:burntsushi_toml/vendor/github.com/BurntSushi/toml \
 		Masterminds:semver:v3.5.0:masterminds_semver_v3/vendor/github.com/Masterminds/semver/v3 \
 		caarlos0:env:v11.4.2:caarlos0_env_v11/vendor/github.com/caarlos0/env/v11 \
+		client9:misspell:v0.3.4:client9_misspell/vendor/github.com/client9/misspell \
 		cpuguy83:go-md2man:v2.0.7:cpuguy83_go_md2man_v2/vendor/github.com/cpuguy83/go-md2man/v2 \
 		davecgh:go-spew:d8f796af33cc:davecgh_go_spew/vendor/github.com/davecgh/go-spew \
 		go-logr:logr:v1.4.4:go_logr_logr/vendor/github.com/go-logr/logr \
