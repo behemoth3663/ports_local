@@ -20,15 +20,15 @@ GH_TUPLE=	\
 		gonvenience:text:v1.0.10:gonvenience_text/vendor/github.com/gonvenience/text \
 		gonvenience:ytbx:v1.5.0:gonvenience_ytbx/vendor/github.com/gonvenience/ytbx \
 		google:go-cmp:v0.7.0:google_go_cmp/vendor/github.com/google/go-cmp \
-		google:pprof:ca7c90aa472b:google_pprof/vendor/github.com/google/pprof \
+		google:pprof:6a9d7e0fa8d5:google_pprof/vendor/github.com/google/pprof \
 		inconshreveable:mousetrap:v1.1.0:inconshreveable_mousetrap/vendor/github.com/inconshreveable/mousetrap \
 		lucasb-eyer:go-colorful:v1.5.0:lucasb_eyer_go_colorful/vendor/github.com/lucasb-eyer/go-colorful \
 		mattn:go-ciede2000:782e8c62fec3:mattn_go_ciede2000/vendor/github.com/mattn/go-ciede2000 \
 		mattn:go-isatty:v0.0.24:mattn_go_isatty/vendor/github.com/mattn/go-isatty \
 		mitchellh:go-ps:v1.0.0:mitchellh_go_ps/vendor/github.com/mitchellh/go-ps \
 		mitchellh:hashstructure:v2.0.2:mitchellh_hashstructure_v2/vendor/github.com/mitchellh/hashstructure/v2 \
-		onsi:ginkgo:v2.40.4:onsi_ginkgo_v2/vendor/github.com/onsi/ginkgo/v2 \
-		onsi:gomega:v1.47.5:onsi_gomega/vendor/github.com/onsi/gomega \
+		onsi:ginkgo:v2.41.1:onsi_ginkgo_v2/vendor/github.com/onsi/ginkgo/v2 \
+		onsi:gomega:v1.47.7:onsi_gomega/vendor/github.com/onsi/gomega \
 		pmezard:go-difflib:5d4384ee4fb2:pmezard_go_difflib/vendor/github.com/pmezard/go-difflib \
 		russross:blackfriday:v2.1.0:russross_blackfriday_v2/vendor/github.com/russross/blackfriday/v2 \
 		sergi:go-diff:v1.4.5:sergi_go_diff/vendor/github.com/sergi/go-diff \
