@@ -1,7 +1,8 @@
 PORTNAME=	curlie
+PORTVERSION=	1.9.0
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.8.2
 CATEGORIES=	local ftp net www
+PKGNAMESUFFIX=	-local
 
 MAINTAINER=	0mp@FreeBSD.org
 COMMENT=	Frontend to cURL that adds the ease of use of HTTPie
@@ -10,34 +11,39 @@ WWW=		https://curlie.io/
 LICENSE=	MIT
 
 RUN_DEPENDS=	curl:ftp/curl
-BUILD_DEPENDS=	git:devel/git
 
 USES=		go:modules
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	rs
 
 PLIST_FILES=	bin/${PORTNAME}
 
-GIT_COMMIT=	git ls-remote \
-		https://github.com/${GH_ACCOUNT}/${GH_PROJECT} \
-		refs/tags/${DISTVERSIONPREFIX}${PORTVERSION} | \
-		${SED} -rn 's/(.{7}).*/\1/p'
-
-#commit  = "0000000"
-#version = "v0.0.0-LOCAL"
-#date    = "0000-00-00T00:00:00Z"
-GO_BUILDFLAGS+=	-ldflags="-s -w -extldflags -static \
-	-X 'main.version=${DISTVERSIONPREFIX}${PORTVERSION}' \
-	-X 'main.commit=$$(${GIT_COMMIT})' \
-	-X 'main.date=${%FT%TZ:L:gmtime}'"
+CGO_ENABLED=	0
+GO_LDFLAGS+=	-w
+GO_LDFLAGS+=	-X main.version=${DISTVERSIONFULL}
+GO_LDFLAGS+=	-X main.date=${SOURCE_DATE_EPOCH_CMD:sh}
+GO_ENV+=	GOEXPERIMENT=norandomizedheapbase64
 
 post-extract: .PHONY
 	@${CP} ${PATCHDIR}/modules.txt ${WRKSRC}/vendor
 
-pre-deps post-deps-all: .PHONY
+pre-deps: .PHONY
+	${TEST} -d ${PATCHDIR}_ && ${RM} -r ${PATCHDIR} || ${MV} ${PATCHDIR} ${PATCHDIR}_
+
+post-deps-all: .PHONY
+	${TEST} ! -d '${PATCHDIR}_' || ${MV} ${PATCHDIR}_ ${PATCHDIR}
+
 pre-deps-all: .PHONY
-	${CP} ${WRKSRC}/vendor/modules.txt ${PATCHDIR}
+	${CP} ${WRKSRC}/vendor/modules.txt ${PATCHDIR}_
 
 .include "${}/etc/make.d/go-deps.mk"
 .sinclude "${.CURDIR}/Makefile.deps"
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+
+SOURCE_DATE_EPOCH_CMD=	date -ur \
+			$$(${GREP} --max-count=1 TIMESTAMP ${DISTINFO_FILE} | ${CUT} -d' ' -f3) \
+			'+%FT%TZ'
+
+.include <bsd.port.post.mk>
